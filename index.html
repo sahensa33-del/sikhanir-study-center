@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shikha Nir Study Centre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172033}
+header{background:#174b91;color:white;padding:25px 18px;text-align:center}
+header h2{margin:0 0 8px}
+main{padding:16px;max-width:650px;margin:auto}
+.card{background:white;padding:17px;margin:14px 0;border-radius:13px;box-shadow:0 2px 9px #0001}
+h3{color:#174b91;margin-top:0}
+input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
+button{background:#174b91;color:white;border:0;font-weight:bold}
+button:active{opacity:.8}
+.stat{display:flex;justify-content:space-between;gap:10px}
+.stat div{background:#eaf1ff;padding:14px;border-radius:9px;flex:1;text-align:center}
+small{color:#596579}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.notice{background:#fff5d9;padding:12px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>SHIKHA NIR</h2>
+<div>STUDY CENTRE</div>
+<p>Student & Fee Management</p>
+</header>
+
+<main>
+<div class="card">
+<h3>ড্যাশবোর্ড</h3>
+<div class="stat">
+<div><small>মোট ছাত্র</small><h2 id="total">0</h2></div>
+<div><small>মোট জমা</small><h2 id="paid">₹0</h2></div>
+</div>
+</div>
+
+<div class="card">
+<h3>নতুন ছাত্র ভর্তি</h3>
+<form id="studentForm">
+<input id="name" placeholder="ছাত্রের নাম" required>
+<input id="father" placeholder="বাবার নাম" required>
+<input id="className" placeholder="ক্লাস" required>
+<input id="phone" placeholder="অভিভাবকের মোবাইল নম্বর" type="tel" required>
+<input id="address" placeholder="বাড়ির ঠিকানা">
+<input id="fee" type="number" placeholder="মাসিক বেতন (টাকা)" required>
+<button type="submit">ছাত্রের তথ্য সংরক্ষণ</button>
+</form>
+</div>
+
+<div class="card">
+<h3>পেমেন্ট জমা</h3>
+<form id="paymentForm">
+<select id="studentSelect" required>
+<option value="">ছাত্র নির্বাচন করুন</option>
+</select>
+<input id="amount" type="number" placeholder="জমার পরিমাণ" required>
+<input id="month" placeholder="কোন মাসের বেতন? যেমন December 2026" required>
+<button type="submit">পেমেন্ট জমা করুন</button>
+</form>
+<p id="paymentMessage"></p>
+</div>
+
+<div class="card">
+<h3>ছাত্রছাত্রীদের তালিকা</h3>
+<div id="studentList">এখনও কোনও ছাত্রের তথ্য যোগ করা হয়নি।</div>
+</div>
+
+<div class="card">
+<h3>SMS ব্যবস্থা</h3>
+<p>পেমেন্টের পর অভিভাবকের নম্বরে SMS পাঠানোর ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p>
+<div class="notice">এখনও SMS Gateway যুক্ত করা হয়নি। তাই এই সংস্করণ কোনও SMS পাঠাবে না।</div>
+</div>
+
+</main>
+
+<script>
+let students = [];
+let payments = [];
+
+function update(){
+ document.getElementById("total").textContent=students.length;
+ document.getElementById("paid").textContent="₹"+payments.reduce((s,p)=>s+p.amount,0);
+
+ let select=document.getElementById("studentSelect");
+ select.innerHTML='<option value="">ছাত্র নির্বাচন করুন</option>';
+ students.forEach((s,i)=>{
+  select.innerHTML+=`<option value="${i}">${s.name} - ${s.className}</option>`;
+ });
+
+ let list=document.getElementById("studentList");
+ list.innerHTML=students.length?"":"এখনও কোনও ছাত্রের তথ্য যোগ করা হয়নি।";
+ students.forEach((s,i)=>{
+  let total=payments.filter(p=>p.student===i).reduce((a,p)=>a+p.amount,0);
+  list.innerHTML+=`<div class="item"><b>${s.name}</b><br>
+  ক্লাস: ${s.className}<br>
+  অভিভাবক: ${s.father}<br>
+  ফোন: ${s.phone}<br>
+  মাসিক বেতন: ₹${s.fee}<br>
+  মোট জমা: ₹${total}<br>
+  বাকি: ₹${Math.max(0,s.fee-total)}</div>`;
+ });
+}
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ students.push({
+  name:document.getElementById("name").value,
+  father:document.getElementById("father").value,
+  className:document.getElementById("className").value,
+  phone:document.getElementById("phone").value,
+  address:document.getElementById("address").value,
+  fee:Number(document.getElementById("fee").value)
+ });
+ this.reset();
+ update();
+ alert("ছাত্রের তথ্য যোগ হয়েছে!");
+});
+
+document.getElementById("paymentForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ let i=Number(document.getElementById("studentSelect").value);
+ if(!students[i])return;
+ payments.push({
+  student:i,
+  amount:Number(document.getElementById("amount").value),
+  month:document.getElementById("month").value
+ });
+ document.getElementById("paymentMessage").textContent=
+ "পেমেন্টের তথ্য সংরক্ষিত হয়েছে। SMS পরিষেবা এখনও যুক্ত হয়নি।";
+ this.reset();
+ update();
+});
+update();
+</script>
+</body>
+</html>
