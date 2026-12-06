@@ -3,139 +3,410 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shikha Nir Study Centre</title>
+<title>শিক্ষানীড় স্টাডি সেন্টার</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172033}
-header{background:#174b91;color:white;padding:25px 18px;text-align:center}
-header h2{margin:0 0 8px}
-main{padding:16px;max-width:650px;margin:auto}
-.card{background:white;padding:17px;margin:14px 0;border-radius:13px;box-shadow:0 2px 9px #0001}
-h3{color:#174b91;margin-top:0}
-input,select,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd3df;border-radius:8px;font-size:16px}
-button{background:#174b91;color:white;border:0;font-weight:bold}
-button:active{opacity:.8}
-.stat{display:flex;justify-content:space-between;gap:10px}
-.stat div{background:#eaf1ff;padding:14px;border-radius:9px;flex:1;text-align:center}
-small{color:#596579}
-.item{border-bottom:1px solid #ddd;padding:12px 0}
-.notice{background:#fff5d9;padding:12px;border-radius:8px;font-size:13px}
+body{margin:0;background:#f2f5fa;color:#172033;font-family:Arial,sans-serif}
+header{background:#173b70;color:white;padding:20px 14px;text-align:center}
+header h2{margin:0 0 6px}
+header p{margin:0;font-size:13px}
+nav{display:flex;overflow-x:auto;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px #0001}
+nav button{border:0;background:white;padding:14px 13px;white-space:nowrap;font-weight:bold;color:#24456e}
+nav button.active{color:#087d58;border-bottom:3px solid #087d58}
+main{max-width:950px;margin:auto;padding:14px}
+.panel{background:white;border-radius:12px;padding:16px;margin-bottom:15px;box-shadow:0 2px 9px #0000000b}
+h3{margin-top:0;color:#173b70}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px;background:white}
+button{cursor:pointer}
+.primary,.green,.red,.blue{border:0;padding:11px 14px;border-radius:7px;color:white;font-weight:bold}
+.primary{background:#173b70}.green{background:#087d58}.red{background:#bd3543}.blue{background:#2774b9}
+.full{width:100%;margin-top:12px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#edf4ff;padding:15px;border-radius:10px}
+.stat small{color:#52657d}
+.stat strong{display:block;font-size:23px;margin-top:7px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 7px;border-bottom:1px solid #e6ebf1;text-align:left}
+th{background:#edf3fa}
+.tablewrap{overflow-x:auto}
+.tag{padding:4px 7px;border-radius:5px;font-size:11px;font-weight:bold}
+.paid{background:#d9f6e8;color:#087d58}
+.partial{background:#fff0ca;color:#926000}
+.unpaid{background:#ffe0e2;color:#b42332}
+.muted{color:#718096;font-size:13px}
+.hidden{display:none}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+hr{border:0;border-top:1px solid #e6ebf1;margin:16px 0}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}main{padding:9px}.panel{padding:13px}}
 </style>
 </head>
 <body>
-
 <header>
-<h2>SHIKHA NIR</h2>
-<div>STUDY CENTRE</div>
-<p>Student & Fee Management</p>
+<h2>শিক্ষানীড় স্টাডি সেন্টার</h2>
+<p>Student & Fee Management System</p>
+<p>Managed by SK SAHENSA</p>
 </header>
 
+<nav>
+<button class="active" onclick="showTab('home',this)">Dashboard</button>
+<button onclick="showTab('students',this)">Students</button>
+<button onclick="showTab('payment',this)">Payment</button>
+<button onclick="showTab('history',this)">History</button>
+<button onclick="showTab('reports',this)">Reports</button>
+<button onclick="showTab('settings',this)">Settings</button>
+</nav>
+
 <main>
-<div class="card">
-<h3>ড্যাশবোর্ড</h3>
-<div class="stat">
-<div><small>মোট ছাত্র</small><h2 id="total">0</h2></div>
-<div><small>মোট জমা</small><h2 id="paid">₹0</h2></div>
+<section id="home">
+<div class="panel">
+<h3>Dashboard</h3>
+<div class="grid">
+<div><label>হিসাবের মাস</label><input type="month" id="dashMonth"></div>
+</div>
+<div class="cards" style="margin-top:14px">
+<div class="stat"><small>মোট ছাত্রছাত্রী</small><strong id="totalStudents">0</strong></div>
+<div class="stat"><small>এই মাসে জমা</small><strong id="monthCollection">₹0</strong></div>
+<div class="stat"><small>এই মাসে বাকি</small><strong id="monthDue">₹0</strong></div>
+<div class="stat"><small>এই মাসে Paid</small><strong id="paidCount">0</strong></div>
 </div>
 </div>
+<div class="panel">
+<h3>এই মাসের ছাত্রছাত্রীদের ফি</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>নাম</th><th>ক্লাস</th><th>ফি</th><th>জমা</th><th>বাকি</th><th>Status</th></tr></thead>
+<tbody id="dashTable"></tbody>
+</table></div>
+</div>
+</section>
 
-<div class="card">
-<h3>নতুন ছাত্র ভর্তি</h3>
+<section id="students" class="hidden">
+<div class="panel">
+<h3>নতুন ছাত্রছাত্রী ভর্তি</h3>
 <form id="studentForm">
-<input id="name" placeholder="ছাত্রের নাম" required>
-<input id="father" placeholder="বাবার নাম" required>
-<input id="className" placeholder="ক্লাস" required>
-<input id="phone" placeholder="অভিভাবকের মোবাইল নম্বর" type="tel" required>
-<input id="address" placeholder="বাড়ির ঠিকানা">
-<input id="fee" type="number" placeholder="মাসিক বেতন (টাকা)" required>
-<button type="submit">ছাত্রের তথ্য সংরক্ষণ</button>
+<div class="grid">
+<div><label>ছাত্রছাত্রীর নাম *</label><input id="sName" required></div>
+<div><label>অভিভাবকের নাম</label><input id="sGuardian"></div>
+<div><label>ক্লাস *</label><select id="sClass" required></select></div>
+<div><label>অভিভাবকের মোবাইল</label><input id="sPhone" inputmode="tel" placeholder="10 digit mobile"></div>
+<div><label>ভর্তির মাস *</label><input type="month" id="sAdmission" required></div>
+<div><label>মাসিক ফি (₹) *</label><input type="number" id="sFee" min="0" required></div>
+</div>
+<div style="margin-top:12px"><label>ঠিকানা (ঐচ্ছিক)</label><textarea id="sAddress" rows="2"></textarea></div>
+<button class="primary full" type="submit">ছাত্রছাত্রী যোগ করুন</button>
 </form>
 </div>
-
-<div class="card">
-<h3>পেমেন্ট জমা</h3>
-<form id="paymentForm">
-<select id="studentSelect" required>
-<option value="">ছাত্র নির্বাচন করুন</option>
-</select>
-<input id="amount" type="number" placeholder="জমার পরিমাণ" required>
-<input id="month" placeholder="কোন মাসের বেতন? যেমন December 2026" required>
-<button type="submit">পেমেন্ট জমা করুন</button>
-</form>
-<p id="paymentMessage"></p>
-</div>
-
-<div class="card">
+<div class="panel">
 <h3>ছাত্রছাত্রীদের তালিকা</h3>
-<div id="studentList">এখনও কোনও ছাত্রের তথ্য যোগ করা হয়নি।</div>
+<input id="studentSearch" placeholder="নাম বা মোবাইল দিয়ে খুঁজুন..." oninput="renderStudents()">
+<div class="tablewrap"><table>
+<thead><tr><th>নাম</th><th>ক্লাস</th><th>মোবাইল</th><th>মাসিক ফি</th><th>Action</th></tr></thead>
+<tbody id="studentTable"></tbody>
+</table></div>
 </div>
+</section>
 
-<div class="card">
-<h3>SMS ব্যবস্থা</h3>
-<p>পেমেন্টের পর অভিভাবকের নম্বরে SMS পাঠানোর ব্যবস্থা পরবর্তী ধাপে যুক্ত হবে।</p>
-<div class="notice">এখনও SMS Gateway যুক্ত করা হয়নি। তাই এই সংস্করণ কোনও SMS পাঠাবে না।</div>
+<section id="payment" class="hidden">
+<div class="panel">
+<h3>ফি জমা নিন</h3>
+<form id="paymentForm">
+<div class="grid">
+<div><label>ছাত্রছাত্রী নির্বাচন *</label><select id="pStudent" required></select></div>
+<div><label>কোন মাসের ফি *</label><input type="month" id="pMonth" required></div>
+<div><label>এই মাসের নির্ধারিত ফি</label><input id="pFee" readonly></div>
+<div><label>আগে জমা হয়েছে</label><input id="pPaid" readonly></div>
+<div><label>এখন কত টাকা জমা *</label><input type="number" id="pAmount" min="1" required></div>
+<div><label>Payment Method</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
 </div>
+<p id="pBalance" class="muted">ছাত্রছাত্রী ও মাস নির্বাচন করুন।</p>
+<button class="green full" type="submit">PAID করুন ও WhatsApp Receipt তৈরি করুন</button>
+</form>
+<p class="muted">WhatsApp খুলবে এবং মেসেজ তৈরি হবে। আপনাকে Send চাপতে হবে।</p>
+</div>
+</section>
 
+<section id="history" class="hidden">
+<div class="panel">
+<h3>Payment History</h3>
+<div class="grid">
+<div><label>ছাত্রছাত্রী</label><select id="hStudent" onchange="renderHistory()"></select></div>
+<div><label>মাস</label><input type="month" id="hMonth" onchange="renderHistory()"></div>
+</div>
+<div class="tablewrap" style="margin-top:12px"><table>
+<thead><tr><th>তারিখ</th><th>নাম</th><th>মাস</th><th>টাকা</th><th>Method</th><th>Receipt</th></tr></thead>
+<tbody id="historyTable"></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="reports" class="hidden">
+<div class="panel">
+<h3>Monthly Collection Report</h3>
+<label>মাস নির্বাচন করুন</label>
+<input type="month" id="reportMonth">
+<div class="cards" style="margin-top:12px">
+<div class="stat"><small>মোট জমা</small><strong id="reportCollection">₹0</strong></div>
+<div class="stat"><small>মোট বকেয়া</small><strong id="reportDue">₹0</strong></div>
+</div>
+<button class="blue full" onclick="renderReport()">Report দেখুন</button>
+<div class="tablewrap" style="margin-top:12px"><table>
+<thead><tr><th>নাম</th><th>ফি</th><th>জমা</th><th>বাকি</th><th>Status</th></tr></thead>
+<tbody id="reportTable"></tbody>
+</table></div>
+</div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="panel">
+<h3>Class-wise Monthly Fee</h3>
+<p class="muted">এখানে প্রতিটি ক্লাসের মাসিক ফি নির্ধারণ করুন। নতুন ছাত্র যোগ করার সময় এই ফি ব্যবহার হবে।</p>
+<div id="feeSettings" class="grid"></div>
+<button class="green full" onclick="saveFees()">ফি সংরক্ষণ করুন</button>
+</div>
+<div class="panel">
+<h3>Data Backup & Restore</h3>
+<p class="muted">নিয়মিত Backup ডাউনলোড করে নিরাপদে রাখুন।</p>
+<button class="blue" onclick="backupData()">Download Backup</button>
+<hr>
+<label>আগের Backup Restore করুন</label>
+<input type="file" id="restoreFile" accept=".json,application/json">
+<button class="primary full" onclick="restoreData()">Restore Backup</button>
+</div>
+<div class="panel">
+<h3>সতর্কতা</h3>
+<p class="muted">এই সংস্করণে তথ্য এই Browser-এর Local Storage-এ থাকে। Browser-এর Data মুছে গেলে বা ফোন পরিবর্তন করলে তথ্য হারাতে পারে। তাই নিয়মিত Backup রাখবেন।</p>
+</div>
+</section>
 </main>
 
 <script>
-let students = [];
-let payments = [];
+const $ = id => document.getElementById(id);
+const classes = ["V","VI","VII","VIII","IX","X","XI","XII"];
+const defaultFees = {V:0,VI:0,VII:0,VIII:0,IX:0,X:0,XI:0,XII:0};
 
-function update(){
- document.getElementById("total").textContent=students.length;
- document.getElementById("paid").textContent="₹"+payments.reduce((s,p)=>s+p.amount,0);
+let students = JSON.parse(localStorage.getItem("sn_students") || "[]");
+let payments = JSON.parse(localStorage.getItem("sn_payments") || "[]");
+let fees = {...defaultFees,...JSON.parse(localStorage.getItem("sn_fees") || "{}")};
 
- let select=document.getElementById("studentSelect");
- select.innerHTML='<option value="">ছাত্র নির্বাচন করুন</option>';
- students.forEach((s,i)=>{
-  select.innerHTML+=`<option value="${i}">${s.name} - ${s.className}</option>`;
- });
-
- let list=document.getElementById("studentList");
- list.innerHTML=students.length?"":"এখনও কোনও ছাত্রের তথ্য যোগ করা হয়নি।";
- students.forEach((s,i)=>{
-  let total=payments.filter(p=>p.student===i).reduce((a,p)=>a+p.amount,0);
-  list.innerHTML+=`<div class="item"><b>${s.name}</b><br>
-  ক্লাস: ${s.className}<br>
-  অভিভাবক: ${s.father}<br>
-  ফোন: ${s.phone}<br>
-  মাসিক বেতন: ₹${s.fee}<br>
-  মোট জমা: ₹${total}<br>
-  বাকি: ₹${Math.max(0,s.fee-total)}</div>`;
- });
+function saveData(){
+ localStorage.setItem("sn_students",JSON.stringify(students));
+ localStorage.setItem("sn_payments",JSON.stringify(payments));
+ localStorage.setItem("sn_fees",JSON.stringify(fees));
 }
-
-document.getElementById("studentForm").addEventListener("submit",function(e){
+function currentMonth(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showTab(id,btn){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ refresh();
+}
+function getStudent(id){return students.find(s=>s.id===id)}
+function getPaid(id,month){
+ return payments.filter(p=>p.studentId===id&&p.month===month).reduce((a,p)=>a+Number(p.amount),0);
+}
+function getStatus(due,paid){
+ if(paid>=due && due>=0)return "Paid";
+ if(paid>0)return "Partial";
+ return "Unpaid";
+}
+function statusTag(status){
+ const cls=status==="Paid"?"paid":status==="Partial"?"partial":"unpaid";
+ return `<span class="tag ${cls}">${status}</span>`;
+}
+function init(){
+ $("sClass").innerHTML=classes.map(c=>`<option value="${c}">${c}</option>`).join("");
+ $("dashMonth").value=currentMonth();
+ $("pMonth").value=currentMonth();
+ $("sAdmission").value=currentMonth();
+ $("reportMonth").value=currentMonth();
+ $("hMonth").value="";
+ $("sClass").onchange=()=>{$("sFee").value=fees[$("sClass").value]||0};
+ $("sFee").value=fees.V||0;
+ $("pStudent").onchange=updatePaymentInfo;
+ $("pMonth").onchange=updatePaymentInfo;
+ $("pAmount").oninput=updatePaymentInfo;
+ $("dashMonth").onchange=renderDashboard;
+ $("studentForm").addEventListener("submit",addStudent);
+ $("paymentForm").addEventListener("submit",addPayment);
+ renderFeeSettings();
+ refresh();
+}
+function addStudent(e){
  e.preventDefault();
+ const name=$("sName").value.trim();
+ const cls=$("sClass").value;
+ const fee=Number($("sFee").value);
+ if(!name||fee<0)return alert("সঠিক তথ্য দিন।");
  students.push({
-  name:document.getElementById("name").value,
-  father:document.getElementById("father").value,
-  className:document.getElementById("className").value,
-  phone:document.getElementById("phone").value,
-  address:document.getElementById("address").value,
-  fee:Number(document.getElementById("fee").value)
+  id:"S"+Date.now()+Math.random().toString(36).slice(2,6),
+  name,guardian:$("sGuardian").value.trim(),cls,
+  phone:$("sPhone").value.trim(),admission:$("sAdmission").value,
+  fee,address:$("sAddress").value.trim()
  });
- this.reset();
- update();
- alert("ছাত্রের তথ্য যোগ হয়েছে!");
-});
-
-document.getElementById("paymentForm").addEventListener("submit",function(e){
+ saveData();e.target.reset();
+ $("sAdmission").value=currentMonth();
+ $("sFee").value=fees.V||0;
+ refresh();alert("ছাত্রছাত্রী সফলভাবে যোগ হয়েছে।");
+}
+function renderStudents(){
+ const q=($("studentSearch").value||"").toLowerCase();
+ const list=students.filter(s=>(s.name+" "+s.phone).toLowerCase().includes(q));
+ $("studentTable").innerHTML=list.map(s=>`<tr>
+ <td>${esc(s.name)}<br><small>${esc(s.guardian)}</small></td>
+ <td>${esc(s.cls)}</td><td>${esc(s.phone)}</td><td>${money(s.fee)}</td>
+ <td><button class="blue" onclick="editStudent('${s.id}')">Edit</button>
+ <button class="red" onclick="deleteStudent('${s.id}')">Delete</button></td>
+ </tr>`).join("")||'<tr><td colspan="5">কোনো ছাত্রছাত্রী পাওয়া যায়নি।</td></tr>';
+}
+function editStudent(id){
+ const s=getStudent(id);if(!s)return;
+ const name=prompt("ছাত্রছাত্রীর নাম",s.name);if(name===null)return;
+ const fee=prompt("মাসিক ফি",s.fee);if(fee===null)return;
+ const phone=prompt("অভিভাবকের মোবাইল",s.phone);
+ s.name=name.trim();s.fee=Math.max(0,Number(fee)||0);
+ if(phone!==null)s.phone=phone.trim();
+ saveData();refresh();
+}
+function deleteStudent(id){
+ if(!confirm("এই ছাত্রছাত্রীর তথ্য মুছবেন? Payment History-ও মুছে যাবে।"))return;
+ students=students.filter(s=>s.id!==id);
+ payments=payments.filter(p=>p.studentId!==id);
+ saveData();refresh();
+}
+function updateStudentOptions(){
+ const old=$("pStudent").value;
+ $("pStudent").innerHTML='<option value="">ছাত্রছাত্রী নির্বাচন করুন</option>'+
+ students.map(s=>`<option value="${s.id}">${esc(s.name)} (${esc(s.cls)})</option>`).join("");
+ if(getStudent(old))$("pStudent").value=old;
+ const hold=$("hStudent").value;
+ $("hStudent").innerHTML='<option value="">সব ছাত্রছাত্রী</option>'+
+ students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("");
+ $("hStudent").value=hold;
+}
+function updatePaymentInfo(){
+ const s=getStudent($("pStudent").value),m=$("pMonth").value;
+ if(!s||!m){$("pFee").value="";$("pPaid").value="";$("pBalance").textContent="ছাত্রছাত্রী ও মাস নির্বাচন করুন।";return}
+ const due=Number(s.fee),paid=getPaid(s.id,m),remaining=Math.max(0,due-paid);
+ $("pFee").value=money(due);$("pPaid").value=money(paid);
+ $("pBalance").textContent="এই মাসে বাকি: "+money(remaining);
+ $("pAmount").max=remaining;
+}
+function addPayment(e){
  e.preventDefault();
- let i=Number(document.getElementById("studentSelect").value);
- if(!students[i])return;
- payments.push({
-  student:i,
-  amount:Number(document.getElementById("amount").value),
-  month:document.getElementById("month").value
+ const s=getStudent($("pStudent").value),month=$("pMonth").value;
+ const amount=Number($("pAmount").value);
+ if(!s||!month||!Number.isFinite(amount)||amount<=0)return alert("সঠিক তথ্য দিন।");
+ if(month<s.admission)return alert("ভর্তির মাসের আগের মাসের ফি নেওয়া যাবে না।");
+ const due=Number(s.fee),paid=getPaid(s.id,month),remaining=due-paid;
+ if(remaining<=0)return alert("এই মাসের ফি ইতিমধ্যে সম্পূর্ণ জমা হয়েছে।");
+ if(amount>remaining)return alert("জমার পরিমাণ বাকি টাকার চেয়ে বেশি হতে পারবে না।");
+ const payment={
+  id:"R"+Date.now(),studentId:s.id,month,amount,
+  method:$("pMethod").value,date:new Date().toISOString()
+ };
+ payments.push(payment);saveData();refresh();
+ $("pAmount").value="";
+ const total=getPaid(s.id,month),balance=Math.max(0,due-total);
+ const phone=s.phone.replace(/\D/g,"");
+ const international=phone.length===10?"91"+phone:phone;
+ const msg=`শিক্ষানীড় স্টাডি সেন্টার
+
+সম্মানিত অভিভাবক,
+
+আপনার সন্তান ${s.name}-এর ${month} মাসের শিক্ষাবাবদ ${money(amount)} জমা হয়েছে।
+
+এই মাসে মোট জমা: ${money(total)}
+এই মাসে বাকি: ${money(balance)}
+
+শিক্ষানীড় স্টাডি সেন্টারের উপর আস্থা রাখার জন্য আপনাকে আন্তরিক ধন্যবাদ।
+
+শুভেচ্ছান্তে,
+SK SAHENSA
+শিক্ষানীড় স্টাডি সেন্টার`;
+ alert("Payment সংরক্ষিত হয়েছে। WhatsApp-এ মেসেজ তৈরি হবে।");
+ if(international.length>=10){
+  window.open("https://wa.me/"+international+"?text="+encodeURIComponent(msg),"_blank");
+ }else{
+  alert("অভিভাবকের সঠিক মোবাইল নম্বর নেই। WhatsApp মেসেজ খোলা যায়নি।");
+ }
+}
+function renderDashboard(){
+ const m=$("dashMonth").value||currentMonth();
+ const collection=payments.filter(p=>p.month===m).reduce((a,p)=>a+Number(p.amount),0);
+ let due=0,paidCount=0;
+ const rows=students.filter(s=>s.admission<=m).map(s=>{
+  const fee=Number(s.fee),paid=getPaid(s.id,m),bal=Math.max(0,fee-paid),status=getStatus(fee,paid);
+  due+=bal;if(status==="Paid")paidCount++;
+  return `<tr><td>${esc(s.name)}</td><td>${esc(s.cls)}</td><td>${money(fee)}</td><td>${money(paid)}</td><td>${money(bal)}</td><td>${statusTag(status)}</td></tr>`;
  });
- document.getElementById("paymentMessage").textContent=
- "পেমেন্টের তথ্য সংরক্ষিত হয়েছে। SMS পরিষেবা এখনও যুক্ত হয়নি।";
- this.reset();
- update();
-});
-update();
+ $("totalStudents").textContent=students.length;
+ $("monthCollection").textContent=money(collection);
+ $("monthDue").textContent=money(due);
+ $("paidCount").textContent=paidCount;
+ $("dashTable").innerHTML=rows.join("")||'<tr><td colspan="6">এই মাসে কোনো ছাত্রছাত্রী নেই।</td></tr>';
+}
+function renderHistory(){
+ const sid=$("hStudent").value,month=$("hMonth").value;
+ const list=payments.filter(p=>(!sid||p.studentId===sid)&&(!month||p.month===month)).sort((a,b)=>b.date.localeCompare(a.date));
+ $("historyTable").innerHTML=list.map(p=>{
+ const s=getStudent(p.studentId);
+ return `<tr><td>${new Date(p.date).toLocaleDateString("en-IN")}</td><td>${esc(s?.name||"Deleted")}</td><td>${esc(p.month)}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.id)}</td></tr>`;
+ }).join("")||'<tr><td colspan="6">কোনো Payment নেই।</td></tr>';
+}
+function renderReport(){
+ const m=$("reportMonth").value||currentMonth();
+ let collection=0,due=0;
+ payments.filter(p=>p.month===m).forEach(p=>collection+=Number(p.amount));
+ const rows=students.filter(s=>s.admission<=m).map(s=>{
+  const fee=Number(s.fee),paid=getPaid(s.id,m),bal=Math.max(0,fee-paid);
+  due+=bal;
+  return `<tr><td>${esc(s.name)}</td><td>${money(fee)}</td><td>${money(paid)}</td><td>${money(bal)}</td><td>${statusTag(getStatus(fee,paid))}</td></tr>`;
+ });
+ $("reportCollection").textContent=money(collection);
+ $("reportDue").textContent=money(due);
+ $("reportTable").innerHTML=rows.join("")||'<tr><td colspan="5">কোনো তথ্য নেই।</td></tr>';
+}
+function renderFeeSettings(){
+ $("feeSettings").innerHTML=classes.map(c=>`<div><label>Class ${c} Fee (₹)</label><input type="number" min="0" id="fee_${c}" value="${Number(fees[c]||0)}"></div>`).join("");
+}
+function saveFees(){
+ classes.forEach(c=>fees[c]=Math.max(0,Number($("fee_"+c).value)||0));
+ saveData();alert("Class-wise fee সংরক্ষিত হয়েছে।");
+}
+function backupData(){
+ const data={app:"Shikhanir Study Center",version:1,students,payments,fees,backupDate:new Date().toISOString()};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="shikhanir-backup-"+currentMonth()+".json";a.click();
+ URL.revokeObjectURL(a.href);
+}
+function restoreData(){
+ const file=$("restoreFile").files[0];if(!file)return alert("আগে Backup ফাইল নির্বাচন করুন।");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.students)||!Array.isArray(data.payments)||!data.fees)throw Error();
+   if(!confirm("বর্তমান তথ্যের পরিবর্তে Backup-এর তথ্য বসবে। এগোবেন?"))return;
+   students=data.students;payments=data.payments;fees={...defaultFees,...data.fees};
+   saveData();renderFeeSettings();refresh();alert("Backup Restore হয়েছে।");
+  }catch(e){alert("এই Backup ফাইলটি সঠিক নয়।")}
+ };
+ reader.readAsText(file);
+}
+function refresh(){
+ updateStudentOptions();renderStudents();renderDashboard();updatePaymentInfo();renderHistory();renderReport();
+}
+init();
 </script>
 </body>
-</html>
+ </html>
