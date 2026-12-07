@@ -1,94 +1,357 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#14532d"><title>শিক্ষানীড় স্টাডি সেন্টার</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>শিক্ষানীড় স্টাডি সেন্টার</title>
 <style>
- :root{--green:#14532d;--green2:#166534;--mint:#ecfdf3;--line:#e2e8f0;--red:#b91c1c;--ink:#17221a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf5ed 0,#f5f7f5 240px,#f5f7f5 100%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}header{background:linear-gradient(120deg,#104b2a,#21834b);color:white;padding:17px 16px;box-shadow:0 4px 16px #0b39231f}header .headrow{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:21px;line-height:1.3;margin:0 0 3px}header p{margin:0;font-size:12px;opacity:.88}.brandmark{width:40px;height:40px;border-radius:13px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:20px;flex:0 0 auto}.profile{display:flex;align-items:center;gap:9px}.profile-meta{text-align:right;font-size:11px;line-height:1.35;color:#e6f7eb}.avatar{width:43px;height:43px;border-radius:50%;background:#fff;color:#14532d;border:2px solid #c9f3d7;display:grid;place-items:center;font-weight:850;font-size:15px;letter-spacing:.3px;box-shadow:0 2px 8px #052e1640}.wrap{max-width:980px;margin:auto;padding:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #0f39200a}h2{font-size:18px;margin:0 0 12px;color:#14532d}h3{font-size:16px;margin:10px 0}label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #cbd5d0;border-radius:10px;background:white;outline:none}input:focus,select:focus{border-color:#239653;box-shadow:0 0 0 3px #22c55e1a}button{border:0;border-radius:10px;padding:11px 14px;background:linear-gradient(120deg,#166534,#21834b);color:white;font-weight:700;cursor:pointer;margin:5px 4px 5px 0;box-shadow:0 2px 6px #16653420}button.secondary{background:#475569}button.danger{background:var(--red)}button:disabled{opacity:.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.hidden{display:none!important}.muted{color:#64748b;font-size:13px}.stat{font-size:27px;font-weight:800;color:#14532d}.nav{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:#e7f2e9;border:1px solid #d5e8da;border-radius:14px;margin:12px 0}.nav button{flex:1;min-width:95px;margin:0;background:transparent;color:#315b3f;box-shadow:none;padding:10px 8px}.nav button.active{background:#166534;color:white;box-shadow:0 2px 7px #14532d30}.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.month{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:9px;border-radius:10px;font-size:13px;background:#fbfdfb}.month input{width:auto;accent-color:#166534}.item{padding:12px 0;border-bottom:1px solid #edf1ee}.item:last-child{border:0}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#dcfce7;color:#166534;font-size:12px;font-weight:650}.admin-pill{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 7px;border-radius:50%;background:#e7f7ec;color:#14532d;border:1px solid #bce6c9;font-size:11px;font-weight:850;vertical-align:middle}.right{float:right}.notice{padding:12px;background:#fffbeb;border:1px solid #f5e5b5;border-radius:11px;color:#854d0e;font-size:13px}.empty{padding:18px;text-align:center;color:#64748b;background:#fafcfb;border-radius:10px}@media(max-width:480px){header{padding:14px 12px}header h1{font-size:18px}.wrap{padding:10px}.card{padding:13px}.monthgrid{grid-template-columns:repeat(2,1fr)}.nav button{min-width:30%;font-size:12px}}
-</style></head>
+:root{--g:#14532d;--g2:#166534;--mint:#ecfdf3;--line:#e2e8f0;--ink:#17221a;--muted:#64748b;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f4;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#104b2a,#21834b);color:white;padding:14px 12px;box-shadow:0 4px 16px #0b39231f}
+.headrow{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:40px;height:40px;border-radius:13px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-size:19px}
+header h1{font-size:19px;margin:0;line-height:1.3}header p{font-size:11px;margin:2px 0 0;opacity:.85}
+.avatar{width:44px;height:44px;border-radius:50%;background:white;color:var(--g);border:2px solid #c9f3d7;display:grid;place-items:center;font-weight:900;font-size:15px}
+.wrap{max-width:1000px;margin:auto;padding:12px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:11px 0;box-shadow:0 4px 16px #0f392008}
+h2{font-size:18px;color:var(--g);margin:0 0 12px}h3{font-size:15px;margin:8px 0}
+label{display:block;font-size:14px;font-weight:650;margin:10px 0 5px}
+input,select{font:inherit;width:100%;padding:11px;border:1px solid #cbd5d0;border-radius:10px;background:white;min-width:0}
+input:focus,select:focus{outline:2px solid #bbebca;border-color:#239653}
+button{font:inherit;border:0;border-radius:10px;padding:10px 13px;background:var(--g2);color:white;font-weight:700;cursor:pointer;margin:4px 3px 4px 0}
+button.secondary{background:#475569}button.danger{background:var(--red)}button.light{background:#e8f5eb;color:var(--g)}
+button:disabled{opacity:.55}.hidden{display:none!important}.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.statbox{border:1px solid var(--line);background:#fff;border-radius:14px;padding:13px;min-height:96px}
+.statlabel{font-size:12px;color:var(--muted)}.stat{font-size:25px;font-weight:850;color:var(--g);margin-top:5px}
+.statbox.clickable{cursor:pointer}.statbox.clickable:active{background:var(--mint)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;padding:5px;background:#e7f2e9;border:1px solid #d5e8da;border-radius:13px;margin:12px 0}
+.nav button{flex:1;min-width:85px;margin:0;background:transparent;color:#315b3f;box-shadow:none;padding:10px 6px;font-size:13px}
+.nav button.active{background:var(--g2);color:white}
+.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.monthchoice{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:8px;border-radius:9px;font-size:13px;background:#fbfdfb}
+.monthchoice input{width:auto;accent-color:var(--g2)}
+.item{padding:11px 0;border-bottom:1px solid #edf1ee}.item:last-child{border:0}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#dcfce7;color:#166534;font-size:12px;font-weight:650}
+.classgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.classbtn{background:#eff8f1;color:var(--g);border:1px solid #cfe7d5;padding:13px 6px;margin:0}
+.classbtn.active{background:var(--g2);color:white}
+.right{float:right}.empty{padding:18px;text-align:center;color:var(--muted);background:#fafcfb;border-radius:10px}
+.notice{padding:11px;background:#fffbeb;border:1px solid #f5e5b5;border-radius:10px;color:#854d0e;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin-top:10px}.progress>span{display:block;height:100%;background:#16a34a}
+.admin-pill{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:50%;background:#e7f7ec;color:var(--g);border:1px solid #bce6c9;font-size:11px;font-weight:850}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+@media(max-width:480px){header h1{font-size:17px}.wrap{padding:9px}.card{padding:12px}.monthgrid{grid-template-columns:repeat(2,1fr)}.classgrid{grid-template-columns:repeat(2,1fr)}.nav button{min-width:29%;font-size:12px}}
+</style>
+</head>
 <body>
-<header><div class="headrow"><div style="display:flex;align-items:center;gap:10px"><div class="brandmark">শি</div><div><h1>শিক্ষানীড় স্টাডি সেন্টার</h1><p>Student &amp; Fee Management</p></div></div><div id="profileArea" class="profile hidden"><div class="profile-meta"><span id="profileName">Admin</span><br>Administrator</div><div id="adminBadge" class="avatar">SK</div></div></div></header>
+<header><div class="headrow">
+ <div class="brand"><div class="brandmark">শি</div><div><h1>শিক্ষানীড় স্টাডি সেন্টার</h1><p>Student &amp; Fee Management</p></div></div>
+ <div id="profileArea" class="hidden"><div id="adminBadge" class="avatar">SK</div></div>
+</div></header>
 <div class="wrap">
-<section id="loginBox" class="card"><h2>Admin Login</h2><label>ইমেল</label><input id="email" type="email" autocomplete="username" placeholder="আপনার ইমেল"><label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"><button id="loginBtn">Login করুন</button><button id="forgotBtn" class="secondary" type="button">Forgot Password?</button><p id="loginMsg" class="muted"></p><p class="muted">শুধুমাত্র অনুমোদিত দুইজন অ্যাডমিন প্রবেশ করতে পারবেন।</p></section>
+<section id="loginBox" class="card">
+ <h2>Admin Login</h2>
+ <label>ইমেল</label><input id="email" type="email" autocomplete="username" placeholder="আপনার ইমেল">
+ <label>পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড">
+ <button id="loginBtn">Login করুন</button><button id="forgotBtn" class="secondary" type="button">Forgot Password?</button>
+ <p id="loginMsg" class="muted"></p><p class="muted">শুধুমাত্র অনুমোদিত দুইজন অ্যাডমিন প্রবেশ করতে পারবেন।</p>
+</section>
 <main id="app" class="hidden">
-<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div class="muted">স্বাগতম</div><b id="adminLabel"></b><div class="muted">আপনার স্টাডি সেন্টারের হিসাব</div></div><button id="logoutBtn" class="secondary">Logout</button></div>
-<div class="nav"><button data-tab="home">Dashboard</button><button data-tab="students">Students</button><button data-tab="payment">Payment</button><button data-tab="history">History</button><button data-tab="report">Report</button><button data-tab="settings">Settings</button></div>
-<section id="tab-home" class="tab"><div class="grid"><div class="card"><div class="muted">মোট শিক্ষার্থী</div><div class="stat" id="totalStudents">0</div></div><div class="card"><div class="muted">এই মাসে জমা</div><div class="stat" id="monthPaid">₹0</div></div><div class="card"><div class="muted">মোট জমা</div><div class="stat" id="totalPaid">₹0</div></div><div class="card"><div class="muted">মোট বকেয়া</div><div class="stat" id="totalDue">₹0</div></div></div><div class="card"><h2>সাম্প্রতিক জমা</h2><div id="recentPayments"></div></div></section>
-<section id="tab-students" class="tab hidden"><div class="card"><h2>নতুন শিক্ষার্থী যোগ করুন</h2><div class="grid"><div><label>শিক্ষার্থীর নাম</label><input id="sName" placeholder="নাম"></div><div><label>শ্রেণি</label><select id="sClass"><option value="">শ্রেণি নির্বাচন</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option></select></div><div><label>অভিভাবকের মোবাইল</label><input id="sPhone" inputmode="numeric" placeholder="WhatsApp নম্বর"></div><div><label>মাসিক ফি (₹)</label><input id="sFee" type="number" min="0" placeholder="যেমন 600"></div></div><button id="addStudentBtn">শিক্ষার্থী যোগ করুন</button><p id="studentMsg" class="muted"></p></div><div class="card"><h2>শিক্ষার্থীদের তালিকা</h2><input id="studentSearch" placeholder="নাম লিখে খুঁজুন..."><div id="studentList"></div></div></section>
-<section id="tab-payment" class="tab hidden"><div class="card"><h2>শিক্ষার্থীর ফি জমা</h2><label>শিক্ষার্থীর নাম লিখুন</label><input id="pSearch" list="studentOptions" placeholder="নামের প্রথম অক্ষর লিখুন"><datalist id="studentOptions"></datalist><input id="pStudentId" type="hidden"><div id="studentInfo" class="muted"></div><label>যে মাসগুলির টাকা জমা দেবেন (একাধিক মাস নির্বাচন করা যাবে)</label><div id="monthChoices" class="monthgrid"></div><div class="grid"><div><label>মোট জমা (₹)</label><input id="pAmount" type="number" min="1" placeholder="যেমন 1000"></div><div><label>পেমেন্ট পদ্ধতি</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select></div></div><button id="savePaymentBtn">Payment Save করুন</button><p id="paymentMsg" class="muted"></p><div class="notice">আংশিক টাকা দিলে নির্বাচিত মাসগুলিতে ধারাবাহিকভাবে আগে পুরোনো মাসের বকেয়া মেটানো হবে। WhatsApp মেসেজ নিজে Send করতে হবে।</div></div></section>
-<section id="tab-history" class="tab hidden"><div class="card"><h2>Payment History</h2><input id="historySearch" placeholder="শিক্ষার্থীর নাম দিয়ে খুঁজুন"><div id="historyList"></div></div></section>
-<section id="tab-report" class="tab hidden"><div class="card"><h2>মাসিক রিপোর্ট</h2><label>মাস নির্বাচন করুন</label><input id="reportMonth" type="month"><div class="grid"><div><div class="muted">নির্বাচিত মাসে জমা</div><div class="stat" id="reportPaid">₹0</div></div><div><div class="muted">লেনদেন সংখ্যা</div><div class="stat" id="reportCount">0</div></div></div><div id="reportList"></div></div></section>
-<section id="tab-settings" class="tab hidden"><div class="card"><h2>শ্রেণিভিত্তিক মাসিক ফি</h2><p class="muted">এখানে পরিবর্তন করলে নতুন শিক্ষার্থী যোগ করার সময় সেই ফি প্রস্তাবিত হবে।</p><div class="grid" id="feeFields"></div><button id="saveFeesBtn">Fee Settings Save</button><p id="feeMsg" class="muted"></p></div><div class="card"><h2>ডেটা ও সিঙ্ক</h2><p class="muted">ডেটা Firebase Cloud Firestore-এ সংরক্ষিত হয় এবং দুই অ্যাডমিনের মধ্যে সিঙ্ক হয়। এই সংস্করণে ডেটা দেখতে ও জমা দিতে ইন্টারনেট সংযোগ লাগবে।</p></div></section>
-</main></div>
+ <div class="nav">
+  <button data-tab="home" class="active">Dashboard</button><button data-tab="students">Students</button><button data-tab="payment">Payment</button><button data-tab="history">History</button><button data-tab="report">Report</button><button data-tab="settings">Settings</button>
+ </div>
+ <section id="tab-home" class="tab">
+  <div class="card"><div class="row"><div><h2 style="margin:0">মাসিক Dashboard</h2><div class="muted">নির্বাচিত মাসের সম্পূর্ণ হিসাব</div></div><div style="min-width:145px"><input id="dashboardMonth" type="month"></div></div></div>
+  <div class="grid">
+   <div class="statbox"><div class="statlabel">মোট শিক্ষার্থী</div><div class="stat" id="dashStudents">0</div></div>
+   <div class="statbox clickable" id="paidCard"><div class="statlabel">এই মাসে সম্পূর্ণ Paid</div><div class="stat" id="dashPaidCount">0</div><div class="muted">তালিকা দেখতে চাপ দিন</div></div>
+   <div class="statbox clickable" id="dueCard"><div class="statlabel">এই মাসে বাকি</div><div class="stat" id="dashDueCount">0</div><div class="muted">বকেয়া তালিকা দেখতে চাপ দিন</div></div>
+  </div>
+  <div class="card"><h2>মাসের ফি হিসাব</h2>
+   <div class="grid">
+    <div class="statbox"><div class="statlabel">মাসের মোট নির্ধারিত ফি</div><div class="stat" id="dashExpected">₹0</div></div>
+    <div class="statbox"><div class="statlabel">মোট আদায়</div><div class="stat" id="dashCollected">₹0</div></div>
+    <div class="statbox"><div class="statlabel">মোট বকেয়া</div><div class="stat" id="dashOutstanding">₹0</div></div>
+   </div><div class="progress"><span id="dashProgress" style="width:0%"></span></div><div id="dashProgressText" class="muted" style="margin-top:6px"></div>
+  </div>
+  <div class="card"><h2 id="quickListTitle">সাম্প্রতিক জমা</h2><div id="dashboardList"></div></div>
+  <div class="card"><h2>সাম্প্রতিক পেমেন্ট</h2><div id="recentPayments"></div></div>
+ </section>
+ <section id="tab-students" class="tab hidden">
+  <div class="card"><h2>নতুন শিক্ষার্থী যোগ করুন</h2>
+   <div class="grid"><div><label>শিক্ষার্থীর নাম</label><input id="sName" placeholder="নাম"></div>
+    <div><label>শ্রেণি</label><select id="sClass"><option value="">শ্রেণি নির্বাচন</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option></select></div>
+    <div><label>অভিভাবকের মোবাইল</label><input id="sPhone" inputmode="numeric" placeholder="WhatsApp নম্বর"></div>
+    <div><label>মাসিক ফি (₹)</label><input id="sFee" type="number" min="0" placeholder="যেমন 600"></div></div>
+   <button id="addStudentBtn">শিক্ষার্থী যোগ করুন</button><p id="studentMsg" class="muted"></p>
+  </div>
+  <div class="card"><h2>শ্রেণিভিত্তিক শিক্ষার্থীদের তালিকা</h2><div class="classgrid" id="classButtons"></div><hr>
+   <div class="row"><h3 id="classListTitle">সব শিক্ষার্থী</h3><span id="classCount" class="pill">0 জন</span></div>
+   <input id="studentSearch" placeholder="নাম লিখে খুঁজুন..."><div id="studentList"></div>
+  </div>
+ </section>
+ <section id="tab-payment" class="tab hidden"><div class="card"><h2>শিক্ষার্থীর ফি জমা</h2>
+  <label>শ্রেণি নির্বাচন করুন</label><select id="pClass"><option value="">সব শ্রেণি</option></select>
+  <label>শিক্ষার্থীর নাম লিখুন</label><input id="pSearch" list="studentOptions" placeholder="নামের প্রথম অক্ষর লিখুন"><datalist id="studentOptions"></datalist><input id="pStudentId" type="hidden"><div id="studentInfo" class="muted"></div>
+  <label>যে মাসগুলির টাকা জমা দেবেন (একাধিক মাস নির্বাচন করা যাবে)</label><div id="monthChoices" class="monthgrid"></div>
+  <div class="grid"><div><label>মোট জমা (₹)</label><input id="pAmount" type="number" min="1" placeholder="যেমন 1000"></div><div><label>পেমেন্ট পদ্ধতি</label><select id="pMethod"><option>Cash</option><option>UPI</option><option>Bank</option><option>Other</option></select></div></div>
+  <button id="savePaymentBtn">Payment Save করুন</button><p id="paymentMsg" class="muted"></p>
+  <div class="notice">আংশিক টাকা দিলে নির্বাচিত মাসগুলিতে আগে পুরোনো মাসের বকেয়া মেটানো হবে। WhatsApp-এ মেসেজ খুলবে; Send আপনাকে নিজে করতে হবে।</div>
+ </div></section>
+ <section id="tab-history" class="tab hidden"><div class="card"><h2>Payment History</h2><input id="historySearch" placeholder="শিক্ষার্থীর নাম দিয়ে খুঁজুন"><div id="historyList"></div></div></section>
+ <section id="tab-report" class="tab hidden"><div class="card"><h2>মাসিক রিপোর্ট</h2><label>মাস নির্বাচন করুন</label><input id="reportMonth" type="month"><div class="grid"><div class="statbox"><div class="statlabel">মাসের মোট নির্ধারিত ফি</div><div class="stat" id="reportExpected">₹0</div></div><div class="statbox"><div class="statlabel">নির্বাচিত মাসে আদায়</div><div class="stat" id="reportPaid">₹0</div></div><div class="statbox"><div class="statlabel">লেনদেন সংখ্যা</div><div class="stat" id="reportCount">0</div></div><div class="statbox"><div class="statlabel">বকেয়া</div><div class="stat" id="reportDue">₹0</div></div></div><div id="reportList"></div></div></section>
+ <section id="tab-settings" class="tab hidden">
+  <div class="card"><h2>শ্রেণিভিত্তিক মাসিক ফি</h2><p class="muted">এখানে পরিবর্তন করলে নতুন শিক্ষার্থী যোগ করার সময় সেই ফি প্রস্তাবিত হবে।</p><div class="grid" id="feeFields"></div><button id="saveFeesBtn">Fee Settings Save</button><p id="feeMsg" class="muted"></p></div>
+  <div class="card"><h2>ডেটা ও সিঙ্ক</h2><p class="muted">ডেটা Firebase Cloud Firestore-এ সংরক্ষিত হয় এবং দুই অ্যাডমিনের মধ্যে সিঙ্ক হয়। এই সংস্করণে ডেটা দেখতে ও জমা দিতে ইন্টারনেট সংযোগ লাগবে।</p></div>
+  <div class="card"><h2>অ্যাকাউন্ট</h2><p class="muted">বর্তমান অ্যাকাউন্টের নিরাপদে Logout করুন।</p><button id="logoutBtn" class="danger">Logout</button></div>
+ </section>
+</main>
+</div>
 <script>
-// Show a useful message if the Firebase module fails to load or initialize.
-window.__shikhanirModuleReady = false;
-window.addEventListener('error', function () {
-  var box = document.getElementById('loginMsg');
-  if (box && !window.__shikhanirModuleReady) {
-    box.textContent = 'অ্যাপের Firebase কোড লোড হয়নি। ইন্টারনেট সংযোগ ও GitHub Pages deployment পরীক্ষা করতে হবে।';
-  }
-});
-window.addEventListener('unhandledrejection', function (event) {
-  var box = document.getElementById('loginMsg');
-  if (box) box.textContent = 'Firebase সমস্যা: ' + (event.reason && event.reason.message ? event.reason.message : 'অজানা সমস্যা');
-});
-window.setTimeout(function () {
-  if (!window.__shikhanirModuleReady) {
-    var box = document.getElementById('loginMsg');
-    if (box) box.textContent = 'অ্যাপের কোড চালু হয়নি। GitHub Pages-এ নতুন ফাইল প্রকাশ হয়েছে কি না পরীক্ষা করতে হবে।';
-  }
-}, 7000);
+window.__shikhanirModuleReady=false;
+window.addEventListener('error',()=>{const x=document.getElementById('loginMsg');if(x&&!window.__shikhanirModuleReady)x.textContent='অ্যাপের কোড লোড হয়নি। ইন্টারনেট ও GitHub Pages পরীক্ষা করুন।'});
+window.setTimeout(()=>{if(!window.__shikhanirModuleReady){const x=document.getElementById('loginMsg');if(x)x.textContent='অ্যাপ চালু হয়নি। পেজ Refresh করে আবার চেষ্টা করুন।'}},8000);
 </script>
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
-import { getFirestore, collection, doc, addDoc, setDoc, deleteDoc, onSnapshot, getDocs, runTransaction, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import{initializeApp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,setPersistence,browserLocalPersistence}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+import{getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,serverTimestamp}from'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyA9jBuzJZawIC99x00RK-rYEeyOuxUCx3g',authDomain:'shikhanir-study-center.firebaseapp.com',projectId:'shikhanir-study-center',storageBucket:'shikhanir-study-center.firebasestorage.app',messagingSenderId:'1075035636858',appId:'1:1075035636858:web:8f669e49df77fac89167c3',measurementId:'G-GNQ410V5J9'};
 const ALLOWED=['wlesSORzHIZ4dr7xFUK2QQ4SVph2','D1MMxfHiu4WmRj6sDI9TyCB1trA2'];
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id), money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
-const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-let currentUser=null,students=[],payments=[],fees={},unsubs=[];
-const classes=['V','VI','VII','VIII','IX','X','XI','XII'];
-function msg(id,t){$(id).textContent=t}
-function monthKey(y,m){return `${y}-${String(m+1).padStart(2,'0')}`}
-function monthLabel(key){const [y,m]=key.split('-').map(Number);return `${months[m-1]} ${y}`}
-function currentMonth(){const d=new Date();return monthKey(d.getFullYear(),d.getMonth())}
-function monthRange(end=currentMonth(),start='2026-01'){let a=[],d=new Date(start+'-01'),last=new Date(end+'-01');while(d<=last&&a.length<120){a.push(monthKey(d.getFullYear(),d.getMonth()));d.setMonth(d.getMonth()+1)}return a}
-function allocationsOf(p){if(Array.isArray(p.allocations))return p.allocations; if(p.month)return [{month:p.month,amount:Number(p.amount||0)}];return []}
-function paidFor(sid,key,excludeId=null){return payments.filter(p=>p.studentId===sid&&p.id!==excludeId).reduce((sum,p)=>sum+allocationsOf(p).filter(a=>a.month===key).reduce((v,a)=>v+Number(a.amount||0),0),0)}
-function feeFor(s){return Number(s.monthlyFee??fees[s.class]??0)}
-function dueFor(s,key){return Math.max(0,feeFor(s)-paidFor(s.id,key))}
-function totalDue(s){return monthRange().reduce((sum,k)=>sum+dueFor(s,k),0)}
-function startListeners(){unsubs.forEach(f=>f());unsubs=[];
- unsubs.push(onSnapshot(collection(db,'students'),snap=>{students=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>console.error(e)));
- unsubs.push(onSnapshot(collection(db,'payments'),snap=>{payments=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>console.error(e)));
- unsubs.push(onSnapshot(doc(db,'settings','main'),snap=>{fees=snap.exists()?(snap.data().fees||{}):{};renderFeeFields();renderAll()},e=>console.error(e)));
-}
-function showTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$('tab-'+name).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===name)})}
-function adminShort(uid){if(uid==='D1MMxfHiu4WmRj6sDI9TyCB1trA2')return 'SK';if(uid==='wlesSORzHIZ4dr7xFUK2QQ4SVph2')return 'MP';return '—'}
-function adminName(uid){return adminShort(uid)==='SK'?'SK SAHENSA':adminShort(uid)==='MP'?'MP':'Admin'}
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-$('loginBtn').onclick=async()=>{msg('loginMsg','লগইন হচ্ছে...');try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){msg('loginMsg','লগইন হয়নি: '+(e.code||e.message||'সমস্যা হয়েছে') )}};
-$('forgotBtn').onclick=async()=>{const email=$('email').value.trim();if(!email){msg('loginMsg','প্রথমে Email ঘরে আপনার Email লিখুন।');$('email').focus();return}try{await sendPasswordResetEmail(auth,email);msg('loginMsg','Password Reset করার লিংক আপনার Email-এ পাঠানো হয়েছে। Inbox/Spam দেখুন।')}catch(e){msg('loginMsg','Reset Email পাঠানো যায়নি। Email ঠিক আছে কি না দেখুন। ('+e.code+')')}};
-$('reportMonth').value=currentMonth();$('reportMonth').onchange=renderReport;
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),$=id=>document.getElementById(id);
+const classes=['V','VI','VII','VIII','IX','X','XI','XII'],months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+let currentUser=null,students=[],payments=[],fees={},unsubs=[],selectedClass='V',listMode='class';
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN'),msg=(id,t)=>$(id).textContent=t;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const monthKey=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
+const currentMonth=()=>{let d=new Date();return monthKey(d.getFullYear(),d.getMonth())};
+const monthLabel=k=>{let [y,m]=k.split('-').map(Number);return `${months[m-1]} ${y}`};
+const monthRange=(end=currentMonth(),start='2026-01')=>{let a=[],d=new Date(start+'-01T00:00:00'),last=new Date(end+'-01T00:00:00');while(d<=last&&a.length<120){a.push(monthKey(d.getFullYear(),d.getMonth()));d.setMonth(d.getMonth()+1)}return a};
+const allocationsOf=p=>Array.isArray(p.allocations)?p.allocations:(p.month?[{month:p.month,amount:Number(p.amount||p.total||0)}]:[]);
+const adminShort=uid=>uid===ALLOWED[1]?'SK':uid===ALLOWED[0]?'MP':'—';
+const feeFor=s=>Number(s.monthlyFee??fees[s.class]??0);
+function isEnrolledInMonth(s,k){if(!s.createdAt||!s.createdAt.toDate)return true;let d=s.createdAt.toDate(),end=new Date(k+'-01T23:59:59');end.setMonth(end.getMonth()+1);end.setDate(0);return d<=end}
+function paidFor(sid,k){return payments.reduce((sum,p)=>sum+(p.studentId===sid?allocationsOf(p).filter(a=>a.month===k).reduce((v,a)=>v+Number(a.amount||0),0):0),0)}
+function dueFor(s,k){return isEnrolledInMonth(s,k)?Math.max(0,feeFor(s)-paidFor(s.id,k)):0}
+function expectedFor(k){return students.filter(s=>isEnrolledInMonth(s,k)).reduce((v,s)=>v+feeFor(s),0)}
+function collectedFor(k){return payments.reduce((v,p)=>v+allocationsOf(p).filter(a=>a.month===k).reduce((x,a)=>x+Number(a.amount||0),0),0)}
+function dueTotalFor(k){return students.reduce((v,s)=>v+dueFor(s,k),0)}
+function showTab(n){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$('tab-'+n).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));if(n==='students')renderStudents();if(n==='history')renderHistory();if(n==='report')renderReport();if(n==='settings')renderFeeFields()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function startListeners(){unsubs.forEach(f=>f());unsubs=[];unsubs.push(onSnapshot(collection(db,'students'),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>alert('Student data load সমস্যা: '+e.message)));unsubs.push(onSnapshot(collection(db,'payments'),s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>alert('Payment data load সমস্যা: '+e.message)));unsubs.push(onSnapshot(doc(db,'settings','main'),s=>{fees=s.exists()?(s.data().fees||{}):{};renderFeeFields();renderAll()},e=>console.error(e)))}
+$('loginBtn').onclick=async()=>{msg('loginMsg','লগইন হচ্ছে...');try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){msg('loginMsg','লগইন হয়নি: '+(e.code||e.message||'সমস্যা হয়েছে'))}};
+$('forgotBtn').onclick=async()=>{let email=$('email').value.trim();if(!email){msg('loginMsg','প্রথমে Email লিখুন।');return}try{await sendPasswordResetEmail(auth,email);msg('loginMsg','Password Reset লিংক Email-এ পাঠানো হয়েছে। Inbox/Spam দেখুন।')}catch(e){msg('loginMsg','Reset Email পাঠানো যায়নি: '+e.code)}};
 $('logoutBtn').onclick=()=>signOut(auth);
-window.__shikhanirModuleReady = true;
-onAuthStateChanged(auth,user=>{currentUser=user;if(user&&ALLOWED.includes(user.uid)){ $('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('profileArea').classList.remove('hidden');const short=adminShort(user.uid);$('adminBadge').textContent=short;$('profileName').textContent=adminName(user.uid);$('adminLabel').textContent=short+' · '+(user.email||'Admin');startListeners();showTab('home')}else{unsubs.forEach(f=>f());unsubs=[];$('app').classList.add('hidden');$('profileArea').classList.add('hidden');$('loginBox').classList.remove('hidden');if(user)signOut(auth)}});
-$('addStudentBtn').onclick=async()=>{const name=$('sName').value.trim(),cls=$('sClass').value,phone=$('sPhone').value.trim(),fee=Number($('sFee').value||fees[cls]||0);if(!name||!cls){msg('studentMsg','নাম ও শ্রেণি অবশ্যই দিন।');return}try{await addDoc(collection(db,'students'),{name,class:cls,phone,monthlyFee:fee,createdAt:serverTimestamp()});$('sName').value='';$('sPhone').value='';$('sFee').value='';msg('studentMsg','শিক্ষার্থী যোগ হয়েছে।')}catch(e){msg('studentMsg','সমস্যা হয়েছে: '+e.message)}};
+onAuthStateChanged(auth,user=>{currentUser=user;if(user&&ALLOWED.includes(user.uid)){$('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('profileArea').classList.remove('hidden');$('adminBadge').textContent=adminShort(user.uid);startListeners();$('dashboardMonth').value=currentMonth();$('reportMonth').value=currentMonth();showTab('home')}else{unsubs.forEach(f=>f());unsubs=[];$('app').classList.add('hidden');$('profileArea').classList.add('hidden');$('loginBox').classList.remove('hidden');if(user)signOut(auth)}});
+$('dashboardMonth').onchange=renderDashboard;$('reportMonth').onchange=renderReport;
+$('addStudentBtn').onclick=async()=>{let name=$('sName').value.trim(),cls=$('sClass').value,phone=$('sPhone').value.trim(),fee=Number($('sFee').value||fees[cls]||0);if(!name||!cls){msg('studentMsg','নাম ও শ্রেণি অবশ্যই দিন।');return}try{await addDoc(collection(db,'students'),{name,class:cls,phone,monthlyFee:fee,createdAt:serverTimestamp()});$('sName').value='';$('sPhone').value='';$('sFee').value='';$('sClass').value='';msg('studentMsg','শিক্ষার্থী যোগ হয়েছে।')}catch(e){msg('studentMsg','সমস্যা হয়েছে: '+e.message)}};
 $('sClass').onchange=()=>{$('sFee').value=fees[$('sClass').value]??''};
+function renderClassButtons(){ $('classButtons').innerHTML=classes.map(c=>`<button class="classbtn ${selectedClass===c?'active':''}" data-class="${c}">Class ${c}<br><small>${students.filter(s=>String(s.class)===c).length} জন</small></button>`).join('');document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{selectedClass=b.dataset.class;renderStudents()})}
 $('studentSearch').oninput=renderStudents;
-function renderStudents(){const q=$('studentSearch').value.toLowerCase();const list=students.filter(s=>s.name.toLowerCase().includes(q)||String(s.class).toLowerCase().includes(q));$('studentList').innerHTML=list.length?list.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="pill">Class ${esc(s.class)}</span><div class="muted">মাসিক ফি ${money(feeFor(s))} · মোবাইল ${esc(s.phone||'—')} · বকেয়া ${money(totalDue(s))}</div><button class="danger" data-del="${s.id}">Delete</button></div>`).join(''):'<div class="empty">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(confirm('শিক্ষার্থীটি মুছবেন? পুরোনো payment history থাকবে।'))await deleteDoc(doc(db,'students',b.dataset.del))})}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderMonthChoices(){const keys=monthRange();$('monthChoices').innerHTML=keys.map(k=>`<label class="month"><input type="checkbox" value="${k}"> ${monthLabel(k)}</label>`).join('')}
+function renderStudents(){renderClassButtons();let q=$('studentSearch').value.trim().toLowerCase(),arr=students.filter(s=>String(s.class)===selectedClass&&((s.name||'').toLowerCase().includes(q)||String(s.phone||'').includes(q)));$('classListTitle').textContent='Class '+selectedClass+' শিক্ষার্থীদের তালিকা';$('classCount').textContent=students.filter(s=>String(s.class)===selectedClass).length+' জন';$('studentList').innerHTML=arr.length?arr.sort((a,b)=>a.name.localeCompare(b.name,'bn')).map(s=>`<div class="item"><b>${esc(s.name)}</b><div class="muted">মাসিক ফি ${money(feeFor(s))} · মোবাইল ${esc(s.phone||'—')}</div><button class="light" data-edit="${s.id}">Edit</button><button class="danger" data-del="${s.id}">Delete</button></div>`).join(''):'<div class="empty">এই ক্লাসে কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{let s=students.find(x=>x.id===b.dataset.del);if(s&&confirm(`${s.name} মুছবেন? পুরোনো Payment History থাকবে।`))await deleteDoc(doc(db,'students',s.id))});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{let s=students.find(x=>x.id===b.dataset.edit);if(!s)return;let name=prompt('শিক্ষার্থীর নাম',s.name);if(name===null)return;let phone=prompt('অভিভাবকের মোবাইল',s.phone||'');if(phone===null)return;let fee=prompt('মাসিক ফি',String(feeFor(s)));if(fee===null)return;try{await setDoc(doc(db,'students',s.id),{name:name.trim(),phone:phone.trim(),monthlyFee:Number(fee),class:s.class,updatedAt:serverTimestamp()},{merge:true})}catch(e){alert('Edit করা যায়নি: '+e.message)}})}
+function renderDashboard(){let k=$('dashboardMonth').value||currentMonth(),eligible=students.filter(s=>isEnrolledInMonth(s,k)),paid=eligible.filter(s=>dueFor(s,k)===0),unpaid=eligible.filter(s=>dueFor(s,k)>0),expected=expectedFor(k),collected=collectedFor(k),due=dueTotalFor(k);$('dashStudents').textContent=students.length;$('dashPaidCount').textContent=paid.length;$('dashDueCount').textContent=unpaid.length;$('dashExpected').textContent=money(expected);$('dashCollected').textContent=money(collected);$('dashOutstanding').textContent=money(due);let pct=expected?Math.min(100,collected/expected*100):0;$('dashProgress').style.width=pct+'%';$('dashProgressText').textContent=`নির্ধারিত ফির ${pct.toFixed(1)}% আদায়
+`;
+const list = $('dashboardList');
+list.innerHTML = payments.slice().sort((a,b)=>(b.date?.seconds||0)-(a.date?.seconds||0)).slice(0,5).map(p=>`
+<div class="item">
+<b>${esc(p.studentName)}</b>
+<div class="muted">${esc(p.studentClass)} · ${money(p.total)} · ${esc(p.method||'Cash')}</div>
+</div>`).join('') || '<div class="empty">এখনও কোনো পেমেন্ট নেই।</div>';
+
+$('recentPayments').innerHTML = payments.slice().sort((a,b)=>(b.date?.seconds||0)-(a.date?.seconds||0)).slice(0,5).map(p=>`
+<div class="item">
+<b>${esc(p.studentName)}</b>
+<div class="muted">${money(p.total)} · ${esc(p.studentClass)} · ${adminShort(p.adminUid)}</div>
+</div>`).join('') || '<div class="empty">কোনো পেমেন্ট নেই।</div>';
+}
+
+function showDashboardList(type){
+let k=$('dashboardMonth').value||currentMonth();
+let arr=students.filter(s=>isEnrolledInMonth(s,k));
+if(type==='paid') arr=arr.filter(s=>dueFor(s,k)===0);
+else arr=arr.filter(s=>dueFor(s,k)>0);
+
+$('quickListTitle').textContent=type==='paid'?'সম্পূর্ণ Paid শিক্ষার্থীদের তালিকা':'বকেয়া শিক্ষার্থীদের তালিকা';
+
+$('dashboardList').innerHTML=arr.length?arr.map(s=>`
+<div class="item">
+<b>${esc(s.name)}</b>
+<div class="muted">Class ${esc(s.class)} · মাসিক ফি ${money(feeFor(s))} · বকেয়া ${money(dueFor(s,k))}</div>
+</div>`).join(''):'<div class="empty">কোনো শিক্ষার্থী নেই।</div>';
+}
+
+$('paidCard').onclick=()=>showDashboardList('paid');
+$('dueCard').onclick=()=>showDashboardList('due');
+
+function renderAll(){
+renderDashboard();
+renderStudents();
+renderPaymentStudentOptions();
+renderHistory();
+renderReport();
+ 
+function renderPaymentStudentOptions(){
+let cls=$('pClass').value;
+let arr=students.filter(s=>!cls||String(s.class)===cls);
+$('studentOptions').innerHTML=arr.map(s=>`<option value="${esc(s.name)} — ${esc(s.class)}"></option>`).join('');
+}
+
+$('pClass').onchange=()=>{
+$('pSearch').value='';
+$('pStudentId').value='';
+$('studentInfo').textContent='';
+renderPaymentStudentOptions();
 renderMonthChoices();
-$('pSearch').oninput=()=>{const q=$('pSearch').value.trim().toLowerCase();const s=students.find(x=>x.name.toLowerCase()===q);$('pStudentId').value=s?.id||'';$('studentInfo').textContent=s?`শ্রেণি: ${s.class} | মাসিক ফি: ${money(feeFor(s))} | মোট বকেয়া: ${money(totalDue(s))}`:''};
-$('savePaymentBtn').onclick=async()=>{const s=students.find(x=>x.id===$('pStudentId').value),selected=[...$('monthChoices').querySelectorAll('input:checked')].map(x=>x.value).sort(),amount=Number($('pAmount').value);if(!s){msg('paymentMsg','আগে তালিকা থেকে সঠিক শিক্ষার্থীর নাম লিখে নির্বাচন করুন।');return}if(!selected.length||!amount||amount<=0){msg('paymentMsg','মাস নির্বাচন করুন এবং জমার টাকা লিখুন।');return}const totalOutstanding=selected.reduce((v,k)=>v+dueFor(s,k),0);if(amount>totalOutstanding){msg('paymentMsg',`নির্বাচিত মাসগুলির মোট বকেয়া ${money(totalOutstanding)}। এর বেশি জমা নেওয়া যাবে না।`);return}let left=amount,allocations=[];for(const k of selected){const due=dueFor(s,k),take=Math.min(due,left);if(take>0){allocations.push({month:k,amount:take});left-=take}if(left<=0)break}const afterSelected=selected.map(k=>({month:k,fee:feeFor(s),paidBefore:paidFor(s.id,k),paidNow:allocations.find(a=>a.month===k)?.amount||0,remaining:Math.max(0,dueFor(s,k)-(allocations.find(a=>a.month===k)?.amount||0))}));const outstandingAfter=monthRange().reduce((v,k)=>v+Math.max(0,feeFor(s)-paidFor(s.id,k)-(allocations.find(a=>a.month===k)?.amount||0)),0);try{const rec={studentId:s.id,studentName:s.name,studentClass:s.class,allocations,total:amount,method:$('pMethod').value,date:new Date().toISOString(),adminUid:currentUser.uid,adminEmail:currentUser.email||''};await addDoc(collection(db,'payments'),rec);const lines=afterSelected.filter(x=>x.paidNow>0).map(x=>`${monthLabel(x.month)} — ফি ${money(x.fee)} | জমা ${money(x.paidNow)} | বাকি ${money(x.remaining)}`).join('\n');const text=`🎓 শিক্ষানীড় স্টাডি সেন্টার\n\nফি জমার বিবরণ\n\nপ্রিয় অভিভাবক,\nআপনার সন্তানের ফি জমার হিসাব নিচে দেওয়া হলো।\n\nশিক্ষার্থীর নাম: ${s.name}\nশ্রেণি: ${s.class}\n\nমাসভিত্তিক হিসাব:\n${lines}\n\nমোট জমা: ${money(amount)}\nমোট বকেয়া: ${money(outstandingAfter)}\n\nশিক্ষানীড় স্টাডি সেন্টারের উপর আস্থা রাখার জন্য আন্তরিক ধন্যবাদ।\n\nশিক্ষানীড় স্টাডি সেন্টার`;msg('paymentMsg','পেমেন্ট সেভ হয়েছে। WhatsApp খুলছে...');$('pAmount').value='';$('monthChoices').querySelectorAll('input').forEach(x=>x.checked=false);if(s.phone){const phone=s.phone.replace(/\D/g,'');window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`,'_blank')}else{await navigator.clipboard?.writeText(text);alert('অভিভাবকের মোবাইল নম্বর নেই। Receipt কপি করার চেষ্টা করা হয়েছে।\n\n'+text)}}catch(e){msg('paymentMsg','পেমেন্ট সেভ হয়নি: '+e.message)}};
+};
+
+$('pSearch').oninput=()=>{
+let value=$('pSearch').value.trim();
+let s=students.find(x=>`${x.name} — ${x.class}`===value);
+if(!s)s=students.find(x=>x.name.toLowerCase()===value.toLowerCase()&&(!$('pClass').value||x.class===$('pClass').value));
+$('pStudentId').value=s?s.id:'';
+if(s){
+$('studentInfo').textContent=`Class ${s.class} · মাসিক ফি ${money(feeFor(s))} · মোবাইল ${s.phone||'নেই'}`;
+renderMonthChoices();
+}else{
+$('studentInfo').textContent='তালিকা থেকে সঠিক শিক্ষার্থী নির্বাচন করুন।';
+}
+};
+
+function renderMonthChoices(){
+let sid=$('pStudentId').value;
+let s=students.find(x=>x.id===sid);
+let range=monthRange();
+$('monthChoices').innerHTML=range.map(k=>{
+let due=s?dueFor(s,k):0;
+return `<label class="monthchoice">
+<input type="checkbox" value="${k}" ${due<=0?'disabled':''}>
+<span>${monthLabel(k)}<br><small>বাকি ${money(due)}</small></span>
+</label>`;
+}).join('');
+}
+
+$('savePaymentBtn').onclick=async()=>{
+let sid=$('pStudentId').value;
+let s=students.find(x=>x.id===sid);
+let amount=Number($('pAmount').value);
+let selected=[...document.querySelectorAll('#monthChoices input:checked')].map(x=>x.value).sort();
+if(!s){msg('paymentMsg','আগে সঠিক শিক্ষার্থী নির্বাচন করুন।');return}
+if(!selected.length){msg('paymentMsg','অন্তত একটি মাস নির্বাচন করুন।');return}
+if(!Number.isFinite(amount)||amount<=0){msg('paymentMsg','সঠিক জমার পরিমাণ লিখুন।');return}
+
+let allocations=[],remaining=amount;
+for(let k of selected){
+let due=dueFor(s,k);
+let pay=Math.min(due,remaining);
+if(pay>0){allocations.push({month:k,amount:pay});remaining-=pay}
+if(remaining<=0)break;
+}
+if(remaining>0){
+msg('paymentMsg','নির্বাচিত মাসগুলির বকেয়ার চেয়ে বেশি টাকা জমা দেওয়া যাবে না।');
+return;
+}
+if(!allocations.length){msg('paymentMsg','নির্বাচিত মাসগুলিতে কোনো বকেয়া নেই।');return}
+if(!confirm(`${s.name}-এর ${money(amount)} জমা সংরক্ষণ করবেন?`))return;
+
+$('savePaymentBtn').disabled=true;
+try{
+await addDoc(collection(db,'payments'),{
+studentId:s.id,
+studentName:s.name,
+studentClass:s.class,
+allocations,
+total:amount,
+method:$('pMethod').value,
+date:serverTimestamp(),
+adminUid:currentUser.uid,
+adminEmail:currentUser.email||''
+});
+msg('paymentMsg','পেমেন্ট সফলভাবে সংরক্ষিত হয়েছে।');
+$('pAmount').value='';
+document.querySelectorAll('#monthChoices input').forEach(x=>x.checked=false);
+
+let dueText=allocations.map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join('\n');
+let totalDue=allocations.reduce((v,a)=>v+dueFor(s,a.month)-a.amount,0);
+let receipt=`শিক্ষানীড় স্টাডি সেন্টার\nPayment Receipt\nশিক্ষার্থী: ${s.name}\nশ্রেণি: ${s.class}\nজমার বিবরণ:\n${dueText}\nমোট জমা: ${money(amount)}\nনির্বাচিত মাসগুলির অবশিষ্ট বকেয়া: ${money(totalDue)}\nপেমেন্ট পদ্ধতি: ${$('pMethod').value}`;
+if(s.phone){
+let phone=s.phone.replace(/\D/g,'');
+if(phone.length===10)phone='91'+phone;
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(receipt),'_blank');
+}
+}catch(e){
+msg('paymentMsg','পেমেন্ট সংরক্ষণ হয়নি: '+e.message);
+}
+finally{$('savePaymentBtn').disabled=false}
+};
+ 
+function dateText(v){
+if(v&&v.toDate)return v.toDate().toLocaleDateString('en-IN');
+return '—';
+}
+
+function renderHistory(){
+let q=$('historySearch').value.trim().toLowerCase();
+let arr=payments.filter(p=>(p.studentName||'').toLowerCase().includes(q));
+arr.sort((a,b)=>(b.date?.seconds||0)-(a.date?.seconds||0));
+
+$('historyList').innerHTML=arr.length?arr.map(p=>{
+let allocations=allocationsOf(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' · ');
+return `<div class="item">
+<div class="row"><b>${esc(p.studentName)}</b><span class="admin-pill">${adminShort(p.adminUid)}</span></div>
+<div class="muted">Class ${esc(p.studentClass)} · ${dateText(p.date)}</div>
+<div>${money(p.total)} · ${esc(p.method||'Cash')}</div>
+<div class="muted">${esc(allocations)}</div>
+</div>`;
+}).join(''):'<div class="empty">কোনো পেমেন্ট পাওয়া যায়নি।</div>';
+}
 $('historySearch').oninput=renderHistory;
-function renderHistory(){const q=$('historySearch').value.toLowerCase();const arr=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).filter(p=>(p.studentName||'').toLowerCase().includes(q));$('historyList').innerHTML=arr.length?arr.map(p=>`<div class="item"><b>${esc(p.studentName||'শিক্ষার্থী')}</b> · Class ${esc(p.studentClass||'')}<div class="muted">${new Date(p.date||Date.now()).toLocaleString('bn-IN')} · ${esc(p.method||'')}</div><div>${allocationsOf(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' | ')}</div><b>মোট: ${money(p.total||p.amount)}</b><div class="muted">টাকা গ্রহণ করেছেন: <span class="admin-pill">${adminShort(p.adminUid)}</span> ${adminName(p.adminUid)}</div></div>`).join(''):'<div class="empty">কোনো Payment History নেই।</div>'}
-function renderReport(){const key=$('reportMonth').value||currentMonth();const rows=payments.map(p=>({...p,monthAmount:allocationsOf(p).filter(a=>a.month===key).reduce((n,a)=>n+Number(a.amount||0),0)})).filter(p=>p.monthAmount>0).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));$('reportPaid').textContent=money(rows.reduce((n,p)=>n+p.monthAmount,0));$('reportCount').textContent=rows.length;$('reportList').innerHTML=rows.length?rows.map(p=>`<div class="item"><b>${esc(p.studentName||'শিক্ষার্থী')}</b> · Class ${esc(p.studentClass||'')}<div>${monthLabel(key)} — ${money(p.monthAmount)}</div><div class="muted">গ্রহণ করেছেন <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">এই মাসে কোনো জমা নেই।</div>'}
-function renderFeeFields(){$('feeFields').innerHTML=classes.map(c=>`<div><label>Class ${c} (₹)</label><input type="number" min="0" id="fee_${c}" value="${Number(fees[c]||0)}"></div>`).join('')}
-$('saveFeesBtn').onclick=async()=>{const next={};classes.forEach(c=>next[c]=Number($('fee_'+c).value||0));try{await setDoc(doc(db,'settings','main'),{fees:next},{merge:true});msg('feeMsg','Fee settings সংরক্ষিত হয়েছে।')}catch(e){msg('feeMsg','সমস্যা: '+e.message)}};
-function renderAll(){renderStudents();renderHistory();renderReport();$('studentOptions').innerHTML=students.map(s=>`<option value="${esc(s.name)}"></option>`).join('');$('totalStudents').textContent=students.length;$('totalPaid').textContent=money(payments.reduce((v,p)=>v+Number(p.total??p.amount??0),0));$('monthPaid').textContent=money(payments.reduce((v,p)=>v+allocationsOf(p).filter(a=>a.month===currentMonth()).reduce((n,a)=>n+Number(a.amount||0),0),0));$('totalDue').textContent=money(students.reduce((v,s)=>v+totalDue(s),0));const recent=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,5);$('recentPayments').innerHTML=recent.length?recent.map(p=>`<div class="item">${esc(p.studentName||'')} — <b>${money(p.total??p.amount)}</b><div class="muted">${new Date(p.date||Date.now()).toLocaleDateString('bn-IN')} · গ্রহণ করেছেন <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">এখনও কোনো জমা নেই।</div>'}
-</script></body></html>
+
+function renderReport(){
+let k=$('reportMonth').value||currentMonth();
+let expected=expectedFor(k),paid=collectedFor(k),due=dueTotalFor(k);
+let transactions=payments.filter(p=>allocationsOf(p).some(a=>a.month===k)).length;
+$('reportExpected').textContent=money(expected);
+$('reportPaid').textContent=money(paid);
+$('reportDue').textContent=money(due);
+$('reportCount').textContent=transactions;
+
+let arr=students.filter(s=>isEnrolledInMonth(s,k)&&dueFor(s,k)>0);
+$('reportList').innerHTML=arr.length?'<h3>বকেয়া শিক্ষার্থীদের তালিকা</h3>'+arr.map(s=>`
+<div class="item"><b>${esc(s.name)}</b>
+<div class="muted">Class ${esc(s.class)} · বকেয়া ${money(dueFor(s,k))}</div>
+</div>`).join(''):'<div class="empty">এই মাসে কোনো বকেয়া নেই।</div>';
+}
+
+function renderFeeFields(){
+$('feeFields').innerHTML=classes.map(c=>`
+<div><label>Class ${c} মাসিক ফি (₹)</label>
+<input type="number" min="0" id="fee-${c}" value="${Number(fees[c]||0)}">
+</div>`).join('');
+}
+
+$('saveFeesBtn').onclick=async()=>{
+let newFees={};
+classes.forEach(c=>newFees[c]=Number($('fee-'+c).value||0));
+try{
+await setDoc(doc(db,'settings','main'),{fees:newFees},{merge:true});
+msg('feeMsg','মাসিক ফি সংরক্ষণ হয়েছে।');
+}catch(e){
+msg('feeMsg','সংরক্ষণ করা যায়নি: '+e.message);
+}
+};
+
+$('pClass').innerHTML='<option value="">সব শ্রেণি</option>'+classes.map(c=>`<option value="${c}">Class ${c}</option>`).join('');
+
+$('dashboardMonth').value=currentMonth();
+$('reportMonth').value=currentMonth();
+renderMonthChoices();
+renderPaymentStudentOptions();
+
+window.__shikhanirModuleReady=true;
+</script>
+</body>
+</html>
+
+                                                                                                                                                              }
+ 
