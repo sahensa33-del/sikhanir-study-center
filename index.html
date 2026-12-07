@@ -20,6 +20,26 @@
 <section id="tab-report" class="tab hidden"><div class="card"><h2>মাসিক রিপোর্ট</h2><label>মাস নির্বাচন করুন</label><input id="reportMonth" type="month"><div class="grid"><div><div class="muted">নির্বাচিত মাসে জমা</div><div class="stat" id="reportPaid">₹0</div></div><div><div class="muted">লেনদেন সংখ্যা</div><div class="stat" id="reportCount">0</div></div></div><div id="reportList"></div></div></section>
 <section id="tab-settings" class="tab hidden"><div class="card"><h2>শ্রেণিভিত্তিক মাসিক ফি</h2><p class="muted">এখানে পরিবর্তন করলে নতুন শিক্ষার্থী যোগ করার সময় সেই ফি প্রস্তাবিত হবে।</p><div class="grid" id="feeFields"></div><button id="saveFeesBtn">Fee Settings Save</button><p id="feeMsg" class="muted"></p></div><div class="card"><h2>ডেটা ও সিঙ্ক</h2><p class="muted">ডেটা Firebase Cloud Firestore-এ সংরক্ষিত হয় এবং দুই অ্যাডমিনের মধ্যে সিঙ্ক হয়। এই সংস্করণে ডেটা দেখতে ও জমা দিতে ইন্টারনেট সংযোগ লাগবে।</p></div></section>
 </main></div>
+<script>
+// Show a useful message if the Firebase module fails to load or initialize.
+window.__shikhanirModuleReady = false;
+window.addEventListener('error', function () {
+  var box = document.getElementById('loginMsg');
+  if (box && !window.__shikhanirModuleReady) {
+    box.textContent = 'অ্যাপের Firebase কোড লোড হয়নি। ইন্টারনেট সংযোগ ও GitHub Pages deployment পরীক্ষা করতে হবে।';
+  }
+});
+window.addEventListener('unhandledrejection', function (event) {
+  var box = document.getElementById('loginMsg');
+  if (box) box.textContent = 'Firebase সমস্যা: ' + (event.reason && event.reason.message ? event.reason.message : 'অজানা সমস্যা');
+});
+window.setTimeout(function () {
+  if (!window.__shikhanirModuleReady) {
+    var box = document.getElementById('loginMsg');
+    if (box) box.textContent = 'অ্যাপের কোড চালু হয়নি। GitHub Pages-এ নতুন ফাইল প্রকাশ হয়েছে কি না পরীক্ষা করতে হবে।';
+  }
+}, 7000);
+</script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
@@ -50,10 +70,11 @@ function showTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.
 function adminShort(uid){if(uid==='D1MMxfHiu4WmRj6sDI9TyCB1trA2')return 'SK';if(uid==='wlesSORzHIZ4dr7xFUK2QQ4SVph2')return 'MP';return '—'}
 function adminName(uid){return adminShort(uid)==='SK'?'SK SAHENSA':adminShort(uid)==='MP'?'MP':'Admin'}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-$('loginBtn').onclick=async()=>{msg('loginMsg','লগইন হচ্ছে...');try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){msg('loginMsg','লগইন হয়নি: ইমেল/পাসওয়ার্ড পরীক্ষা করুন। ('+e.code+')')}};
+$('loginBtn').onclick=async()=>{msg('loginMsg','লগইন হচ্ছে...');try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){msg('loginMsg','লগইন হয়নি: '+(e.code||e.message||'সমস্যা হয়েছে') )}};
 $('forgotBtn').onclick=async()=>{const email=$('email').value.trim();if(!email){msg('loginMsg','প্রথমে Email ঘরে আপনার Email লিখুন।');$('email').focus();return}try{await sendPasswordResetEmail(auth,email);msg('loginMsg','Password Reset করার লিংক আপনার Email-এ পাঠানো হয়েছে। Inbox/Spam দেখুন।')}catch(e){msg('loginMsg','Reset Email পাঠানো যায়নি। Email ঠিক আছে কি না দেখুন। ('+e.code+')')}};
 $('reportMonth').value=currentMonth();$('reportMonth').onchange=renderReport;
 $('logoutBtn').onclick=()=>signOut(auth);
+window.__shikhanirModuleReady = true;
 onAuthStateChanged(auth,user=>{currentUser=user;if(user&&ALLOWED.includes(user.uid)){ $('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('profileArea').classList.remove('hidden');const short=adminShort(user.uid);$('adminBadge').textContent=short;$('profileName').textContent=adminName(user.uid);$('adminLabel').textContent=short+' · '+(user.email||'Admin');startListeners();showTab('home')}else{unsubs.forEach(f=>f());unsubs=[];$('app').classList.add('hidden');$('profileArea').classList.add('hidden');$('loginBox').classList.remove('hidden');if(user)signOut(auth)}});
 $('addStudentBtn').onclick=async()=>{const name=$('sName').value.trim(),cls=$('sClass').value,phone=$('sPhone').value.trim(),fee=Number($('sFee').value||fees[cls]||0);if(!name||!cls){msg('studentMsg','নাম ও শ্রেণি অবশ্যই দিন।');return}try{await addDoc(collection(db,'students'),{name,class:cls,phone,monthlyFee:fee,createdAt:serverTimestamp()});$('sName').value='';$('sPhone').value='';$('sFee').value='';msg('studentMsg','শিক্ষার্থী যোগ হয়েছে।')}catch(e){msg('studentMsg','সমস্যা হয়েছে: '+e.message)}};
 $('sClass').onchange=()=>{$('sFee').value=fees[$('sClass').value]??''};
@@ -67,7 +88,7 @@ $('savePaymentBtn').onclick=async()=>{const s=students.find(x=>x.id===$('pStuden
 $('historySearch').oninput=renderHistory;
 function renderHistory(){const q=$('historySearch').value.toLowerCase();const arr=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).filter(p=>(p.studentName||'').toLowerCase().includes(q));$('historyList').innerHTML=arr.length?arr.map(p=>`<div class="item"><b>${esc(p.studentName||'শিক্ষার্থী')}</b> · Class ${esc(p.studentClass||'')}<div class="muted">${new Date(p.date||Date.now()).toLocaleString('bn-IN')} · ${esc(p.method||'')}</div><div>${allocationsOf(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' | ')}</div><b>মোট: ${money(p.total||p.amount)}</b><div class="muted">টাকা গ্রহণ করেছেন: <span class="admin-pill">${adminShort(p.adminUid)}</span> ${adminName(p.adminUid)}</div></div>`).join(''):'<div class="empty">কোনো Payment History নেই।</div>'}
 function renderReport(){const key=$('reportMonth').value||currentMonth();const rows=payments.map(p=>({...p,monthAmount:allocationsOf(p).filter(a=>a.month===key).reduce((n,a)=>n+Number(a.amount||0),0)})).filter(p=>p.monthAmount>0).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));$('reportPaid').textContent=money(rows.reduce((n,p)=>n+p.monthAmount,0));$('reportCount').textContent=rows.length;$('reportList').innerHTML=rows.length?rows.map(p=>`<div class="item"><b>${esc(p.studentName||'শিক্ষার্থী')}</b> · Class ${esc(p.studentClass||'')}<div>${monthLabel(key)} — ${money(p.monthAmount)}</div><div class="muted">গ্রহণ করেছেন <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">এই মাসে কোনো জমা নেই।</div>'}
-function renderFeeFields(){$('fee('feeFields').innerHTML=classes.map(c=>`<div><label>Class ${c} (₹)</label><input type="number" min="0" id="fee_${c}" value="${Number(fees[c]||0)}"></div>`).join('')}
+function renderFeeFields(){$('feeFields').innerHTML=classes.map(c=>`<div><label>Class ${c} (₹)</label><input type="number" min="0" id="fee_${c}" value="${Number(fees[c]||0)}"></div>`).join('')}
 $('saveFeesBtn').onclick=async()=>{const next={};classes.forEach(c=>next[c]=Number($('fee_'+c).value||0));try{await setDoc(doc(db,'settings','main'),{fees:next},{merge:true});msg('feeMsg','Fee settings সংরক্ষিত হয়েছে।')}catch(e){msg('feeMsg','সমস্যা: '+e.message)}};
 function renderAll(){renderStudents();renderHistory();renderReport();$('studentOptions').innerHTML=students.map(s=>`<option value="${esc(s.name)}"></option>`).join('');$('totalStudents').textContent=students.length;$('totalPaid').textContent=money(payments.reduce((v,p)=>v+Number(p.total??p.amount??0),0));$('monthPaid').textContent=money(payments.reduce((v,p)=>v+allocationsOf(p).filter(a=>a.month===currentMonth()).reduce((n,a)=>n+Number(a.amount||0),0),0));$('totalDue').textContent=money(students.reduce((v,s)=>v+totalDue(s),0));const recent=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,5);$('recentPayments').innerHTML=recent.length?recent.map(p=>`<div class="item">${esc(p.studentName||'')} — <b>${money(p.total??p.amount)}</b><div class="muted">${new Date(p.date||Date.now()).toLocaleDateString('bn-IN')} · গ্রহণ করেছেন <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">এখনও কোনো জমা নেই।</div>'}
 </script></body></html>
