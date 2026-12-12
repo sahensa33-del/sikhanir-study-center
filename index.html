@@ -58,7 +58,8 @@ button.quick{width:100%;padding:13px;font-size:15px;margin:0}
 .classbtn{background:#f8fafc;color:var(--ink);border:1px solid var(--line);margin:0;padding:10px 8px;line-height:1.3}
 .classbtn.active{background:var(--g2);color:white;border-color:var(--g2)}
 
-.item{border:1px solid var(--line);border-radius:12px;padding:11px;margin:8px 0;background:#fff}
+.item{border:1px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;background:#fff;box-shadow:0 2px 9px #0f392006}
+.profile-name{font-size:18px;font-weight:850;color:var(--g);margin:8px 0}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0}.detail-cell{padding:10px;border:1px solid var(--line);border-radius:11px;background:#f8fafc}.detail-cell small{display:block;color:var(--muted);font-size:11px}.detail-cell b{display:block;margin-top:4px;overflow-wrap:anywhere}.action-link{background:transparent!important;color:var(--g)!important;padding:0!important;margin:0!important;text-align:left;font-weight:800;text-decoration:underline}
 .empty{padding:14px;text-align:center;color:var(--muted);background:#f8fafc;border:1px dashed var(--line);border-radius:12px;font-size:13px}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 
@@ -163,7 +164,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
         <div class="grid">
           <div><label>Student Name *</label><input id="sName" placeholder="শিক্ষার্থীর নাম"></div>
           <div><label>Father's Name</label><input id="sFather" placeholder="বাবার নাম"></div>
-          <div><label>Class *</label><select id="sClass"><option value="">Select Class</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option></select></div>
+          <div><label>Class *</label><select id="sClass"><option value="">Select Class</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option></select></div>
           <div><label>Guardian WhatsApp Number</label><input id="sPhone" inputmode="tel" placeholder="10 digit mobile number"></div>
           <div><label>Monthly Fee (₹)</label><input id="sFee" type="number" min="0" placeholder="যেমন 600"></div>
           <div><label>Admission Date *</label><input id="sAdmissionDate" type="date"></div>
@@ -176,15 +177,19 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
         <h2>Students List</h2>
         <div class="classgrid" id="classButtons"></div>
         <hr>
-        <div class="row"><h3 id="classListTitle">Class V</h3><span id="classCount" class="pill">0</span></div>
+        <div class="row"><h3 id="classListTitle">Class I</h3><span id="classCount" class="pill">0</span></div>
         <input id="studentSearch" placeholder="Search name, father's name or phone">
         <div id="studentList"></div>
       </div>
  </section>
+       <section id="studentProfile" class="card hidden" aria-live="polite">
+      <div class="row"><h2 style="margin:0">Student Profile</h2><button type="button" class="secondary" id="closeProfileBtn">Close</button></div>
+      <div id="profileDetails"></div><hr><h3>Complete Payment History</h3><div id="profilePayments"></div>
+    </section>
        <section id="tab-payment" class="tab hidden">
       <div class="card">
         <h2>Collect Student Fee</h2>
-        <label>Select Class *</label><select id="pClass"><option value="">Select Class</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option><option>XI</option><option>XII</option></select>
+        <label>Select Class *</label><select id="pClass"><option value="">Select Class</option><option>I</option><option>II</option><option>III</option><option>IV</option><option>V</option><option>VI</option><option>VII</option><option>VIII</option><option>IX</option><option>X</option></select>
         <label>Search Student by Name *</label><input id="pSearch" autocomplete="off" placeholder="নামের প্রথম অক্ষর লিখুন">
         <div id="pResults" class="suggestions hidden"></div>
         <input id="pStudentId" type="hidden">
@@ -272,298 +277,435 @@ window.addEventListener('unhandledrejection',e=>showError('Async Error: '+(e.rea
   };
   const ALLOWED=['wlesSORzHIZ4dr7xFUK2QQ4SVph2','D1MMxfHiu4WmRj6sDI9TyCB1trA2'];
   const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb);
-  const classes=['V','VI','VII','VIII','IX','X','XI','XII'];
+  const classes=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-  let currentUser=null,students=[],payments=[],fees={},unsubs=[],selectedClass='V',savingPayment=false;
+  let currentUser=null,students=[],payments=[],fees={},unsubs=[],selectedClass='I',savingPayment=false;
 
   const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
   const msg=(id,t)=>{if($(id))$(id).textContent=t};
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const monthKey=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
   const currentMonth=()=>{let d=new Date();return monthKey(d.getFullYear(),d.getMonth())};
-  const monthLabel=k=>{let [y,m]=k.split('-').map(Number);return `${months[m-1]||''} ${y}`};
+  const monthLabel=k=>{let [y,m]=k.split('-').map(Number);return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]||''} ${y}`};
   const monthRange=(end=currentMonth(),start='2026-01')=>{
     let a=[],d=new Date(start+'-01T00:00:00'),last=new Date(end+'-01T00:00:00');
     while(d<=last&&a.length<180){a.push(monthKey(d.getFullYear(),d.getMonth()));d.setMonth(d.getMonth()+1)}
     return a;
   };
   const allocationsOf=p=>Array.isArray(p.allocations)?p.allocations:(p.month?[{month:p.month,amount:Number(p.amount||p.total||0)}]:[]);
-  const adminShort=uid=>uid===ALLOWED[1]?'SK':uid===ALLOWED[0]?'MP':'—';
-  const feeFor=s=>Number(s.monthlyFee??fees[s.class]??0);
+    const monthPaid=(studentId,month)=>{
+    return payments.reduce((sum,p)=>{
+      if(p.studentId!==studentId)return sum;
+      return sum+allocationsOf(p).filter(a=>a.month===month).reduce((v,a)=>v+Number(a.amount||0),0);
+    },0);
+  };
+  const studentFee=s=>Number(s.monthlyFee||fees[s.class]||0);
+  const studentName=s=>s.name||s.studentName||'Unknown';
+  const studentClass=s=>s.class||'';
+  const studentFather=s=>s.father||s.fatherName||'';
+  const studentPhone=s=>s.phone||s.mobile||'';
+  const adminShort=()=>currentUser?.uid===ALLOWED[1]?'SK':'MP';
 
-  function admissionMonth(s){
-    if(s.admissionDate&&/^\d{4}-\d{2}/.test(s.admissionDate))return s.admissionDate.slice(0,7);
-    if(s.createdAt?.toDate){let d=s.createdAt.toDate();return monthKey(d.getFullYear(),d.getMonth())}
-    return '2026-01';
-  }
-  function isEnrolledInMonth(s,k){return k>=admissionMonth(s)}
-  function paidFor(sid,k){return payments.reduce((sum,p)=>sum+(p.studentId===sid?allocationsOf(p).filter(a=>a.month===k).reduce((v,a)=>v+Number(a.amount||0),0):0),0)}
-  function dueFor(s,k){return isEnrolledInMonth(s,k)?Math.max(0,feeFor(s)-paidFor(s.id,k)):0}
-  function expectedFor(k){return students.filter(s=>isEnrolledInMonth(s,k)).reduce((v,s)=>v+feeFor(s),0)}
-  function collectedFor(k){return payments.reduce((v,p)=>v+allocationsOf(p).filter(a=>a.month===k).reduce((x,a)=>x+Number(a.amount||0),0),0)}
-  function dueTotalFor(k){return students.reduce((v,s)=>v+dueFor(s,k),0)}
-  function phoneForWhatsApp(raw){let n=String(raw||'').replace(/\D/g,'');if(n.length===10)return '91'+n;if(n.length===12&&n.startsWith('91'))return n;return ''}
+  const dueForMonth=(s,month)=>{
+    return Math.max(0,studentFee(s)-monthPaid(s.id,month));
+  };
+  const studentOutstanding=s=>{
+    return monthRange().reduce((sum,m)=>sum+dueForMonth(s,m),0);
+  };
+  const monthTotalPaid=month=>{
+    return payments.reduce((sum,p)=>sum+allocationsOf(p)
+      .filter(a=>a.month===month)
+      .reduce((v,a)=>v+Number(a.amount||0),0),0);
+  };
+  const monthExpected=month=>{
+    return students.reduce((sum,s)=>sum+studentFee(s),0);
+  };
+  const safeDate=d=>{
+    if(!d)return '—';
+    try{return new Date(d).toLocaleDateString('en-IN')}catch{return String(d)}
+  };
+  const paymentDate=p=>{
+    const d=p.createdAt?.toDate?p.createdAt.toDate():p.date?.toDate?p.date.toDate():p.createdAt||p.date;
+    return d?safeDate(d):'—';
+  };
 
-  function showTab(n){
+  function setTab(tab){
     document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));
-    $('tab-'+n).classList.remove('hidden');
-    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));
-    if(n==='students')renderStudents();
-    if(n==='payment'){renderPaymentSearch();renderMonthChoices()}
-    if(n==='history')renderHistory();
-    if(n==='report')renderReport();
-    if(n==='settings')renderFeeFields();
+    $('tab-'+tab)?.classList.remove('hidden');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+    $('studentProfile').classList.add('hidden');
+    if(tab==='home')renderDashboard();
+    if(tab==='students')renderStudents();
+    if(tab==='history')renderHistory();
+    if(tab==='report')renderReport();
+    if(tab==='settings')renderFeeFields();
   }
-  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-  $('quickCollect').onclick=()=>showTab('payment');
-  $('quickReport').onclick=()=>showTab('report');
+  document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
 
-  function startListeners(){
-    unsubs.forEach(f=>f());unsubs=[];
-    unsubs.push(onSnapshot(collection(db,'students'),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>msg('loginMsg','Student data load সমস্যা: '+e.message)));
-    unsubs.push(onSnapshot(collection(db,'payments'),s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>msg('loginMsg','Payment data load সমস্যা: '+e.message)));
-    unsubs.push(onSnapshot(doc(db,'settings','main'),s=>{fees=s.exists()?(s.data().fees||{}):{};renderFeeFields();renderAll()},e=>console.error(e)));
-  }
-
-  $('loginBtn').onclick=async()=>{
-    msg('loginMsg','লগইন হচ্ছে...');
-    try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}
-    catch(e){msg('loginMsg','লগইন হয়নি: '+(e.code||e.message))}
-  };
-  $('forgotBtn').onclick=async()=>{
-    let email=$('email').value.trim();
-    if(!email){msg('loginMsg','প্রথমে Email লিখুন।');return}
-    try{await sendPasswordResetEmail(auth,email);msg('loginMsg','Password Reset লিংক Email-এ পাঠানো হয়েছে।')}
-    catch(e){msg('loginMsg','Reset Email পাঠানো যায়নি: '+(e.code||e.message))}
-  };
-  $('logoutBtn').onclick=async()=>{try{await signOut(auth)}catch(e){alert(e.message)}};
-
-  onAuthStateChanged(auth,user=>{
-    currentUser=user;
-    if(user&&ALLOWED.includes(user.uid)){
-      $('loginBox').classList.add('hidden');
-      $('app').classList.remove('hidden');
-      $('profileArea').classList.remove('hidden');
-      $('adminBadge').textContent=adminShort(user.uid);
-      startListeners();
-      $('dashboardMonth').value=currentMonth();
-      $('reportMonth').value=currentMonth();
-      $('sAdmissionDate').value=new Date().toISOString().slice(0,10);
-      showTab('home');
-    }else{
-      unsubs.forEach(f=>f());unsubs=[];
-      $('app').classList.add('hidden');
-      $('profileArea').classList.add('hidden');
-      $('loginBox').classList.remove('hidden');
-      if(user)signOut(auth);
-    }
-  });
-
-  $('dashboardMonth').onchange=renderDashboard;
-  $('reportMonth').onchange=renderReport;
-  $('sClass').onchange=()=>{$('sFee').value=fees[$('sClass').value]??''};
-
-  $('addStudentBtn').onclick=async()=>{
-    let name=$('sName').value.trim(),fatherName=$('sFather').value.trim(),cls=$('sClass').value,phone=$('sPhone').value.trim(),fee=Number($('sFee').value||fees[cls]||0),admissionDate=$('sAdmissionDate').value,admissionSession=$('sSession').value.trim();
-    if(!name||!cls||!admissionDate||!admissionSession){msg('studentMsg','Student Name, Class, Admission Date ও Admission Session অবশ্যই দিন।');return}
-    if(fee<0||!Number.isFinite(fee)){msg('studentMsg','সঠিক Monthly Fee লিখুন।');return}
-    const wa=phone?window.open('about:blank','_blank'):null;
-    try{
-      await addDoc(collection(db,'students'),{name,fatherName,class:cls,phone,monthlyFee:fee,admissionDate,admissionSession,createdAt:serverTimestamp()});
-      let text=`🌿 *শিক্ষানীড় স্টাডি সেন্টার*\n\nপ্রিয় অভিভাবক,\n\nআপনার সন্তান *${name}*-এর আমাদের প্রতিষ্ঠানে ভর্তি সম্পন্ন হয়েছে। আপনাকে ও আপনার সন্তানকে জানাই আন্তরিক স্বাগতম।\n\n*Admission Details*\n• Student Name: ${name}\n• Class: ${cls}\n• Session: ${admissionSession}\n\nআমরা আপনার সন্তানের সুন্দর শিক্ষাজীবন ও উজ্জ্বল ভবিষ্যৎ কামনা করি।\n\nশিক্ষানীড় স্টাডি সেন্টারের সঙ্গে যুক্ত থাকার জন্য আপনাকে আন্তরিক ধন্যবাদ।\n\n*শিক্ষা • শৃঙ্খলা • উজ্জ্বল ভবিষ্যৎ*`;
-      let waPhone=phoneForWhatsApp(phone);
-      if(waPhone&&wa){wa.location.href=`https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`}else if(wa)wa.close();
-      $('sName').value=$('sFather').value=$('sPhone').value=$('sFee').value=$('sSession').value='';
-      $('sClass').value='';$('sAdmissionDate').value=new Date().toISOString().slice(0,10);
-      msg('studentMsg','Student সফলভাবে Save হয়েছে। WhatsApp-এ Admission Message প্রস্তুত।');
-    }catch(e){if(wa)wa.close();msg('studentMsg','Student Save হয়নি: '+e.message)}
-  };
-
-  function renderClassButtons(){
-    $('classButtons').innerHTML=classes.map(c=>`<button class="classbtn ${selectedClass===c?'active':''}" data-class="${c}">Class ${c}<br><small>${students.filter(s=>String(s.class)===c).length} students</small></button>`).join('');
-    document.querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{selectedClass=b.dataset.class;renderStudents()});
-  }
-  $('studentSearch').oninput=renderStudents;
-
-  function renderStudents(){
-    renderClassButtons();
-    let q=$('studentSearch').value.trim().toLowerCase(),arr=students.filter(s=>String(s.class)===selectedClass&&[s.name,s.fatherName,s.phone].some(v=>String(v||'').toLowerCase().includes(q)));
-    $('classListTitle').textContent='Class '+selectedClass+' Students';
-    $('classCount').textContent=students.filter(s=>String(s.class)===selectedClass).length+' students';
-    $('studentList').innerHTML=arr.length?arr.sort((a,b)=>(a.name||'').localeCompare(b.name||'','bn')).map(s=>`<div class="item"><b>${esc(s.name)}</b><div class="muted">Father: ${esc(s.fatherName||'—')} · Monthly Fee: ${money(feeFor(s))} · Phone: ${esc(s.phone||'—')} · Session: ${esc(s.admissionSession||'—')}</div><button class="light" data-edit="${s.id}">Edit</button><button class="danger" data-del="${s.id}">Delete</button></div>`).join(''):'<div class="empty">এই Class-এ কোনো Student পাওয়া যায়নি।</div>';
-
-    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
-      let s=students.find(x=>x.id===b.dataset.del);
-      if(s&&confirm(`${s.name} মুছবেন? পুরোনো Payment History থাকবে।`))try{await deleteDoc(doc(db,'students',s.id))}catch(e){alert('Delete করা যায়নি: '+e.message)}
-    });
-
-    document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=async()=>{
-      let s=students.find(x=>x.id===b.dataset.edit);if(!s)return;
-      let name=prompt('Student Name',s.name);if(name===null||!name.trim())return;
-      let fatherName=prompt("Father's Name",s.fatherName||'');if(fatherName===null)return;
-      let phone=prompt('Guardian Phone',s.phone||'');if(phone===null)return;
-      let feeRaw=prompt('Monthly Fee',String(feeFor(s)));if(feeRaw===null)return;
-      let fee=Number(feeRaw);if(!Number.isFinite(fee)||fee<0){alert('সঠিক Monthly Fee দিন।');return}
-      let session=prompt('Admission Session',s.admissionSession||'');if(session===null)return;
-      let admissionDate=prompt('Admission Date (YYYY-MM-DD)',s.admissionDate||'');if(admissionDate===null)return;
-      try{await setDoc(doc(db,'students',s.id),{name:name.trim(),fatherName:fatherName.trim(),phone:phone.trim(),monthlyFee:fee,admissionSession:session.trim(),admissionDate:admissionDate.trim(),updatedAt:serverTimestamp()},{merge:true})}catch(e){alert('Edit করা যায়নি: '+e.message)}
-    });
+  async function startSync(){
+    unsubs.forEach(fn=>fn());
+    unsubs=[];
+    unsubs.push(onSnapshot(collection(db,'students'),snap=>{
+      students=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderDashboard();renderStudents();renderReport();
+    },e=>showError('Students Sync: '+e.message)));
+    unsubs.push(onSnapshot(collection(db,'payments'),snap=>{
+      payments=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderDashboard();renderHistory();renderReport();
+      if(!$('studentProfile').classList.contains('hidden')){
+        const id=$('studentProfile').dataset.studentId;
+        if(id)openStudentProfile(id);
+      }
+    },e=>showError('Payments Sync: '+e.message)));
+    unsubs.push(onSnapshot(doc(db,'settings','main'),snap=>{
+      fees=snap.exists()?(snap.data().fees||{}):{};
+      renderFeeFields();
+    },e=>showError('Settings Sync: '+e.message)));
   }
 
   function renderDashboard(){
-    let k=$('dashboardMonth').value||currentMonth(),eligible=students.filter(s=>isEnrolledInMonth(s,k)),paid=eligible.filter(s=>dueFor(s,k)===0),unpaid=eligible.filter(s=>dueFor(s,k)>0),expected=expectedFor(k),collected=collectedFor(k),due=dueTotalFor(k);
-    $('dashStudents').textContent=students.length;$('dashPaidCount').textContent=paid.length;$('dashDueCount').textContent=unpaid.length;
-    $('dashExpected').textContent=money(expected);$('dashCollected').textContent=money(collected);$('dashCollectedTop').textContent=money(collected);$('dashOutstanding').textContent=money(due);
-    $('dashMonthLabel').textContent=monthLabel(k);
-    let pct=expected?Math.min(100,collected/expected*100):0;
+    const month=$('dashboardMonth').value||currentMonth();
+    const expected=monthExpected(month),collected=monthTotalPaid(month);
+    const outstanding=Math.max(0,expected-collected);
+    const paid=students.filter(s=>dueForMonth(s,month)<=0).length;
+    const due=students.length-paid;
+    $('dashStudents').textContent=students.length;
+    $('dashPaidCount').textContent=paid;
+    $('dashDueCount').textContent=due;
+    $('dashExpected').textContent=money(expected);
+    $('dashCollected').textContent=money(collected);
+    $('dashCollectedTop').textContent=money(collected);
+    $('dashOutstanding').textContent=money(outstanding);
+    $('dashMonthLabel').textContent=monthLabel(month);
+    const pct=expected?Math.min(100,collected/expected*100):0;
     $('dashProgress').style.width=pct+'%';
-    $('dashProgressText').textContent=`${pct.toFixed(1)}% collection · ${eligible.length} enrolled students`;
-    renderRecent();
+    $('dashProgressText').textContent=`${pct.toFixed(1)}% collected`;
+    $('dashboardList').innerHTML='<div class="empty">Paid অথবা Pending তালিকা দেখতে উপরের সংখ্যা চাপ দিন।</div>';
+    $('quickListTitle').textContent='Student Payment Status';
+    $('recentPayments').innerHTML=payments.slice().sort((a,b)=>{
+      const da=a.createdAt?.seconds||0,db=b.createdAt?.seconds||0;return db-da;
+    }).slice(0,5).map(p=>{
+      const s=students.find(x=>x.id===p.studentId);
+      return `<div class="item"><b>${esc(s?studentName(s):p.studentName||'Student')}</b>
+      <div class="muted">${esc(paymentDate(p))} · ${esc(p.method||'Cash')} · ${esc(p.receiver||p.admin||'')}</div>
+      <b>${money(p.amount||p.total)}</b></div>`;
+    }).join('')||'<div class="empty">No payments yet.</div>';
   }
 
-  $('paidCard').onclick=()=>showDashList('paid');
-  $('dueCard').onclick=()=>showDashList('due');
-
-  function showDashList(mode){
-    let k=$('dashboardMonth').value||currentMonth(),arr=students.filter(s=>isEnrolledInMonth(s,k)&&(mode==='paid'?dueFor(s,k)===0:dueFor(s,k)>0));
-    $('quickListTitle').textContent=(mode==='paid'?'Fully Paid Students':'Pending Students')+' — '+monthLabel(k);
-    $('dashboardList').innerHTML=arr.length?arr.map(s=>`<div class="item"><b>${esc(s.name)}</b> · Class ${esc(s.class)}<div class="muted">Father: ${esc(s.fatherName||'—')} · Paid ${money(paidFor(s.id,k))} · Due ${money(dueFor(s,k))}</div></div>`).join(''):'<div class="empty">এই তালিকায় কোনো Student নেই।</div>';
+  function showDashboardList(type){
+    const month=$('dashboardMonth').value||currentMonth();
+    const list=students.filter(s=>type==='paid'?dueForMonth(s,month)<=0:dueForMonth(s,month)>0);
+    $('quickListTitle').textContent=type==='paid'?'Fully Paid Students':'Pending Due Students';
+    $('dashboardList').innerHTML=list.map(s=>`
+      <div class="item row">
+        <div><b>${esc(studentName(s))}</b>
+        <div class="muted">Class ${esc(studentClass(s))} · ${esc(studentFather(s))}</div></div>
+        <div><b>${type==='paid'?'<span class="pill">Paid</span>':money(dueForMonth(s,month))}</b>
+        <button class="light" data-profile="${esc(s.id)}">Profile</button></div>
+      </div>`).join('')||'<div class="empty">No students found.</div>';
+    $('dashboardList').querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>openStudentProfile(b.dataset.profile));
   }
 
-  function renderRecent(){
-    let arr=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,6);
-    $('recentPayments').innerHTML=arr.length?arr.map(p=>`<div class="item"><div class="row"><b>${esc(p.studentName||'Student')}</b><b>${money(p.total||p.amount)}</b></div><div class="muted">Class ${esc(p.studentClass||'—')} · ${allocationsOf(p).map(a=>monthLabel(a.month)).join(', ')} · ${esc(p.method||'')} · ${new Date(p.date||Date.now()).toLocaleDateString('en-IN')} · Admin <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">এখনও কোনো Payment নেই।</div>';
+  $('paidCard').onclick=()=>showDashboardList('paid');
+  $('dueCard').onclick=()=>showDashboardList('due');
+  $('dashboardMonth').value=currentMonth();
+  $('dashboardMonth').addEventListener('change',renderDashboard);
+  $('quickCollect').onclick=()=>setTab('payment');
+  $('quickReport').onclick=()=>setTab('report');
+
+  function renderClassButtons(){
+    $('classButtons').innerHTML=classes.map(c=>
+      `<button type="button" class="classbtn ${selectedClass===c?'active':''}" data-class="${c}">Class ${c}</button>`
+    ).join('');
+    $('classButtons').querySelectorAll('[data-class]').forEach(b=>b.onclick=()=>{
+      selectedClass=b.dataset.class;renderClassButtons();renderStudents();
+    });
+    $('classListTitle').textContent='Class '+selectedClass;
   }
 
-  function renderPaymentSearch(){
-    let cls=$('pClass').value,q=$('pSearch').value.trim().toLowerCase(),arr=students.filter(s=>(!cls||String(s.class)===cls)&&String(s.name||'').toLowerCase().startsWith(q));
-    $('pResults').innerHTML='';$('pResults').classList.add('hidden');
-    if(!cls){$('studentInfo').textContent='প্রথমে Class নির্বাচন করুন।';return}
-    if(!q){
-      $('pStudentId').value='';
-      $('studentInfo').textContent=arr.length<=12?'নিচের তালিকা থেকে Student নির্বাচন করুন।':'Student সংখ্যা বেশি। নামের প্রথম অক্ষর লিখে Search করুন।';
-      if(arr.length<=12&&arr.length){showStudentResults(arr)}else{clearMonthSelection()}
-      return;
+  function renderStudents(){
+    renderClassButtons();
+    const q=$('studentSearch').value.trim().toLowerCase();
+    const list=students.filter(s=>studentClass(s)===selectedClass&&
+      [studentName(s),studentFather(s),studentPhone(s)].join(' ').toLowerCase().includes(q));
+    $('classCount').textContent=list.length+' Students';
+    $('studentList').innerHTML=list.map(s=>`
+      <div class="item row">
+        <div><button class="action-link" data-profile="${esc(s.id)}">${esc(studentName(s))}</button>
+        <div class="muted">Father: ${esc(studentFather(s))} · ${esc(studentPhone(s))}</div>
+        <div class="muted">Monthly Fee: ${money(studentFee(s))}</div></div>
+        <button class="light" data-edit="${esc(s.id)}">Edit</button>
+      </div>`).join('')||'<div class="empty">No students found.</div>';
+    $('studentList').querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>openStudentProfile(b.dataset.profile));
+    $('studentList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editStudent(b.dataset.edit));
+  }
+  $('studentSearch').addEventListener('input',renderStudents);
+
+  function openStudentProfile(id){
+    const s=students.find(x=>x.id===id);if(!s)return;
+    $('studentProfile').dataset.studentId=id;
+    $('profileDetails').innerHTML=`
+      <div class="profile-name">${esc(studentName(s))}</div>
+      <div class="detail-grid">
+        <div class="detail-cell"><small>Father's Name</small><b>${esc(studentFather(s)||'—')}</b></div>
+        <div class="detail-cell"><small>Class</small><b>${esc(studentClass(s))}</b></div>
+        <div class="detail-cell"><small>Guardian Phone</small><b>${esc(studentPhone(s)||'—')}</b></div>
+        <div class="detail-cell"><small>Monthly Fee</small><b>${money(studentFee(s))}</b></div>
+        <div class="detail-cell"><small>Admission Date</small><b>${esc(s.admissionDate||'—')}</b></div>
+        <div class="detail-cell"><small>Session</small><b>${esc(s.session||'—')}</b></div>
+        <div class="detail-cell"><small>Total Paid</small><b>${money(payments.filter(p=>p.studentId===id).reduce((a,p)=>a+Number(p.amount||p.total||0),0))}</b></div>
+        <div class="detail-cell"><small>Current Outstanding</small><b>${money(studentOutstanding(s))}</b></div>
+      </div>`;
+    const history=payments.filter(p=>p.studentId===id).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $('profilePayments').innerHTML=history.map(p=>`
+      <div class="item">
+        <div class="row"><b>${money(p.amount||p.total)}</b><span class="pill">${esc(paymentDate(p))}</span></div>
+        <div class="muted">Months: ${allocationsOf(p).map(a=>`${esc(monthLabel(a.month))} (${money(a.amount)})`).join(', ')||'—'}</div>
+        <div class="muted">Method: ${esc(p.method||'Cash')} · Received by: ${esc(p.receiver||p.admin||'—')}</div>
+      </div>`).join('')||'<div class="empty">No payment history.</div>';
+    $('studentProfile').classList.remove('hidden');
+    $('studentProfile').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('closeProfileBtn').onclick=()=>$('studentProfile').classList.add('hidden');
+
+  function editStudent(id){
+    const s=students.find(x=>x.id===id);if(!s)return;
+    const name=prompt('Student Name',studentName(s));if(name===null)return;
+    const father=prompt("Father's Name",studentFather(s));if(father===null)return;
+    const phone=prompt('Guardian Phone',studentPhone(s));if(phone===null)return;
+    const fee=prompt('Monthly Fee',studentFee(s));if(fee===null)return;
+    setDoc(doc(db,'students',id),{name:name.trim(),father:father.trim(),phone:phone.trim(),monthlyFee:Number(fee)||0},{merge:true})
+      .then(()=>msg('studentMsg','Student updated successfully.'))
+      .catch(e=>showError(e.message));
+   }
+    $('sClass').addEventListener('change',()=>{
+    $('sFee').value=fees[$('sClass').value]||'';
+  });
+
+  $('addStudentBtn').onclick=async()=>{
+    const name=$('sName').value.trim(),cls=$('sClass').value;
+    if(!name||!cls||!$('sAdmissionDate').value||!$('sSession').value.trim()){
+      msg('studentMsg','Student Name, Class, Admission Date ও Session পূরণ করুন।');return;
     }
-    showStudentResults(arr);
-  }
+    const student={
+      name,father:$('sFather').value.trim(),class:cls,
+      phone:$('sPhone').value.trim(),monthlyFee:Number($('sFee').value||fees[cls]||0),
+      admissionDate:$('sAdmissionDate').value,session:$('sSession').value.trim(),
+      createdAt:serverTimestamp()
+    };
+    try{
+      const ref=await addDoc(collection(db,'students'),student);
+      msg('studentMsg','Student added successfully.');
+      const phone=student.phone.replace(/\D/g,'');
+      if(phone){
+        const textMsg=`🎓 শিক্ষানীড় স্টাডি সেন্টার
+প্রিয় অভিভাবক,
+আপনার সন্তানের ভর্তি সফলভাবে সম্পন্ন হয়েছে।
+শিক্ষার্থী: ${student.name}
+শ্রেণি: ${student.class}
+মাসিক বেতন: ₹${student.monthlyFee}
+ভর্তির তারিখ: ${student.admissionDate}
+শিক্ষাবর্ষ: ${student.session}
+আপনার আস্থার মর্যাদা রেখে শিক্ষার্থীর উজ্জ্বল ভবিষ্যৎ গড়তে আমরা প্রতিশ্রুতিবদ্ধ।
+শিক্ষা • শৃঙ্খলা • অভিজ্ঞতা • উজ্জ্বল ভবিষ্যৎ`;
+        window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(textMsg),'_blank');
+      }
+      ['sName','sFather','sPhone','sFee','sAdmissionDate','sSession'].forEach(id=>$(id).value='');
+      $('sClass').value='';
+      selectedClass=cls;renderStudents();
+    }catch(e){msg('studentMsg','Save failed: '+e.message)}
+  };
 
-  function showStudentResults(arr){
-    $('pResults').classList.remove('hidden');
-    $('pResults').innerHTML=arr.length?arr.slice(0,60).map(s=>`<button type="button" data-pick="${s.id}"><b>${esc(s.name)}</b><br><small>Father: ${esc(s.fatherName||'—')} · Class ${esc(s.class)} · ${esc(s.phone||'No phone')}</small></button>`).join(''):'<div class="empty">কোনো Student পাওয়া যায়নি।</div>';
-    document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>selectPaymentStudent(b.dataset.pick));
-  }
-
-  function selectPaymentStudent(id){
-    let s=students.find(x=>x.id===id);if(!s)return;
-    $('pStudentId').value=s.id;$('pSearch').value=s.name;$('pResults').classList.add('hidden');
-    $('studentInfo').textContent=`Selected: ${s.name} · Father: ${s.fatherName||'—'} · Class ${s.class} · Monthly Fee ${money(feeFor(s))} · Phone ${s.phone||'—'}`;
-    renderMonthChoices();
-  }
-
-  $('pClass').onchange=()=>{ $('pSearch').value='';$('pStudentId').value='';$('pAmount').value='';clearMonthSelection();renderPaymentSearch()};
-  $('pSearch').oninput=()=>{$('pStudentId').value='';clearMonthSelection();renderPaymentSearch()};
-
-  function clearMonthSelection(){$('monthChoices').innerHTML='<div class="empty">সঠিক Student নির্বাচন করলে মাসের Payment Status দেখাবে।</div>';$('selectedDue').textContent=money(0)}
+  $('pClass').addEventListener('change',()=>{
+    $('pSearch').value='';$('pStudentId').value='';
+    $('pResults').classList.add('hidden');
+    $('studentInfo').textContent='শিক্ষার্থীর নাম লিখুন।';
+    $('monthChoices').innerHTML='<div class="empty">Select student.</div>';
+    $('pAmount').value='';$('selectedDue').textContent=money(0);
+  });
 
   function renderMonthChoices(){
-    let s=students.find(x=>x.id===$('pStudentId').value);if(!s){clearMonthSelection();return}
-    let keys=monthRange();
-    $('monthChoices').innerHTML=keys.map(k=>{
-      let due=dueFor(s,k),paid=paidFor(s.id,k),enrolled=isEnrolledInMonth(s,k),fullPaid=enrolled&&due<=0,partial=enrolled&&paid>0&&due>0;
-      let cls=fullPaid?'paid':partial?'partial':'',disabled=!enrolled||fullPaid;
-      let status=!enrolled?'Not enrolled':fullPaid?'PAID':partial?`PARTIAL · ${money(due)} due`:`DUE · ${money(due)}`;
-      return `<label class="monthchoice ${cls} ${disabled?'disabled':''}"><input type="checkbox" value="${k}" ${disabled?'disabled':''}><span><b>${monthLabel(k)}</b><br><small>${status}</small></span></label>`;
+    const id=$('pStudentId').value,s=students.find(x=>x.id===id);
+    if(!s)return;
+    const range=monthRange();
+    $('monthChoices').innerHTML=range.map(m=>{
+      const paid=monthPaid(id,m),due=Math.max(0,studentFee(s)-paid);
+      if(due<=0)return `<label class="monthchoice paid disabled"><input type="checkbox" disabled checked><span><b>${monthLabel(m)}</b><br><small>Paid</small></span></label>`;
+      const partial=paid>0;
+      return `<label class="monthchoice ${partial?'partial':''}">
+        <input type="checkbox" class="month-check" value="${m}" data-due="${due}">
+        <span><b>${monthLabel(m)}</b><br><small>${partial?'Partial · ':''}Due ${money(due)}</small></span>
+      </label>`;
     }).join('');
-    document.querySelectorAll('#monthChoices input').forEach(x=>x.onchange=updateSelectedDue);
+    $('monthChoices').querySelectorAll('.month-check').forEach(c=>c.onchange=updateSelectedDue);
     updateSelectedDue();
   }
 
   function updateSelectedDue(){
-    let s=students.find(x=>x.id===$('pStudentId').value),selected=[...$('monthChoices').querySelectorAll('input:checked')].map(x=>x.value);
-    let due=s?selected.reduce((v,k)=>v+dueFor(s,k),0):0;
-    $('selectedDue').textContent=money(due);$('pAmount').max=String(due);
+    const total=[...document.querySelectorAll('.month-check:checked')].reduce((sum,c)=>sum+Number(c.dataset.due),0);
+    $('selectedDue').textContent=money(total);
   }
+
+  $('pSearch').addEventListener('input',()=>{
+    const cls=$('pClass').value,q=$('pSearch').value.trim().toLowerCase();
+    $('pStudentId').value='';$('studentInfo').textContent='শিক্ষার্থী নির্বাচন করুন।';
+    $('monthChoices').innerHTML='<div class="empty">Select student.</div>';
+    $('selectedDue').textContent=money(0);
+    if(!cls||!q){$('pResults').classList.add('hidden');return}
+    const matches=students.filter(s=>studentClass(s)===cls&&
+      [studentName(s),studentFather(s),studentPhone(s)].join(' ').toLowerCase().includes(q)).slice(0,12);
+    $('pResults').innerHTML=matches.map(s=>`
+      <button type="button" data-id="${esc(s.id)}">
+        <b>${esc(studentName(s))}</b><br>
+        <small>Father: ${esc(studentFather(s))} · ${esc(studentPhone(s))}</small>
+      </button>`).join('')||'<div class="empty">No student found.</div>';
+    $('pResults').classList.remove('hidden');
+    $('pResults').querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{
+      const s=students.find(x=>x.id===b.dataset.id);if(!s)return;
+      $('pStudentId').value=s.id;$('pSearch').value=studentName(s);
+      $('pResults').classList.add('hidden');
+      $('studentInfo').innerHTML=`<div class="item"><b>${esc(studentName(s))}</b><div class="muted">Class ${esc(studentClass(s))} · Father: ${esc(studentFather(s))}</div><div class="muted">Monthly Fee: ${money(studentFee(s))}</div></div>`;
+      renderMonthChoices();
+    });
+  });
 
   $('savePaymentBtn').onclick=async()=>{
     if(savingPayment)return;
-    let s=students.find(x=>x.id===$('pStudentId').value),selected=[...$('monthChoices').querySelectorAll('input:checked')].map(x=>x.value).sort(),amount=Number($('pAmount').value),method=$('pMethod').value;
-    if(!s){msg('paymentMsg','আগে সঠিক Student নির্বাচন করুন।');return}
-    if(!selected.length||!Number.isFinite(amount)||amount<=0){msg('paymentMsg','এক বা একাধিক Due মাস নির্বাচন করুন এবং সঠিক Amount লিখুন।');return}
-    let outstanding=selected.reduce((v,k)=>v+dueFor(s,k),0);
-    if(outstanding<=0||amount>outstanding){msg('paymentMsg',`নির্বাচিত মাসগুলির মোট বকেয়া ${money(outstanding)}। এর বেশি নেওয়া যাবে না।`);return}
-
-    const preDueMap=Object.fromEntries(monthRange().map(k=>[k,dueFor(s,k)]));
-    const totalPreDue=Object.values(preDueMap).reduce((a,b)=>a+b,0);
-
-    let left=amount,allocations=[];
-    for(let k of selected){
-      let take=Math.min(preDueMap[k]||0,left);
-      if(take>0){allocations.push({month:k,amount:take});left-=take}
-      if(left<=0)break;
-    }
-    if(Math.abs(left)>0.001){msg('paymentMsg','Amount নির্বাচিত মাসের বকেয়ার সঙ্গে মিলছে না।');return}
-
-    let wa=s.phone?window.open('about:blank','_blank'):null;
-    savingPayment=true;$('savePaymentBtn').disabled=true;msg('paymentMsg','Payment Save হচ্ছে...');
+    const id=$('pStudentId').value,s=students.find(x=>x.id===id);
+    if(!s){msg('paymentMsg','Please select a student.');return}
+    const chosen=[...document.querySelectorAll('.month-check:checked')].map(c=>c.value).sort();
+    if(!chosen.length){msg('paymentMsg','Select at least one due month.');return}
+    const amount=Number($('pAmount').value);
+    if(!Number.isFinite(amount)||amount<=0){msg('paymentMsg','Enter a valid payment amount.');return}
+    const totalDue=chosen.reduce((sum,m)=>sum+dueForMonth(s,m),0);
+    if(amount>totalDue+0.001){msg('paymentMsg','Payment amount selected months-এর due-এর চেয়ে বেশি।');return}
+    savingPayment=true;$('savePaymentBtn').disabled=true;
     try{
-      let paymentData={studentId:s.id,studentName:s.name,studentFatherName:s.fatherName||'',studentClass:s.class,allocations,total:amount,amount,method,date:new Date().toISOString(),adminUid:currentUser.uid,adminEmail:currentUser.email||''};
-      await addDoc(collection(db,'payments'),paymentData);
-
-      let outstandingAfter=Math.max(0,totalPreDue-amount);
-      let lines=allocations.map(a=>{
-        let beforeDue=preDueMap[a.month]||0;
-        let rem=Math.max(0,beforeDue-a.amount);
-        return `${monthLabel(a.month)} — Paid ${money(a.amount)} · Remaining ${money(rem)}`;
-      }).join('\n');
-      let receipt=`🌿 শিক্ষানীড় স্টাডি সেন্টার\n\nপ্রিয় অভিভাবক,\nআপনার সন্তানের Fee Payment সফলভাবে গ্রহণ করা হয়েছে।\n\nStudent: ${s.name}\nFather's Name: ${s.fatherName||'—'}\nClass: ${s.class}\n${lines}\nPayment Method: ${method}\nTotal Received: ${money(amount)}\nTotal Outstanding: ${money(outstandingAfter)}\nDate: ${new Date().toLocaleDateString('en-IN')}\n\nশিক্ষানীড় স্টাডি সেন্টারের সঙ্গে যুক্ত থাকার জন্য আপনাকে আন্তরিক ধন্যবাদ।\n\n*শিক্ষা • শৃঙ্খলা • উজ্জ্বল ভবিষ্যৎ*`;
-
-      msg('paymentMsg','Payment সফলভাবে Save হয়েছে। WhatsApp Receipt প্রস্তুত। Send চাপুন।');
-      $('pAmount').value='';
-      document.querySelectorAll('#monthChoices input:checked').forEach(x=>x.checked=false);
-      renderMonthChoices();
-
-      if(s.phone){
-        let phone=phoneForWhatsApp(s.phone);
-        if(phone&&wa)wa.location.href=`https://wa.me/${phone}?text=${encodeURIComponent(receipt)}`;
-        else{if(wa)wa.close();alert('WhatsApp window খোলা যায়নি। Receipt:\n\n'+receipt)}
-      }else{if(wa)wa.close();alert('Guardian Phone Number নেই। Receipt:\n\n'+receipt)}
-    }catch(e){if(wa)wa.close();msg('paymentMsg','Payment Save হয়নি: '+e.message)}
+      let remaining=amount;const allocations=[];
+      for(const m of chosen){
+        const due=dueForMonth(s,m);
+        if(due<=0)continue;
+        const take=Math.min(due,remaining);
+        if(take>0){allocations.push({month:m,amount:take});remaining-=take}
+        if(remaining<=0)break;
+      }
+      const paidMonthList=allocations.map(a=>`${monthLabel(a.month)} ₹${a.amount}`).join(', ');
+      const payment={
+        studentId:id,studentName:studentName(s),class:studentClass(s),
+        amount,allocations,method:$('pMethod').value,
+        receiver:adminShort(),admin:adminShort(),
+        createdAt:serverTimestamp(),date:new Date().toISOString()
+      };
+      await addDoc(collection(db,'payments'),payment);
+      const outstanding=studentOutstanding(s)-amount;
+      msg('paymentMsg','Payment saved successfully. Remaining outstanding: '+money(Math.max(0,outstanding)));
+      const phone=studentPhone(s).replace(/\D/g,'');
+      if(phone){
+        const textMsg=`শিক্ষানীড় স্টাডি সেন্টার
+শিক্ষার্থী: ${studentName(s)}
+শ্রেণি: ${studentClass(s)}
+জমা: ₹${amount}
+মাস: ${paidMonthList}
+অবশিষ্ট বকেয়া: ${money(Math.max(0,outstanding))}
+পদ্ধতি: ${payment.method}
+তারিখ: ${new Date().toLocaleDateString('en-IN')}
+Received by: ${payment.receiver}
+শিক্ষানীড় Study Center-এর উপর আস্থা রাখার জন্য আন্তরিক ধন্যবাদ।`;
+        window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(textMsg),'_blank');
+      }
+      $('pAmount').value='';renderMonthChoices();renderDashboard();
+    }catch(e){msg('paymentMsg','Payment failed: '+e.message)}
     finally{savingPayment=false;$('savePaymentBtn').disabled=false}
   };
-   $('historySearch').oninput=renderHistory;
+
   function renderHistory(){
-    let q=$('historySearch').value.toLowerCase(),arr=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).filter(p=>(p.studentName||'').toLowerCase().includes(q));
-    $('historyList').innerHTML=arr.length?arr.map(p=>`<div class="item"><div class="row"><b>${esc(p.studentName||'Student')} · Class ${esc(p.studentClass||'')}</b><b>${money(p.total||p.amount)}</b></div><div class="muted">${new Date(p.date||Date.now()).toLocaleString('en-IN')} · ${esc(p.method||'')}</div><div>${allocationsOf(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' | ')}</div><div class="muted">Received by <span class="admin-pill">${adminShort(p.adminUid)}</span></div></div>`).join(''):'<div class="empty">কোনো Payment History নেই।</div>';
+    const q=($('historySearch').value||'').toLowerCase();
+    const list=payments.filter(p=>(p.studentName||students.find(s=>s.id===p.studentId)?.name||'').toLowerCase().includes(q))
+      .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    $('historyList').innerHTML=list.map(p=>`
+      <div class="item">
+        <div class="row"><b>${esc(p.studentName||'Student')}</b><b>${money(p.amount||p.total)}</b></div>
+        <div class="muted">Class ${esc(p.class||'')} · ${esc(paymentDate(p))}</div>
+        <div class="muted">Months: ${allocationsOf(p).map(a=>`${esc(monthLabel(a.month))} (${money(a.amount)})`).join(', ')}</div>
+        <div class="muted">${esc(p.method||'Cash')} · Received by ${esc(p.receiver||p.admin||'—')}</div>
+      </div>`).join('')||'<div class="empty">No payment records found.</div>';
   }
+  $('historySearch').addEventListener('input',renderHistory);
 
   function renderReport(){
-    let k=$('reportMonth').value||currentMonth(),arr=payments.filter(p=>allocationsOf(p).some(a=>a.month===k));
-    $('reportExpected').textContent=money(expectedFor(k));$('reportPaid').textContent=money(collectedFor(k));$('reportDue').textContent=money(dueTotalFor(k));$('reportCount').textContent=arr.length;
-    $('reportList').innerHTML=arr.length?arr.map(p=>`<div class="item"><b>${esc(p.studentName||'Student')}</b><div class="muted">${allocationsOf(p).filter(a=>a.month===k).map(a=>money(a.amount)).join(', ')} · ${esc(p.method||'')}</div></div>`).join(''):'<div class="empty">এই মাসে কোনো আদায় নেই।</div>';
+    const month=$('reportMonth').value||currentMonth();
+    const expected=monthExpected(month),collected=monthTotalPaid(month);
+    $('reportExpected').textContent=money(expected);
+    $('reportPaid').textContent=money(collected);
+    $('reportDue').textContent=money(Math.max(0,expected-collected));
+    const monthPayments=payments.filter(p=>allocationsOf(p).some(a=>a.month===month));
+    $('reportCount').textContent=monthPayments.length;
+    $('reportList').innerHTML=students.map(s=>{
+      const paid=monthPaid(s.id,month),due=Math.max(0,studentFee(s)-paid);
+      return `<div class="item row"><div><b>${esc(studentName(s))}</b><div class="muted">Class ${esc(studentClass(s))}</div></div><div>${due<=0?'<span class="pill">Paid</span>':`<b>${money(due)} Due</b>`}</div></div>`;
+    }).join('')||'<div class="empty">No students.</div>';
   }
+  $('reportMonth').value=currentMonth();
+  $('reportMonth').addEventListener('change',renderReport);
 
   function renderFeeFields(){
-    $('feeFields').innerHTML=classes.map(c=>`<div><label>Class ${c} (₹)</label><input type="number" min="0" id="fee-${c}" value="${Number(fees[c]||0)}"></div>`).join('');
+    if(!$('feeFields'))return;
+    $('feeFields').innerHTML=classes.map(c=>`
+      <div><label>Class ${c} Fee (₹)</label>
+      <input type="number" min="0" id="fee-${c}" value="${Number(fees[c]||0)}"></div>`).join('');
   }
-
   $('saveFeesBtn').onclick=async()=>{
-    let next={};classes.forEach(c=>next[c]=Number($('fee-'+c).value||0));
-    try{await setDoc(doc(db,'settings','main'),{fees:next,updatedAt:serverTimestamp()},{merge:true});msg('feeMsg','Fee Settings সংরক্ষণ হয়েছে।')}
-    catch(e){msg('feeMsg','সমস্যা: '+e.message)}
+    const updated={};
+    classes.forEach(c=>updated[c]=Number($('fee-'+c).value||0));
+    try{
+      await setDoc(doc(db,'settings','main'),{fees:updated},{merge:true});
+      fees=updated;msg('feeMsg','Fee settings saved successfully.');
+    }catch(e){msg('feeMsg','Save failed: '+e.message)}
   };
 
-  function renderAll(){renderDashboard();renderStudents();renderHistory();renderReport();if($('pStudentId').value)renderMonthChoices();else renderPaymentSearch()}
+  $('loginBtn').onclick=async()=>{
+    const email=$('email').value.trim(),password=$('password').value;
+    if(!email||!password){msg('loginMsg','Email ও Password লিখুন।');return}
+    try{
+      await setPersistence(auth,browserLocalPersistence);
+      await signInWithEmailAndPassword(auth,email,password);
+    }catch(e){msg('loginMsg','Login failed: '+e.message)}
+  };
+  $('forgotBtn').onclick=async()=>{
+    const email=$('email').value.trim();
+    if(!email){msg('loginMsg','প্রথমে Email লিখুন।');return}
+    try{
+      await sendPasswordResetEmail(auth,email);
+      msg('loginMsg','Password reset email পাঠানো হয়েছে। Inbox দেখুন।');
+    }catch(e){msg('loginMsg','Reset failed: '+e.message)}
+  };
+  $('logoutBtn').onclick=()=>signOut(auth);
 
-  window.__shikhanirModuleReady=true;
-  $('loginMsg').textContent='অ্যাপ প্রস্তুত। Email ও Password দিয়ে Login করুন।';
-}catch(error){
-  window.__shikhanirModuleReady=false;
-  showError((error?.name||'Error')+': '+(error?.message||String(error))+'\n\nসমাধান: ইন্টারনেট সংযোগ পরীক্ষা করে পেজ Refresh করুন।');
-}})();
+  onAuthStateChanged(auth,async user=>{
+    currentUser=user;
+    if(user){
+      if(!ALLOWED.includes(user.uid)){
+        await signOut(auth);msg('loginMsg','এই account Admin হিসেবে অনুমোদিত নয়।');return;
+      }
+      $('loginBox').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      $('profileArea').classList.remove('hidden');
+      $('adminBadge').textContent=adminShort();
+      msg('loginMsg','Logged in');
+      await startSync();
+      renderDashboard();
+    }else{
+      unsubs.forEach(fn=>fn());unsubs=[];
+      $('app').classList.add('hidden');
+      $('loginBox').classList.remove('hidden');
+      $('profileArea').classList.add('hidden');
+    }
+  });
+
+  $('loginMsg').textContent='Firebase Ready. Login করুন।';
+}catch(e){showError(e.message||e)}
+})();
 </script>
 </body>
 </html>
-
-                                      
