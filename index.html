@@ -532,8 +532,6 @@ window.addEventListener('unhandledrejection',e=>showError('Async Error: '+(e.rea
     }catch(e){if(wa)wa.close();msg('paymentMsg','Payment Save হয়নি: '+e.message)}
     finally{savingPayment=false;$('savePaymentBtn').disabled=false}
   };
-
-  $('historySearch').
    $('historySearch').oninput=renderHistory;
   function renderHistory(){
     let q=$('historySearch').value.toLowerCase(),arr=[...payments].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).filter(p=>(p.studentName||'').toLowerCase().includes(q));
