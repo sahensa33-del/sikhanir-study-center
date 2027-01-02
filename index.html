@@ -1,67 +1,2355 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172554"><title>শিক্ষানীড় স্টাডি সেন্টার</title>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>শিক্ষানীড় স্টাডি সেন্টার</title>
+
 <style>
-:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--green:#15803d;--mint:#f0fdf4;--amber:#b45309;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fc;--white:#fff;--red:#b91c1c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}header{background:linear-gradient(115deg,#172554,#1d4ed8);color:white;padding:14px 12px;box-shadow:0 5px 20px #17255422}.head{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff20;border:1px solid #ffffff55;display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:18px;margin:0}.brand p{font-size:11px;margin:3px 0 0;opacity:.85}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:white;color:var(--navy);font-weight:900}.wrap{max-width:1120px;margin:auto;padding:12px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 5px 18px #17255408}h2{font-size:17px;margin:0 0 12px;color:var(--navy)}h3{font-size:14px;margin:7px 0}label{display:block;font-size:12px;font-weight:750;margin:9px 0 5px}input,select{width:100%;min-width:0;border:1px solid #cbd5e1;border-radius:11px;padding:11px;background:white;font:inherit;color:var(--ink)}input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}button{border:0;border-radius:11px;padding:10px 13px;background:var(--blue);color:white;font:inherit;font-weight:750;cursor:pointer;margin:3px}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#e2e8f0;color:#334155}.light{background:var(--sky);color:#1d4ed8}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.muted{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.stat{padding:13px;border:1px solid var(--line);border-radius:15px;background:white;min-height:88px}.stat.blue{background:#eff6ff;border-color:#bfdbfe}.stat.green{background:#f0fdf4;border-color:#bbf7d0}.stat.amber{background:#fffbeb;border-color:#fde68a}.stat.purple{background:#f5f3ff;border-color:#ddd6fe}.stat small{display:block;color:#475569}.stat b{display:block;font-size:24px;margin-top:5px;color:var(--navy)}.nav{display:flex;gap:6px;overflow:auto;background:#e8eefb;border-radius:14px;padding:5px;margin:12px 0}.nav button{flex:1;white-space:nowrap;background:transparent;color:#334155;margin:0;padding:10px 12px}.nav button.active{background:var(--navy);color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#e0e7ff;color:#1e40af;font-size:11px;font-weight:800}.pill.green{background:#dcfce7;color:#166534}.pill.amber{background:#fef3c7;color:#92400e}.pill.red{background:#fee2e2;color:#991b1b}.listitem{padding:12px 0;border-bottom:1px solid #edf0f5}.listitem:last-child{border:0}.clickname{color:#1d4ed8;font-weight:850;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.classgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.classbtn{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;margin:0}.classbtn.active{background:var(--navy);color:white}.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.month{border:1px solid var(--line);border-radius:10px;padding:9px;font-size:12px;display:flex;gap:6px;align-items:flex-start}.month input{width:auto;margin-top:3px}.month.paid{background:#f0fdf4;border-color:#86efac}.month.partial{background:#fffbeb;border-color:#fcd34d}.progress{height:9px;border-radius:20px;background:#e2e8f0;overflow:hidden}.progress span{display:block;height:100%;background:#16a34a}.suggest{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:230px}.suggest button{display:block;width:100%;text-align:left;margin:0;border-radius:0;background:white;color:var(--ink);border-bottom:1px solid var(--line)}.summary{display:flex;justify-content:space-between;padding:6px 0;font-size:13px}.notice{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;color:#854d0e;font-size:12px}.empty{padding:16px;text-align:center;color:var(--muted);background:#f8fafc;border-radius:11px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}.table th{color:#475569;background:#f8fafc}.profilehero{background:linear-gradient(120deg,#eff6ff,#f5f3ff);border:1px solid #dbeafe;border-radius:15px;padding:14px}.profilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.profilemetric{background:#f8fafc;border-radius:11px;padding:10px}.profilemetric small{display:block;color:var(--muted)}.profilemetric b{font-size:18px;color:var(--navy)}#errorBox{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff1f2;color:#991b1b;border:1px solid #fecdd3;padding:10px;border-radius:10px;font-size:12px}hr{border:0;border-top:1px solid var(--line);margin:12px 0}@media(max-width:560px){.wrap{padding:8px}.card{padding:12px}.classgrid{grid-template-columns:repeat(2,1fr)}.monthgrid{grid-template-columns:repeat(2,1fr)}.nav button{font-size:12px;padding:9px}.brand h1{font-size:16px}.stat b{font-size:21px}.table{font-size:11px}}
-</style></head><body>
-<header><div class="head"><div class="brand"><div class="logo">শি</div><div><h1>শিক্ষানীড় স্টাডি সেন্টার</h1><p>Student &amp; Fee Management</p></div></div><div id="profileArea" class="hidden"><div id="adminBadge" class="avatar">SK</div></div></div></header>
-<div class="wrap"><section id="loginBox" class="card"><h2>Admin Login</h2><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin Email"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn">Login</button><button id="forgotBtn" class="secondary">Forgot Password?</button><p id="loginMsg" class="muted">অ্যাপ প্রস্তুত হচ্ছে...</p><div id="errorBox" class="hidden"></div><p class="muted">শুধুমাত্র অনুমোদিত Admin প্রবেশ করতে পারবেন।</p></section>
-<main id="app" class="hidden"><nav class="nav"><button data-tab="home" class="active">Dashboard</button><button data-tab="students">Students</button><button data-tab="payment">Payment</button><button data-tab="history">History</button><button data-tab="report">Report</button><button data-tab="settings">Settings</button></nav>
-<section id="tab-home" class="tab"><div class="card"><div class="row"><div><h2>Dashboard Overview</h2><div class="muted">শিক্ষাবর্ষ ও মাস অনুযায়ী হিসাব</div></div><div style="min-width:150px"><label>Session</label><select id="dashSession"></select></div><div style="min-width:150px"><label>Month</label><input id="dashboardMonth" type="month"></div></div></div>
-<div class="grid"><div class="stat blue"><small>Active Students</small><b id="dashStudents">0</b></div><div class="stat green" id="paidCard"><small>Fully Paid</small><b id="dashPaidCount">0</b><span class="muted">তালিকা দেখতে চাপ দিন</span></div><div class="stat amber" id="dueCard"><small>Partial / Due</small><b id="dashDueCount">0</b><span class="muted">তালিকা দেখতে চাপ দিন</span></div><div class="stat purple"><small>Monthly Collection</small><b id="dashCollectedTop">₹0</b></div></div>
-<div class="card"><h2>Monthly Fee Overview</h2><div class="grid"><div class="stat"><small>Expected</small><b id="dashExpected">₹0</b></div><div class="stat"><small>Collected</small><b id="dashCollected">₹0</b></div><div class="stat"><small>Remaining</small><b id="dashOutstanding">₹0</b></div></div><div class="progress"><span id="dashProgress" style="width:0%"></span></div><p id="dashProgressText" class="muted"></p></div>
-<div class="grid"><button id="quickCollect">＋ Collect Fee</button><button id="quickAdd" class="success">＋ Add Student</button><button id="quickReport" class="secondary">▤ Reports</button></div>
-<div class="card"><div class="row"><h2 id="quickListTitle">Class-wise Overview</h2><span id="dashMonthLabel" class="pill">—</span></div><div id="dashboardList"></div></div><div class="card"><h2>Recent Payments</h2><div id="recentPayments"></div></div></section>
-<section id="tab-students" class="tab hidden"><div class="card"><h2>New Student Admission</h2><div class="grid"><div><label>Student Name *</label><input id="sName"></div><div><label>Father's Name</label><input id="sFather"></div><div><label>Class *</label><select id="sClass"></select></div><div><label>Guardian WhatsApp</label><input id="sPhone" inputmode="tel"></div><div><label>Monthly Fee (₹)</label><input id="sFee" type="number" min="0"></div><div><label>Admission Date *</label><input id="sAdmissionDate" type="date"></div><div><label>Admission Session *</label><select id="sSession"></select></div></div><button id="addStudentBtn">Save Student</button><p id="studentMsg" class="muted"></p><button id="welcomeBtn" class="success hidden">Send WhatsApp Welcome Message</button></div>
-<div class="card"><div class="row"><h2>Complete Students List</h2><select id="studentSession" style="max-width:160px"></select></div><div class="classgrid" id="classButtons"></div><div class="row"><h3 id="classListTitle">Class I</h3><span id="classCount" class="pill">0</span></div><input id="studentSearch" placeholder="নাম, বাবার নাম বা ফোন দিয়ে Search"><div class="row"><label><input type="checkbox" id="showInactive" style="width:auto"> Inactive students দেখান</label></div><div id="studentList"></div></div>
-<div class="card"><h2>Session Promotion</h2><p class="muted">একই Student ID বজায় রেখে পরের Session-এ Promote হবে; পুরোনো Payment History মুছবে না।</p><div class="grid"><div><label>From Session</label><select id="promoteFrom"></select></div><div><label>To Session</label><select id="promoteTo"></select></div></div><button id="promoteAllBtn" class="secondary">Selected Session-এর Students Promote</button><p id="promoteMsg" class="muted"></p></div></section>
-<section id="tab-payment" class="tab hidden"><div class="card"><h2>Collect Student Fee</h2><label>Session *</label><select id="pSession"></select><label>Class *</label><select id="pClass"></select><label>Search Student *</label><input id="pSearch" autocomplete="off" placeholder="নামের প্রথম ১–২ অক্ষর লিখুন"><div id="pResults" class="suggest hidden"></div><input id="pStudentId" type="hidden"><div id="studentInfo" class="muted">প্রথমে Session ও Class নির্বাচন করুন।</div><label>Select Due Months</label><div id="monthChoices" class="monthgrid"><div class="empty">প্রথমে শিক্ষার্থী নির্বাচন করুন।</div></div><div class="summary"><span>Selected Outstanding</span><b id="selectedDue">₹0</b></div><div class="grid"><div><label>Payment Amount (₹) *</label><input id="pAmount" type="number" min="1"></div><div><label>Method</label><select id="pMethod"><option>Cash</option><option>UPI</option></select></div></div><button id="savePaymentBtn">Save Payment</button><p id="paymentMsg" class="muted"></p><button id="receiptBtn" class="success hidden">Send WhatsApp Receipt</button><div class="notice">Paid মাস Green এবং Disabled থাকবে। Partial মাসে শুধু বাকি টাকা নেওয়া যাবে। নির্বাচিত মাসগুলির মধ্যে পুরোনো বকেয়া আগে সমন্বয় হবে। WhatsApp নিজে Send করবেন।</div></div></section>
-<section id="tab-history" class="tab hidden"><div class="card"><h2>Complete Payment History</h2><input id="historySearch" placeholder="Student Name দিয়ে খুঁজুন"><div id="historyList"></div></div></section>
-<section id="tab-report" class="tab hidden"><div class="card"><h2>Session Report</h2><div class="grid"><div><label>Session</label><select id="reportSession"></select></div><div><label>Month</label><input id="reportMonth" type="month"></div><div><label>Class</label><select id="reportClass"></select></div></div><div class="grid"><div class="stat"><small>Expected</small><b id="reportExpected">₹0</b></div><div class="stat"><small>Collected</small><b id="reportPaid">₹0</b></div><div class="stat"><small>Transactions</small><b id="reportCount">0</b></div><div class="stat"><small>Remaining Due</small><b id="reportDue">₹0</b></div></div><div id="reportList"></div></div></section>
-<section id="tab-settings" class="tab hidden"><div class="card"><h2>Class-wise Monthly Fee</h2><div class="grid" id="feeFields"></div><button id="saveFeesBtn">Save Fee Settings</button><p id="feeMsg" class="muted"></p></div><div class="card"><h2>Session Management</h2><label>নতুন Session যোগ করুন (যেমন 2028)</label><input id="newSession" placeholder="2028"><button id="addSessionBtn">Add Session</button><p id="sessionMsg" class="muted"></p><div id="sessionList"></div></div><div class="card"><h2>Data & Sync</h2><p class="muted">Firebase Cloud Firestore-এ তথ্য সংরক্ষিত হয় এবং SK ও MP Admin-এর মধ্যে Live Sync হয়। কোনো পুরোনো Payment স্বয়ংক্রিয়ভাবে নতুন Session-এ স্থানান্তর করা হবে না।</p><p id="syncStatus" class="pill green">Connected</p></div><div class="card"><h2>Account</h2><p id="adminEmail" class="muted"></p><button id="logoutBtn" class="danger">Logout</button></div></section>
-<div id="profileModal" class="card hidden"><div class="row"><h2>Student Complete Profile</h2><button id="closeProfile" class="secondary">Close</button></div><div id="profileContent"></div></div>
-</main></div>
+:root{
+ --navy:#172554;
+ --blue:#2563eb;
+ --light:#eff6ff;
+ --green:#15803d;
+ --red:#dc2626;
+ --orange:#d97706;
+ --white:#fff;
+ --text:#172033;
+ --muted:#64748b;
+ --border:#dbe3ef;
+ --bg:#f3f6fb;
+ --shadow:0 5px 18px rgba(15,23,42,.07);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ font-size:14px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+header{
+ background:linear-gradient(120deg,#172554,#1d4ed8);
+ color:white;
+ padding:15px;
+ position:sticky;
+ top:0;
+ z-index:10;
+ box-shadow:var(--shadow);
+}
+.header-inner{
+ max-width:1150px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+.brand{font-size:19px;font-weight:800}
+.brand small{
+ display:block;
+ font-size:11px;
+ font-weight:500;
+ opacity:.85;
+ margin-top:3px;
+}
+.admin-chip{
+ background:#ffffff22;
+ border:1px solid #ffffff55;
+ border-radius:30px;
+ padding:8px 12px;
+ font-weight:bold;
+}
+main{max-width:1150px;margin:auto;padding:14px}
+.card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:15px;
+ margin-bottom:13px;
+ box-shadow:var(--shadow);
+}
+h2{font-size:18px;margin:0 0 13px;color:var(--navy)}
+h3{font-size:15px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
+}
+.stat{
+ border-radius:13px;
+ padding:14px;
+ background:#eff6ff;
+ border:1px solid #dbeafe;
+ min-height:88px;
+}
+.stat strong{
+ display:block;
+ font-size:23px;
+ margin-top:7px;
+ color:var(--navy);
+}
+.stat.green{background:#f0fdf4;border-color:#bbf7d0}
+.stat.red{background:#fef2f2;border-color:#fecaca}
+.stat.orange{background:#fff7ed;border-color:#fed7aa}
+.stat.purple{background:#faf5ff;border-color:#e9d5ff}
+.btn{
+ border:0;
+ border-radius:9px;
+ padding:10px 14px;
+ font-weight:700;
+ background:var(--blue);
+ color:white;
+}
+.btn:hover{filter:brightness(.95)}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--red)}
+.btn.gray{background:#475569}
+.btn.orange{background:var(--orange)}
+.btn.light{
+ background:#eff6ff;
+ color:#1d4ed8;
+ border:1px solid #bfdbfe;
+}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ border:1px solid #cbd5e1;
+ border-radius:9px;
+ background:white;
+ color:var(--text);
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #2563eb18;
+}
+label{
+ display:block;
+ font-weight:700;
+ margin:10px 0 5px;
+}
+.form-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:10px;
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin-top:12px;
+}
+.nav{
+ display:flex;
+ gap:7px;
+ overflow-x:auto;
+ padding:3px 0 12px;
+ margin-bottom:5px;
+}
+.nav button{
+ flex:0 0 auto;
+ border:1px solid var(--border);
+ background:white;
+ color:var(--navy);
+ padding:10px 13px;
+ border-radius:9px;
+ font-weight:700;
+}
+.nav button.active{
+ background:var(--navy);
+ color:white;
+ border-color:var(--navy);
+}
+.table-wrap{overflow-x:auto}
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:550px;
+}
+th,td{
+ padding:10px 9px;
+ text-align:left;
+ border-bottom:1px solid var(--border);
+ vertical-align:middle;
+}
+th{background:#f8fafc;color:var(--navy)}
+.badge{
+ display:inline-block;
+ padding:4px 8px;
+ border-radius:20px;
+ font-size:11px;
+ font-weight:700;
+ background:#e2e8f0;
+}
+.badge.green{background:#dcfce7;color:#166534}
+.badge.red{background:#fee2e2;color:#991b1b}
+.badge.orange{background:#ffedd5;color:#9a3412}
+.badge.blue{background:#dbeafe;color:#1e40af}
+.notice{
+ padding:11px;
+ border-radius:9px;
+ background:#eff6ff;
+ border:1px solid #bfdbfe;
+ margin:10px 0;
+}
+.error{
+ padding:11px;
+ border-radius:9px;
+ background:#fef2f2;
+ color:#991b1b;
+ border:1px solid #fecaca;
+ margin:10px 0;
+ white-space:pre-wrap;
+}
+.success{
+ padding:11px;
+ border-radius:9px;
+ background:#f0fdf4;
+ color:#166534;
+ border:1px solid #bbf7d0;
+ margin:10px 0;
+}
+.list-item{
+ padding:11px 0;
+ border-bottom:1px solid var(--border);
+}
+.list-item:last-child{border-bottom:0}
+.clickable{cursor:pointer}
+.clickable:hover{background:#f8fafc}
+.month-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:8px;
+}
+.month-option{
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:9px 6px;
+ background:#fff;
+ text-align:center;
+ font-size:12px;
+}
+.month-option.selected{
+ background:#dbeafe;
+ border-color:var(--blue);
+ color:#1d4ed8;
+ font-weight:800;
+}
+.month-option.paid{
+ background:#dcfce7;
+ border-color:#86efac;
+ color:#166534;
+ cursor:not-allowed;
+}
+.month-option:disabled{opacity:.8}
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ background:#0f172a99;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+}
+.modal-box{
+ background:white;
+ width:min(600px,100%);
+ max-height:90vh;
+ overflow:auto;
+ border-radius:15px;
+ padding:17px;
+ box-shadow:0 15px 50px #0003;
+}
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ margin-bottom:12px;
+}
+.modal-head button{
+ border:0;
+ background:#fee2e2;
+ color:#991b1b;
+ border-radius:8px;
+ padding:7px 11px;
+}
+.progress{
+ height:12px;
+ background:#e2e8f0;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress>div{
+ height:100%;
+ width:0;
+ background:var(--green);
+}
+footer{
+ text-align:center;
+ color:var(--muted);
+ padding:20px 10px;
+ font-size:12px;
+}
+@media(max-width:600px){
+ main{padding:10px}
+ header{padding:12px}
+ .brand{font-size:16px}
+ .admin-chip{font-size:12px;padding:7px 9px}
+ .month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stat strong{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="brand">
+   শিক্ষানীড় স্টাডি সেন্টার
+   <small>Student & Fee Management</small>
+  </div>
+  <div class="admin-chip" id="adminBadge">Admin</div>
+ </div>
+</header>
+
+<main>
+
+<section id="loginBox" class="card">
+ <h2>Admin Login</h2>
+ <p class="muted">শিক্ষানীড় স্টাডি সেন্টারের অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+
+ <label for="email">Email Address</label>
+ <input id="email" type="email" autocomplete="username"
+  placeholder="Admin email">
+
+ <label for="password">Password</label>
+ <input id="password" type="password" autocomplete="current-password"
+  placeholder="Password">
+
+ <div class="actions">
+  <button class="btn" id="loginBtn">Login</button>
+  <button class="btn light" id="forgotBtn">Forgot Password?</button>
+ </div>
+
+ <div id="loginMsg" class="small muted" style="margin-top:12px"></div>
+ <div id="errorBox" class="error hidden"></div>
+</section>
+
+<section id="app" class="hidden">
+
+ <div class="card" style="padding:10px">
+  <div class="actions" style="margin:0;justify-content:space-between">
+   <div>
+    <strong id="welcomeAdmin">Welcome Admin</strong>
+    <div class="small muted" id="syncStatus">Connecting...</div>
+   </div>
+   <button class="btn gray" id="logoutBtn">Logout</button>
+  </div>
+ </div>
+
+ <nav class="nav">
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="students">Students</button>
+  <button data-tab="payment">Payment</button>
+  <button data-tab="history">History</button>
+  <button data-tab="report">Reports</button>
+  <button data-tab="settings">Settings</button>
+ </nav>
+
+ <section id="dashboardPage" class="page">
+  <div class="card">
+   <div class="form-grid">
+    <div>
+     <label>Session</label>
+     <select id="dashSession"></select>
+    </div>
+    <div>
+     <label>Dashboard Month</label>
+     <input id="dashMonth" type="month">
+    </div>
+   </div>
+  </div>
+
+  <div class="grid">
+   <div class="stat">
+    Active Students
+    <strong id="dashStudents">0</strong>
+   </div>
+   <div class="stat green clickable" id="paidCard">
+    Fully Paid
+    <strong id="dashPaidCount">0</strong>
+   </div>
+   <div class="stat red clickable" id="dueCard">
+    Due Students
+    <strong id="dashDueCount">0</strong>
+   </div>
+   <div class="stat orange clickable" id="partialCard">
+    Partial Due
+    <strong id="dashPartialCount">0</strong>
+   </div>
+   <div class="stat purple">
+    Expected Fee
+    <strong id="dashExpected">₹0</strong>
+   </div>
+   <div class="stat green">
+    Collected
+    <strong id="dashCollectedTop">₹0</strong>
+   </div>
+   <div class="stat red">
+    Outstanding
+    <strong id="dashOutstanding">₹0</strong>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3>Monthly Collection Progress</h3>
+   <div class="progress"><div id="dashProgress"></div></div>
+   <p class="small muted" id="dashProgressText">0% collected</p>
+  </div>
+
+  <div class="card">
+   <h3>Monthly Due Students</h3>
+   <div id="dashboardList" class="muted">Loading...</div>
+  </div>
+
+  <div class="card">
+   <h3>Recent Payments</h3>
+   <div id="recentPayments" class="muted">No payment records.</div>
+  </div>
+
+  <div class="card">
+   <h3>3 or More Months Overdue — WhatsApp Reminder</h3>
+   <p class="small muted">শুধু বকেয়া থাকা অভিভাবকদের তালিকা এখানে দেখানো হবে। WhatsApp-এ মেসেজ পাঠানোর আগে আপনি নিজে দেখে Send করবেন।</p>
+   <div id="dueAlertList">Loading...</div>
+  </div>
+ </section>
+
+ <section id="studentsPage" class="page hidden">
+  <div class="card">
+   <h2>Student Admission</h2>
+
+   <div class="form-grid">
+    <div>
+     <label>Student Name *</label>
+     <input id="sName" placeholder="Student name">
+    </div>
+    <div>
+     <label>Father's Name *</label>
+     <input id="sFather" placeholder="Father's name">
+    </div>
+    <div>
+     <label>Class *</label>
+     <select id="sClass">
+      <option value="">Select Class</option>
+      <option>I</option><option>II</option><option>III</option>
+      <option>IV</option><option>V</option><option>VI</option>
+      <option>VII</option><option>VIII</option><option>IX</option>
+      <option>X</option><option>XI</option><option>XII</option>
+     </select>
+    </div>
+    <div>
+     <label>Guardian Phone / WhatsApp *</label>
+     <input id="sPhone" type="tel" placeholder="10 digit mobile number">
+    </div>
+    <div>
+     <label>Monthly Fee (₹) *</label>
+     <input id="sFee" type="number" min="0" placeholder="Monthly fee">
+    </div>
+    <div>
+     <label>Admission Date</label>
+     <input id="sAdmissionDate" type="date">
+    </div>
+    <div>
+     <label>Admission Session</label>
+     <select id="sSession"></select>
+    </div>
+   </div>
+
+   <div class="actions">
+    <button class="btn green" id="addStudentBtn">Save Student</button>
+    <button class="btn light" id="welcomeBtn">WhatsApp Welcome</button>
+   </div>
+   <div id="studentMsg" class="small"></div>
+  </div>
+
+  <div class="card">
+   <h2>Students List</h2>
+   <div class="form-grid">
+    <div>
+     <label>Search Student</label>
+     <input id="studentSearch" placeholder="Name / Father / Phone">
+    </div>
+    <div>
+     <label>Class</label>
+     <select id="studentClassFilter">
+      <option value="">All Classes</option>
+      <option>I</option><option>II</option><option>III</option>
+      <option>IV</option><option>V</option><option>VI</option>
+      <option>VII</option><option>VIII</option><option>IX</option>
+      <option>X</option><option>XI</option><option>XII</option>
+     </select>
+    </div>
+   </div>
+   <div class="actions">
+    <label style="display:flex;align-items:center;gap:7px;font-weight:500">
+     <input type="checkbox" id="showInactive" style="width:auto">
+     Show Inactive Students
+    </label>
+   </div>
+   <div id="studentList">Loading students...</div>
+  </div>
+
+  <div class="card">
+   <h3>Session Promotion</h3>
+   <div class="form-grid">
+    <div>
+     <label>Promote From</label>
+     <select id="promoteFrom"></select>
+    </div>
+    <div>
+     <label>Promote To</label>
+     <select id="promoteTo"></select>
+    </div>
+   </div>
+   <div class="actions">
+    <button class="btn orange" id="promoteAllBtn">Promote Students</button>
+   </div>
+   <p class="small muted">Promotion করার আগে তালিকা ও নতুন Class যাচাই করুন।</p>
+  </div>
+ </section>
+
+ <section id="paymentPage" class="page hidden">
+  <div class="card">
+   <h2>Take Student Payment</h2>
+
+   <div class="form-grid">
+    <div>
+     <label>Session</label>
+     <select id="pSession"></select>
+    </div>
+    <div>
+     <label>Class</label>
+     <select id="pClass">
+      <option value="">Select Class</option>
+      <option>I</option><option>II</option><option>III</option>
+      <option>IV</option><option>V</option><option>VI</option>
+      <option>VII</option><option>VIII</option><option>IX</option>
+      <option>X</option><option>XI</option><option>XII</option>
+     </select>
+    </div>
+   </div>
+
+   <label>Search Student</label>
+   <input id="pSearch" placeholder="Student name / father name">
+
+   <div id="pResults"></div>
+   <input id="pStudentId" type="hidden">
+
+   <div id="studentInfo" class="notice hidden"></div>
+
+   <div id="paymentArea" class="hidden">
+    <h3 style="margin-top:15px">Select Months</h3>
+    <p class="small muted">সবুজ = Paid, নীল = Selected, Future = Advance Payment। Partial Due মাসও নির্বাচন করা যাবে।</p>
+    <div id="monthChoices" class="month-grid"></div>
+
+    <div class="notice">
+     <div>Selected Outstanding: <strong id="selectedDue">₹0</strong></div>
+     <div class="small muted" id="selectedMonthsText">No month selected</div>
+    </div>
+
+    <label>Payment Amount (₹)</label>
+    <input id="pAmount" type="number" min="1" placeholder="Enter amount">
+
+    <label>Payment Method</label>
+    <select id="pMethod">
+     <option value="Cash">Cash</option>
+     <option value="UPI">UPI</option>
+    </select>
+
+    <div class="actions">
+     <button class="btn green" id="savePaymentBtn">Save Payment</button>
+     <button class="btn light" id="receiptBtn">WhatsApp Receipt</button>
+    </div>
+    <div id="paymentMsg" class="small"></div>
+   </div>
+  </div>
+ </section>
+  <section id="historyPage" class="page hidden">
+  <div class="card">
+   <h2>Payment History</h2>
+   <label>Search Payment / Student</label>
+   <input id="historySearch" placeholder="Student name / Father / Phone">
+   <div id="historyList">Loading payment history...</div>
+  </div>
+ </section>
+
+ <section id="reportPage" class="page hidden">
+  <div class="card">
+   <h2>Fee Reports</h2>
+   <div class="form-grid">
+    <div>
+     <label>Session</label>
+     <select id="reportSession"></select>
+    </div>
+    <div>
+     <label>Month</label>
+     <input id="reportMonth" type="month">
+    </div>
+    <div>
+     <label>Class</label>
+     <select id="reportClass">
+      <option value="">All Classes</option>
+      <option>I</option><option>II</option><option>III</option>
+      <option>IV</option><option>V</option><option>VI</option>
+      <option>VII</option><option>VIII</option><option>IX</option>
+      <option>X</option><option>XI</option><option>XII</option>
+     </select>
+    </div>
+   </div>
+
+   <div class="grid" style="margin-top:12px">
+    <div class="stat">
+     Expected
+     <strong id="reportExpected">₹0</strong>
+    </div>
+    <div class="stat green">
+     Collected
+     <strong id="reportPaid">₹0</strong>
+    </div>
+    <div class="stat red">
+     Outstanding
+     <strong id="reportDue">₹0</strong>
+    </div>
+    <div class="stat">
+     Students
+     <strong id="reportCount">0</strong>
+    </div>
+   </div>
+   <div id="reportList" style="margin-top:14px"></div>
+  </div>
+ </section>
+
+ <section id="settingsPage" class="page hidden">
+  <div class="card">
+   <h2>Class-wise Monthly Fees</h2>
+   <p class="small muted">প্রতিটি ক্লাসের নির্ধারিত মাসিক ফি এখানে পরিবর্তন করতে পারবেন।</p>
+   <div id="feeFields" class="form-grid"></div>
+   <div class="actions">
+    <button class="btn green" id="saveFeesBtn">Save Fee Settings</button>
+   </div>
+   <div id="feeMsg" class="small"></div>
+  </div>
+
+  <div class="card">
+   <h2>Session Management</h2>
+   <label>New Session</label>
+   <input id="newSession" placeholder="Example: 2027 or 2027-2028">
+   <div class="actions">
+    <button class="btn" id="addSessionBtn">Add Session</button>
+   </div>
+   <div id="sessionMsg" class="small"></div>
+   <div id="sessionList"></div>
+  </div>
+
+  <div class="card">
+   <h3>Account & Sync Information</h3>
+   <p class="small muted">Logged in Admin</p>
+   <strong id="adminEmail"></strong>
+   <p class="small muted" id="syncStatusSettings"></p>
+  </div>
+ </section>
+
+</section>
+</main>
+
+<div id="profileModal" class="modal hidden">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Student Profile</h2>
+   <button id="closeProfile">Close</button>
+  </div>
+  <div id="profileContent"></div>
+ </div>
+</div>
+
+<div id="editModal" class="modal hidden">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h2>Edit Student Details</h2>
+   <button id="editClose">Close</button>
+  </div>
+
+  <input id="editId" type="hidden">
+
+  <label>Student Name</label>
+  <input id="editName" placeholder="Student name">
+
+  <label>Father's Name</label>
+  <input id="editFather" placeholder="Father's name">
+
+  <label>Guardian Phone</label>
+  <input id="editPhone" type="tel" placeholder="Mobile number">
+
+  <label>Class</label>
+  <select id="editClass">
+   <option>I</option><option>II</option><option>III</option>
+   <option>IV</option><option>V</option><option>VI</option>
+   <option>VII</option><option>VIII</option><option>IX</option>
+   <option>X</option><option>XI</option><option>XII</option>
+  </select>
+
+  <label>Monthly Fee (₹)</label>
+  <input id="editFee" type="number" min="0">
+
+  <div class="actions">
+   <button class="btn green" id="editSave">Save Changes</button>
+  </div>
+  <div id="editMsg" class="small"></div>
+ </div>
+</div>
+
+<footer>
+ শিক্ষানীড় স্টাডি সেন্টার
+ <br>শিক্ষা • শৃঙ্খলা • অভিজ্ঞতা • উজ্জ্বল ভবিষ্যৎ
+</footer>
+
 <script type="module">
-const $=id=>document.getElementById(id);const showError=m=>{const e=$('errorBox');e.classList.remove('hidden');e.textContent=String(m);$('loginMsg').textContent='অ্যাপ চালু করা যায়নি। Error দেখুন।'};window.addEventListener('error',e=>showError(e.message));window.addEventListener('unhandledrejection',e=>showError(e.reason?.message||e.reason));
-(async()=>{try{
-const base='https://www.gstatic.com/firebasejs/11.10.0/';const [A,U,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);const {initializeApp}=A;const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut,setPersistence,browserLocalPersistence}=U;const {getFirestore,collection,doc,addDoc,setDoc,updateDoc,onSnapshot,serverTimestamp}=F;
-const firebaseConfig={apiKey:'AIzaSyA9jBuzJZawIC99x00RK-rYEeyOuxUCx3g',authDomain:'shikhanir-study-center.firebaseapp.com',projectId:'shikhanir-study-center',storageBucket:'shikhanir-study-center.firebasestorage.app',messagingSenderId:'1075035636858',appId:'1:1075035636858:web:8f669e49df77fac89167c3',measurementId:'G-GNQ410V5J9'};const ALLOWED=['wlesSORzHIZ4dr7xFUK2QQ4SVph2','D1MMxfHiu4WmRj6sDI9TyCB1trA2'];const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const classes=['I','II','III','IV','V','VI','VII','VIII','IX','X'];const months=['January','February','March','April','May','June','July','August','September','October','November','December'];let currentUser=null,students=[],payments=[],fees={},sessions=['2027'],unsubs=[],selectedClass='I',lastAdded=null,lastReceipt=null,saving=false;
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const msg=(id,t)=>{if($(id))$(id).textContent=t};const key=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;const curMonth=()=>{let d=new Date();return key(d.getFullYear(),d.getMonth())};const monthLabel=k=>{let [y,m]=String(k).split('-').map(Number);return `${months[m-1]||k} ${y}`};const sessionOf=s=>String(s.session||s.admissionSession||'2027');const active=s=>s.status!=='inactive';const father=s=>s.fatherName||s.father||'';const adminShort=uid=>uid===ALLOWED[1]?'SK':uid===ALLOWED[0]?'MP':'—';const receiverFor=p=>p.receiver||(['SK','MP'].includes(p.admin)?p.admin:adminShort(p.adminUid||p.admin));const feeFor=s=>Number(s.monthlyFee??fees[s.class]??0);const allocs=p=>Array.isArray(p.allocations)?p.allocations:(p.month?[{month:p.month,amount:Number(p.amount||p.total||0)}]:[]);const paymentSession=p=>p.session||null;
-function range(end=curMonth(),start='2027-01'){let a=[],d=new Date(start+'-01T00:00:00'),last=new Date(end+'-01T00:00:00');while(d<=last&&a.length<180){a.push(key(d.getFullYear(),d.getMonth()));d.setMonth(d.getMonth()+1)}return a}
-function isEnrolled(s,k){let adm=s.admissionDate&&/^\d{4}-\d{2}/.test(s.admissionDate)?s.admissionDate.slice(0,7):'2027-01';return k>=adm}
-function paidFor(sid,k,sess){return payments.reduce((sum,p)=>{if(p.studentId!==sid)return sum;let eligible=paymentSession(p)===sess;if(!eligible)return sum;return sum+allocs(p).filter(a=>a.month===k&&(!a.session||a.session===sess)).reduce((v,a)=>v+Number(a.amount||0),0)},0)}
-function dueFor(s,k,sess){if(!isEnrolled(s,k))return 0;return Math.max(0,feeFor(s)-paidFor(s.id,k,sess))}function sessStudents(sess){return students.filter(s=>active(s)&&sessionOf(s)===sess)}function expected(sess,k,cls=''){return sessStudents(sess).filter(s=>(!cls||s.class===cls)&&isEnrolled(s,k)).reduce((v,s)=>v+feeFor(s),0)}function collected(sess,k,cls=''){return payments.filter(p=>p.session===sess&&(!cls||p.studentClass===cls)).reduce((v,p)=>v+allocs(p).filter(a=>a.month===k).reduce((x,a)=>x+Number(a.amount||0),0),0)}function dueSum(sess,k,cls=''){return sessStudents(sess).filter(s=>!cls||s.class===cls).reduce((v,s)=>v+dueFor(s,k,sess),0)}function phoneWA(v){let n=String(v||'').replace(/\D/g,'');return n.length===10?'91'+n:n.length===12&&n.startsWith('91')?n:''}
-function fillSelect(id,values,selected){$(id).innerHTML=values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join('');if(selected&&values.includes(selected))$(id).value=selected}
-function refreshSessionSelects(){sessions=[...new Set([...sessions,...students.map(sessionOf)])].sort();['dashSession','studentSession','pSession','reportSession','sSession','promoteFrom','promoteTo'].forEach(id=>{let old=$(id).value;fillSelect(id,sessions,old||sessions[sessions.length-1])});let pc=$('pClass').value,sc=$('sClass').value,rc=$('reportClass').value;fillSelect('pClass',classes,pc||'I');fillSelect('sClass',classes,sc||'I');fillSelect('reportClass',['All Classes',...classes],rc||'All Classes');}
-function tab(n){document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));$('tab-'+n).classList.remove('hidden');document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===n));if(n==='students')renderStudents();if(n==='payment')renderPaymentSearch();if(n==='history')renderHistory();if(n==='report')renderReport();if(n==='settings'){renderFees();renderSessions()}}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('quickCollect').onclick=()=>tab('payment');$('quickAdd').onclick=()=>tab('students');$('quickReport').onclick=()=>tab('report');
-function listen(){unsubs.forEach(f=>f());unsubs=[];unsubs.push(onSnapshot(collection(db,'students'),snap=>{students=snap.docs.map(d=>({id:d.id,...d.data()}));refreshSessionSelects();renderAll()},e=>msg('syncStatus','Student sync error: '+e.message)));unsubs.push(onSnapshot(collection(db,'payments'),snap=>{payments=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},e=>msg('syncStatus','Payment sync error: '+e.message)));unsubs.push(onSnapshot(doc(db,'settings','main'),snap=>{let d=snap.exists()?snap.data():{};fees=d.fees||{};sessions=[...new Set(['2027',...(d.sessions||[]),...students.map(sessionOf)])].sort();refreshSessionSelects();renderFees();renderAll()},e=>msg('syncStatus','Settings sync error: '+e.message)))}
-$('loginBtn').onclick=async()=>{msg('loginMsg','লগইন হচ্ছে...');try{await setPersistence(auth,browserLocalPersistence);await signInWithEmailAndPassword(auth,$('email').value.trim(),$('password').value)}catch(e){msg('loginMsg','লগইন হয়নি: '+(e.code||e.message))}};$('forgotBtn').onclick=async()=>{let e=$('email').value.trim();if(!e){msg('loginMsg','প্রথমে Email লিখুন।');return}try{await sendPasswordResetEmail(auth,e);msg('loginMsg','Password Reset Link Email-এ পাঠানো হয়েছে।')}catch(x){msg('loginMsg','Reset Email পাঠানো যায়নি: '+x.message)}};$('logoutBtn').onclick=async()=>{if(confirm('Logout করতে চান?'))await signOut(auth)};
-  onAuthStateChanged(auth,u=>{currentUser=u;if(u&&ALLOWED.includes(u.uid)){$('loginBox').classList.add('hidden');$('app').classList.remove('hidden');$('profileArea').classList.remove('hidden');$('adminBadge').textContent=adminShort(u.uid);$('adminEmail').textContent=u.email||'';$('dashboardMonth').value=curMonth();$('reportMonth').value=curMonth();$('sAdmissionDate').value=new Date().toISOString().slice(0,10);listen();tab('home')}else{unsubs.forEach(f=>f());unsubs=[];$('app').classList.add('hidden');$('profileArea').classList.add('hidden');$('loginBox').classList.remove('hidden');if(u)signOut(auth)}});
-$('sClass').onchange=()=>$('sFee').value=fees[$('sClass').value]??'';$('dashboardMonth').onchange=renderDashboard;$('dashSession').onchange=renderDashboard;$('reportMonth').onchange=renderReport;['reportSession','reportClass'].forEach(id=>$(id).onchange=renderReport);$('studentSession').onchange=renderStudents;$('studentSearch').oninput=renderStudents;$('showInactive').onchange=renderStudents;
-$('addStudentBtn').onclick=async()=>{let name=$('sName').value.trim(),cls=$('sClass').value,session=$('sSession').value,f=Number($('sFee').value||fees[cls]||0),date=$('sAdmissionDate').value;if(!name||!cls||!session||!date){msg('studentMsg','নাম, Class, Session ও Admission Date পূরণ করুন।');return}if(f<0||!Number.isFinite(f)){msg('studentMsg','সঠিক Monthly Fee লিখুন।');return}try{let ref=await addDoc(collection(db,'students'),{name,fatherName:$('sFather').value.trim(),class:cls,phone:$('sPhone').value.trim(),monthlyFee:f,admissionDate:date,session,status:'active',createdAt:serverTimestamp()});lastAdded={id:ref.id,name,cls,session,phone:$('sPhone').value.trim()};$('welcomeBtn').classList.remove('hidden');msg('studentMsg','শিক্ষার্থী সফলভাবে ভর্তি হয়েছে। WhatsApp Welcome Message পাঠাতে নিচের বোতাম চাপুন।');['sName','sFather','sPhone','sFee'].forEach(id=>$(id).value='');}catch(e){msg('studentMsg','Save হয়নি: '+e.message)}};
-$('welcomeBtn').onclick=()=>{if(!lastAdded)return;let p=phoneWA(lastAdded.phone);if(!p){msg('studentMsg','Guardian-এর সঠিক WhatsApp নম্বর নেই।');return}let t=`🌿 *শিক্ষানীড় স্টাডি সেন্টার*\n\nসম্মানিত অভিভাবক,\n\nআপনার সন্তান ${lastAdded.name}-এর ভর্তি সফলভাবে সম্পন্ন হয়েছে।\n\n*শিক্ষার্থীর নাম:* ${lastAdded.name}\n*শ্রেণি:* ${lastAdded.cls}\n*শিক্ষাবর্ষ:* ${lastAdded.session}\n\nআপনার আস্থার জন্য আন্তরিক ধন্যবাদ। আপনার সন্তানের সুন্দর শিক্ষাজীবন ও উজ্জ্বল ভবিষ্যৎ কামনায় আমরা প্রতিশ্রুতিবদ্ধ।\n\n*শিক্ষানীড় স্টাডি সেন্টার*`;window.open(`https://wa.me/${p}?text=${encodeURIComponent(t)}`,'_blank')};
-function renderClassButtons(){let sess=$('studentSession').value||sessions[sessions.length-1];$('classButtons').innerHTML=classes.map(c=>`<button class="classbtn ${selectedClass===c?'active':''}" data-cls="${c}">Class ${c}<br><small>${students.filter(s=>sessionOf(s)===sess&&s.class===c&&( $('showInactive').checked?!active(s):active(s))).length} students</small></button>`).join('');document.querySelectorAll('[data-cls]').forEach(b=>b.onclick=()=>{selectedClass=b.dataset.cls;renderStudents()})}
-function renderStudents(){if(!$('studentList'))return;let sess=$('studentSession').value||sessions[sessions.length-1],q=$('studentSearch').value.trim().toLowerCase(),inactive=$('showInactive').checked;renderClassButtons();let arr=students.filter(s=>sessionOf(s)===sess&&s.class===selectedClass&&(inactive?!active(s):active(s))&&[s.name,father(s),s.phone].some(v=>String(v||'').toLowerCase().includes(q))).sort((a,b)=>(a.name||'').localeCompare(b.name||'','bn'));$('classListTitle').textContent=`Class ${selectedClass} · ${sess}`;$('classCount').textContent=arr.length+' students';$('studentList').innerHTML=arr.length?arr.map(s=>`<div class="listitem"><div class="row"><div><span class="clickname" data-profile="${s.id}">${esc(s.name)}</span><div class="muted">Father: ${esc(father(s)||'—')} · Phone: ${esc(s.phone||'—')}</div></div><span class="pill ${active(s)?'green':'red'}">${active(s)?'Active':'Inactive'}</span></div><div class="muted">Monthly Fee: ${money(feeFor(s))} · Session: ${esc(sessionOf(s))}</div><button class="light" data-edit="${s.id}">Edit</button><button class="secondary" data-promote="${s.id}">Promote</button><button class="${active(s)?'danger':'success'}" data-status="${s.id}">${active(s)?'Mark Inactive':'Activate'}</button></div>`).join(''):'<div class="empty">এই Class-এ কোনো শিক্ষার্থী নেই।</div>';document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>openProfile(b.dataset.profile));document.querySelectorAll('[data-status]').forEach(b=>b.onclick=async()=>{let s=students.find(x=>x.id===b.dataset.status);if(!s)return;let st=active(s)?'inactive':'active';if(confirm(`${s.name}-কে ${st==='inactive'?'Inactive':'Active'} করবেন?`))await updateDoc(doc(db,'students',s.id),{status:st,updatedAt:serverTimestamp()})});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editStudent(b.dataset.edit));document.querySelectorAll('[data-promote]').forEach(b=>b.onclick=()=>promoteOne(b.dataset.promote))}
-async function editStudent(id){let s=students.find(x=>x.id===id);if(!s)return;let n=prompt('Student Name',s.name||'');if(n===null)return;let f=prompt("Father's Name",father(s));if(f===null)return;let ph=prompt('Guardian Phone',s.phone||'');if(ph===null)return;let fee=prompt('Monthly Fee',feeFor(s));if(fee===null)return;try{await updateDoc(doc(db,'students',id),{name:n.trim(),fatherName:f.trim(),phone:ph.trim(),monthlyFee:Number(fee),updatedAt:serverTimestamp()})}catch(e){alert(e.message)}}
-function nextClass(c){let i=classes.indexOf(c);return i>=0&&i<8?classes[i+1]:c}async function promoteOne(id){let s=students.find(x=>x.id===id);if(!s)return;let to=prompt('কোন Session-এ Promote করবেন?',String((parseInt(sessionOf(s),10)||2027)+1));if(!to)return;let cls=s.class==='X'?prompt('Class X-এর পর কোন Class হবে? (manual)',s.class):nextClass(s.class);if(!cls)return;if(confirm(`${s.name}: ${sessionOf(s)} → ${to}, Class ${cls}?`)){try{await updateDoc(doc(db,'students',id),{session:to,class:cls,status:'active',promotedAt:serverTimestamp()});msg('promoteMsg','Student Promote হয়েছে।')}catch(e){msg('promoteMsg',e.message)}}}
-$('promoteAllBtn').onclick=async()=>{let from=$('promoteFrom').value,to=$('promoteTo').value;if(!from||!to||from===to){msg('promoteMsg','ভিন্ন From ও To Session নির্বাচন করুন।');return}let list=students.filter(s=>active(s)&&sessionOf(s)===from);if(!list.length){msg('promoteMsg','এই Session-এ Active Student নেই।');return}if(!confirm(`${list.length} জন শিক্ষার্থীকে ${to} Session-এ Promote করবেন? একই Student ID থাকবে।`))return;try{for(const s of list){let cls=s.class==='X'?s.class:nextClass(s.class);await updateDoc(doc(db,'students',s.id),{session:to,class:cls,status:'active',promotedAt:serverTimestamp()})}msg('promoteMsg',`${list.length} জন Promote হয়েছে। Class X-এর শিক্ষার্থীদের Class X-এই রাখা হয়েছে; প্রয়োজনে Edit করুন।`)}catch(e){msg('promoteMsg','কিছু Promote হয়নি: '+e.message)}};
-function openProfile(id){let s=students.find(x=>x.id===id);if(!s)return;let hist=payments.filter(p=>p.studentId===id).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));let total=hist.reduce((v,p)=>v+Number(p.total||p.amount||0),0),count=hist.length,monthsPaid=new Set(hist.flatMap(p=>allocs(p).map(a=>`${a.session||p.session||'Legacy'}:${a.month}`)));let currentDue=range(curMonth(),'2027-01').reduce((v,k)=>v+dueFor(s,k,sessionOf(s)),0);$('profileContent').innerHTML=`<div class="profilehero"><h2>${esc(s.name)}</h2><div>Father: ${esc(father(s)||'—')} · Class ${esc(s.class)}</div><div class="muted">Phone: ${esc(s.phone||'—')} · Session: ${esc(sessionOf(s))}</div><div class="muted">Admission: ${esc(s.admissionDate||'—')} · Monthly Fee: ${money(feeFor(s))}</div></div><div class="profilegrid" style="margin-top:10px"><div class="profilemetric"><small>Number of Payments</small><b>${count}</b></div><div class="profilemetric"><small>Total Paid</small><b>${money(total)}</b></div><div class="profilemetric"><small>Paid Month Allocations</small><b>${monthsPaid.size}</b></div><div class="profilemetric"><small>Current Session Due*</small><b>${money(currentDue)}</b></div></div><p class="muted">*বর্তমান Session-এর মাসিক ফি ও ওই Session-এ চিহ্নিত Payment অনুযায়ী হিসাব। পুরোনো Session-এর অনির্দিষ্ট Payment আলাদা Legacy হিসেবে দেখানো হবে।</p><h3>Complete Payment History</h3>${hist.length?hist.map(p=>`<div class="listitem"><div class="row"><b>${new Date(p.date||Date.now()).toLocaleString('en-IN')}</b><b>${money(p.total||p.amount)}</b></div><div class="muted">${p.session?'Session '+esc(p.session):'<span class="pill amber">Legacy / Session unassigned</span>'} · ${esc(p.method||'—')} · Received by ${esc(receiverFor(p))}</div><div>${allocs(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' · ')||'Month information unavailable'}</div></div>`).join(''):'<div class="empty">কোনো Payment History নেই।</div>'}`;$('profileModal').classList.remove('hidden');$('profileModal').scrollIntoView({behavior:'smooth',block:'start'})}
-$('closeProfile').onclick=()=>$('profileModal').classList.add('hidden');
-function renderDashboard(){let sess=$('dashSession').value||sessions[sessions.length-1],k=$('dashboardMonth').value||curMonth(),list=sessStudents(sess),paid=list.filter(s=>dueFor(s,k,sess)===0&&isEnrolled(s,k)),unpaid=list.filter(s=>dueFor(s,k,sess)>0),ex=expected(sess,k),co=collected(sess,k),du=dueSum(sess,k);$('dashStudents').textContent=list.length;$('dashPaidCount').textContent=paid.length;$('dashDueCount').textContent=unpaid.length;$('dashExpected').textContent=money(ex);$('dashCollected').textContent=money(co);$('dashCollectedTop').textContent=money(co);$('dashOutstanding').textContent=money(du);$('dashMonthLabel').textContent=monthLabel(k);let pct=ex?Math.min(100,co/ex*100):0;$('dashProgress').style.width=pct+'%';$('dashProgressText').textContent=`${pct.toFixed(1)}% collection · ${list.length} Active Students`;$('dashboardList').innerHTML=classes.map(c=>{let n=list.filter(s=>s.class===c).length;return `<div class="summary"><span>Class ${c}</span><b>${n} students</b></div>`}).join('');renderRecent()}
-  $('paidCard').onclick=()=>dashStatus('paid');$('dueCard').onclick=()=>dashStatus('due');function dashStatus(which){let sess=$('dashSession').value,k=$('dashboardMonth').value||curMonth(),arr=sessStudents(sess).filter(s=>isEnrolled(s,k)&&(which==='paid'?dueFor(s,k,sess)===0:dueFor(s,k,sess)>0));$('quickListTitle').textContent=which==='paid'?'Fully Paid Students':'Partial / Due Students';$('dashboardList').innerHTML=arr.length?arr.map(s=>`<div class="listitem"><span class="clickname" data-profile="${s.id}">${esc(s.name)}</span> · Class ${s.class}<div class="muted">Paid ${money(paidFor(s.id,k,sess))} · Due ${money(dueFor(s,k,sess))}</div></div>`).join(''):'<div class="empty">কোনো শিক্ষার্থী নেই।</div>';document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>openProfile(b.dataset.profile))}
-function renderRecent(){let a=payments.filter(p=>p.session).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||''))).slice(0,6);$('recentPayments').innerHTML=a.length?a.map(p=>`<div class="listitem"><div class="row"><b>${esc(p.studentName||'Student')}</b><b>${money(p.total||p.amount)}</b></div><div class="muted">${esc(p.session)} · ${allocs(p).map(a=>monthLabel(a.month)).join(', ')} · ${esc(p.method||'')} · ${esc(receiverFor(p))}</div></div>`).join(''):'<div class="empty">এখনও কোনো নতুন Session Payment নেই।</div>'}
-$('pClass').onchange=()=>{ $('pSearch').value='';$('pStudentId').value='';clearMonths();renderPaymentSearch()};$('pSession').onchange=()=>{ $('pSearch').value='';$('pStudentId').value='';clearMonths();renderPaymentSearch()};$('pSearch').oninput=()=>{ $('pStudentId').value='';clearMonths();renderPaymentSearch()};function renderPaymentSearch(){let sess=$('pSession').value,cls=$('pClass').value,q=$('pSearch').value.trim().toLowerCase();if(!sess||!cls)return;let a=sessStudents(sess).filter(s=>s.class===cls&&(!q||String(s.name||'').toLowerCase().includes(q)));$('pResults').classList.toggle('hidden',!q&&!a.length);$('pResults').innerHTML=a.length?a.slice(0,50).map(s=>`<button data-pick="${s.id}"><b>${esc(s.name)}</b><br><small>Father: ${esc(father(s)||'—')} · ${esc(s.phone||'No phone')}</small></button>`).join(''):'<div class="empty">কোনো শিক্ষার্থী পাওয়া যায়নি।</div>';document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>selectStudent(b.dataset.pick))}
-function selectStudent(id){let s=students.find(x=>x.id===id);if(!s)return;$('pStudentId').value=id;$('pSearch').value=s.name;$('pResults').classList.add('hidden');$('studentInfo').textContent=`${s.name} · Father: ${father(s)||'—'} · Class ${s.class} · Monthly Fee ${money(feeFor(s))}`;renderMonths()}
-function clearMonths(){$('monthChoices').innerHTML='<div class="empty">শিক্ষার্থী নির্বাচন করুন।</div>';$('selectedDue').textContent=money(0)}function renderMonths(){let s=students.find(x=>x.id===$('pStudentId').value),sess=$('pSession').value;if(!s){clearMonths();return}let arr=range(curMonth(),'2027-01');$('monthChoices').innerHTML=arr.map(k=>{let d=dueFor(s,k,sess),p=paidFor(s.id,k,sess),full=isEnrolled(s,k)&&d===0,partial=p>0&&d>0,disabled=!isEnrolled(s,k)||full;return `<label class="month ${full?'paid':partial?'partial':''}"><input type="checkbox" value="${k}" ${disabled?'disabled':''}><span><b>${monthLabel(k)}</b><br><small>${!isEnrolled(s,k)?'Not enrolled':full?'PAID':partial?'PARTIAL · '+money(d)+' due':'DUE · '+money(d)}</small></span></label>`}).join('');document.querySelectorAll('#monthChoices input').forEach(x=>x.onchange=updateDue);updateDue()}
-function updateDue(){let s=students.find(x=>x.id===$('pStudentId').value),sess=$('pSession').value,ks=[...$('monthChoices').querySelectorAll('input:checked')].map(x=>x.value),v=s?ks.reduce((n,k)=>n+dueFor(s,k,sess),0):0;$('selectedDue').textContent=money(v);$('pAmount').max=String(v)}
-$('savePaymentBtn').onclick=async()=>{if(saving)return;let s=students.find(x=>x.id===$('pStudentId').value),sess=$('pSession').value,ks=[...$('monthChoices').querySelectorAll('input:checked')].map(x=>x.value).sort(),amount=Number($('pAmount').value),method=$('pMethod').value;if(!s||!ks.length||!Number.isFinite(amount)||amount<=0){msg('paymentMsg','Student, Due মাস এবং সঠিক Amount নির্বাচন করুন।');return}let outstanding=ks.reduce((n,k)=>n+dueFor(s,k,sess),0);if(amount>outstanding){msg('paymentMsg',`নির্বাচিত মাসের বকেয়া ${money(outstanding)}। এর বেশি নেওয়া যাবে না।`);return}let left=amount,allocations=[];for(let k of ks){let take=Math.min(dueFor(s,k,sess),left);if(take>0){allocations.push({month:k,session:sess,amount:take});left-=take}if(left<=0)break}if(left>.001){msg('paymentMsg','Amount allocation-এ সমস্যা হয়েছে।');return}saving=true;$('savePaymentBtn').disabled=true;msg('paymentMsg','Payment Save হচ্ছে...');try{let previousPaid=payments.filter(x=>x.studentId===s.id&&x.session===sess).reduce((v,x)=>v+Number(x.total||x.amount||0),0);let p={studentId:s.id,studentName:s.name,studentFatherName:father(s),studentClass:s.class,session:sess,allocations,total:amount,amount,method,date:new Date().toISOString(),adminUid:currentUser.uid,adminEmail:currentUser.email||'',receiver:adminShort(currentUser.uid)};await addDoc(collection(db,'payments'),p);lastReceipt={s,sess,allocations,amount,method,previousPaid};$('receiptBtn').classList.remove('hidden');msg('paymentMsg','Payment Firebase-এ সফলভাবে Save হয়েছে। WhatsApp Receipt পাঠাতে নিচের বোতাম চাপুন।');$('pAmount').value='';document.querySelectorAll('#monthChoices input:checked').forEach(x=>x.checked=false);renderMonths()}catch(e){msg('paymentMsg','Payment Save হয়নি: '+e.message)}finally{saving=false;$('savePaymentBtn').disabled=false}};
-$('receiptBtn').onclick=()=>{if(!lastReceipt)return;let {s,sess,allocations,amount,method,previousPaid}=lastReceipt,p=phoneWA(s.phone);if(!p){msg('paymentMsg','Guardian-এর সঠিক WhatsApp নম্বর নেই।');return}let total=previousPaid+amount,bal=range(curMonth(),'2027-01').reduce((v,k)=>v+Math.max(0,dueFor(s,k,sess)-(allocations.find(a=>a.month===k)?.amount||0)),0);let text=`🌿 শিক্ষানীড় স্টাডি সেন্টার\nPAYMENT RECEIPT\n\nStudent: ${s.name}\nFather's Name: ${father(s)||'—'}\nClass: ${s.class}\nSession: ${sess}\n\nMonths: ${allocations.map(a=>monthLabel(a.month)).join(', ')}\nTotal Fee: ${money(allocations.reduce((v,a)=>v+feeFor(s),0))}\nPrevious Paid: ${money(Math.max(0,old-amount))}\nCurrent Payment: ${money(amount)}\nTotal Paid: ${money(total)}\nBalance Due: ${money(bal)}\nPayment Method: ${method}\nReceived By: ${adminShort(currentUser.uid)}\n\nThank you.\nশিক্ষানীড় স্টাডি সেন্টার`;window.open(`https://wa.me/${p}?text=${encodeURIComponent(text)}`,'_blank')};
-$('historySearch').oninput=renderHistory;function renderHistory(){let q=$('historySearch').value.toLowerCase(),a=payments.filter(p=>(p.studentName||'').toLowerCase().includes(q)).sort((x,y)=>String(y.date||'').localeCompare(String(x.date||'')));$('historyList').innerHTML=a.length?a.map(p=>`<div class="listitem"><div class="row"><b>${esc(p.studentName||'Student')} · Class ${esc(p.studentClass||p.class||'—')}</b><b>${money(p.total||p.amount)}</b></div><div class="muted">${new Date(p.date||Date.now()).toLocaleString('en-IN')} · ${esc(p.method||'—')} · ${p.session?'Session '+esc(p.session):'Legacy / Session unassigned'} · Received by ${esc(receiverFor(p))}</div><div>${allocs(p).map(a=>`${monthLabel(a.month)}: ${money(a.amount)}`).join(' · ')}</div></div>`).join(''):'<div class="empty">কোনো Payment History নেই।</div>'}
-function renderReport(){let sess=$('reportSession').value||sessions[0],k=$('reportMonth').value||curMonth(),cls=$('reportClass').value==='All Classes'?'':$('reportClass').value,ex=expected(sess,k,cls),co=collected(sess,k,cls),du=dueSum(sess,k,cls),a=payments.filter(p=>p.session===sess&&(!cls||p.studentClass===cls)&&allocs(p).some(x=>x.month===k));$('reportExpected').textContent=money(ex);$('reportPaid').textContent=money(co);$('reportDue').textContent=money(du);$('reportCount').textContent=a.length;$('reportList').innerHTML=a.length?a.map(p=>`<div class="listitem"><b>${esc(p.studentName)}</b><div class="muted">${allocs(p).filter(x=>x.month===k).map(x=>money(x.amount)).join(', ')} · ${esc(p.method||'')} · ${adminShort(p.adminUid)}</div></div>`).join(''):'<div class="empty">এই Session ও মাসে কোনো Payment নেই।</div>'}
-function renderFees(){$('feeFields').innerHTML=classes.map(c=>`<div><label>Class ${c} Monthly Fee (₹)</label><input type="number" min="0" id="fee-${c}" value="${Number(fees[c]||0)}"></div>`).join('')}$('saveFeesBtn').onclick=async()=>{let next={};classes.forEach(c=>next[c]=Number($('fee-'+c).value||0));try{await setDoc(doc(db,'settings','main'),{fees:next,updatedAt:serverTimestamp()},{merge:true});msg('feeMsg','Fee Settings Save হয়েছে।')}catch(e){msg('feeMsg',e.message)}};
-$('addSessionBtn').onclick=async()=>{let v=$('newSession').value.trim();if(!/^\d{4}(-\d{4})?$/.test(v)){msg('sessionMsg','সঠিক শিক্ষাবর্ষ লিখুন, যেমন 2028 বা 2028-2029।');return}try{sessions=[...new Set([...sessions,v])].sort();await setDoc(doc(db,'settings','main'),{sessions,updatedAt:serverTimestamp()},{merge:true});refreshSessionSelects();msg('sessionMsg','নতুন Session যোগ হয়েছে।')}catch(e){msg('sessionMsg',e.message)}};function renderSessions(){$('sessionList').innerHTML=sessions.map(s=>`<span class="pill">${esc(s)}</span> `).join('')}
-function renderAll(){refreshSessionSelects();renderDashboard();renderStudents();renderHistory();renderReport();if($('pStudentId').value)renderMonths()}
-$('loginMsg').textContent='অ্যাপ প্রস্তুত। Email ও Password দিয়ে Login করুন।';
-}catch(e){showError((e.name||'Error')+': '+(e.message||e)+'\nইন্টারনেট সংযোগ পরীক্ষা করে Refresh করুন।')}})();
-</script></body></html>
+
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ doc,
+ addDoc,
+ setDoc,
+ updateDoc,
+ getDoc,
+ getDocs,
+ onSnapshot,
+ query,
+ where,
+ orderBy,
+ serverTimestamp,
+ runTransaction
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* Firebase Configuration — আগের Project অপরিবর্তিত */
+
+const firebaseConfig={
+ apiKey:"AIzaSyA9A9jBuzJZawIC99x00RK-rYEeyOuxUCx3g",
+ authDomain:"shikhanir-study-center.firebaseapp.com",
+ projectId:"shikhanir-study-center",
+ storageBucket:"shikhanir-study-center.firebasestorage.app",
+ messagingSenderId:"1075035636858",
+ appId:"1:1075035636858:web:8f669e49df77fac89167c3",
+ measurementId:"G-GNQ410V5J9"
+};
+
+const ALLOWED=[
+ "wlesSORzHIZ4dr7xFUK2QQ4SVph2",
+ "D1MMxfHiu4WmRj6sDI9TyCB1trA2"
+];
+
+const appFirebase=initializeApp(firebaseConfig);
+const auth=getAuth(appFirebase);
+const db=getFirestore(appFirebase);
+
+const $=id=>document.getElementById(id);
+
+const MONTHS=[
+ "January","February","March","April","May","June",
+ "July","August","September","October","November","December"
+];
+
+const MONTHS_BN=[
+ "জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন",
+ "জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"
+];
+
+const CLASSES=[
+ "I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"
+];
+
+const DEFAULT_FEES={
+ I:300,II:300,III:350,IV:350,V:400,VI:450,
+ VII:500,VIII:550,IX:600,X:650,XI:700,XII:700
+};
+
+let currentUser=null;
+let currentAdmin="";
+let students=[];
+let payments=[];
+let settings={fees:{...DEFAULT_FEES},sessions:["2027"]};
+let selectedStudent=null;
+let selectedMonths=[];
+let activeTab="dashboard";
+let unsubStudents=null;
+let unsubPayments=null;
+let unsubSettings=null;
+let lastReceipt=null;
+let dashboardDetails=[];
+let dashboardMonthValue="";
+
+const money=n=>"₹"+Math.round(Number(n)||0).toLocaleString("en-IN");
+
+const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,ch=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+
+function message(id,text,type=""){
+ const el=$(id);
+ if(!el)return;
+ el.textContent=text;
+ el.className=type?type:"small";
+}
+
+function adminShort(uid){
+ return uid===ALLOWED[1]?"SK":"MP";
+}
+
+function todayMonth(){
+ const d=new Date();
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+}
+
+function formatMonth(key){
+ const [y,m]=String(key).split("-").map(Number);
+ if(!y||!m)return key;
+ return MONTHS_BN[m-1]+" "+y;
+}
+
+function monthNumber(key){
+ const [y,m]=String(key).split("-").map(Number);
+ return y*12+m-1;
+}
+
+function monthKey(number){
+ const y=Math.floor(number/12);
+ const m=number%12+1;
+ return y+"-"+String(m).padStart(2,"0");
+}
+
+function validPhone(phone){
+ return String(phone||"").replace(/\D/g,"");
+}
+
+function whatsapp(phone,text){
+ const number=validPhone(phone);
+ if(number.length<10){
+  alert("সঠিক WhatsApp নম্বর পাওয়া যায়নি।");
+  return;
+ }
+ const finalNumber=number.length===10?"91"+number:number;
+ window.open(
+  "https://wa.me/"+finalNumber+"?text="+encodeURIComponent(text),
+  "_blank"
+ );
+}
+
+function showTab(tab){
+ activeTab=tab;
+ document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
+ const page=$(tab+"Page");
+ if(page)page.classList.remove("hidden");
+
+ document.querySelectorAll(".nav button").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.tab===tab);
+ });
+
+ if(tab==="dashboard")renderDashboard();
+ if(tab==="students")renderStudents();
+ if(tab==="history")renderHistory();
+ if(tab==="report")renderReport();
+ if(tab==="settings")renderSettings();
+}
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+ btn.addEventListener("click",()=>showTab(btn.dataset.tab));
+});
+
+$("dashMonth").value=todayMonth();
+$("reportMonth").value=todayMonth();
+
+$("loginBtn").onclick=async()=>{
+ message("loginMsg","লগইন হচ্ছে...");
+ $("errorBox").classList.add("hidden");
+
+ try{
+  await setPersistence(auth,browserLocalPersistence);
+  await signInWithEmailAndPassword(
+   auth,
+   $("email").value.trim(),
+   $("password").value
+  );
+ }catch(e){
+  message("loginMsg","লগইন হয়নি।");
+  $("errorBox").textContent=e.code||e.message;
+  $("errorBox").classList.remove("hidden");
+ }
+};
+
+$("forgotBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+
+ if(!email){
+  message("loginMsg","প্রথমে Email Address লিখুন।");
+  return;
+ }
+
+ try{
+  await sendPasswordResetEmail(auth,email);
+  message("loginMsg","Password reset link আপনার ইমেলে পাঠানো হয়েছে।","success");
+ }catch(e){
+  message("loginMsg","Reset link পাঠানো যায়নি: "+(e.code||e.message),"error");
+ }
+};
+
+$("logoutBtn").onclick=async()=>{
+ if(!confirm("আপনি কি Logout করতে চান?"))return;
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth,async user=>{
+ if(unsubStudents){unsubStudents();unsubStudents=null;}
+ if(unsubPayments){unsubPayments();unsubPayments=null;}
+ if(unsubSettings){unsubSettings();unsubSettings=null;}
+
+ currentUser=user;
+ if(!user){
+  currentAdmin="";
+  $("loginBox").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("adminBadge").textContent="Admin";
+  return;
+ }
+
+ if(!ALLOWED.includes(user.uid)){
+  await signOut(auth);
+  message("loginMsg","এই অ্যাকাউন্টের Admin Access নেই।");
+  return;
+ }
+
+ currentAdmin=adminShort(user.uid);
+
+ $("loginBox").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ $("adminBadge").textContent=currentAdmin;
+ $("welcomeAdmin").textContent="Welcome "+currentAdmin;
+ $("adminEmail").textContent=user.email||currentAdmin;
+ $("syncStatus").textContent="Connecting to Firebase...";
+ $("syncStatusSettings").textContent="Firebase Live Sync";
+
+ startLiveSync();
+});
+
+/* Live Sync */
+
+function startLiveSync(){
+
+ unsubStudents=onSnapshot(
+  collection(db,"students"),
+  snap=>{
+   students=snap.docs.map(d=>({id:d.id,...d.data()}));
+   $("syncStatus").textContent="Live Sync Connected";
+   renderAll();
+  },
+  err=>{
+   $("syncStatus").textContent="Sync Error: "+err.message;
+  }
+ );
+
+ unsubPayments=onSnapshot(
+  collection(db,"payments"),
+  snap=>{
+   payments=snap.docs.map(d=>({id:d.id,...d.data()}));
+   renderAll();
+  },
+  err=>{
+   $("syncStatus").textContent="Payment Sync Error: "+err.message;
+  }
+ );
+
+ unsubSettings=onSnapshot(
+  doc(db,"settings","main"),
+  snap=>{
+   if(snap.exists()){
+    const data=snap.data();
+    settings={
+     ...data,
+     fees:{...DEFAULT_FEES,...(data.fees||{})},
+     sessions:Array.isArray(data.sessions)&&data.sessions.length
+      ?data.sessions:["2027"]
+    };
+   }else{
+    settings={fees:{...DEFAULT_FEES},sessions:["2027"]};
+   }
+   renderAll();
+  },
+  err=>{
+   $("syncStatus").textContent="Settings Sync Error: "+err.message;
+  }
+ );
+}
+
+function renderAll(){
+ renderSessionOptions();
+ renderDashboard();
+ if(activeTab==="students")renderStudents();
+ if(activeTab==="history")renderHistory();
+ if(activeTab==="report")renderReport();
+ if(activeTab==="settings")renderSettings();
+ if(selectedStudent){
+  const updated=students.find(s=>s.id===selectedStudent.id);
+  if(updated)selectedStudent=updated;
+ }
+}
+
+function renderSessionOptions(){
+ const ids=[
+  "dashSession","sSession","studentSession",
+  "pSession","reportSession","promoteFrom","promoteTo"
+ ];
+
+ ids.forEach(id=>{
+  const el=$(id);
+  if(!el)return;
+
+  const old=el.value;
+  el.innerHTML=settings.sessions.map(s=>
+   `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`
+  ).join("");
+
+  if(settings.sessions.includes(old))el.value=old;
+ });
+
+ if($("promoteTo")&&settings.sessions.length){
+  $("promoteTo").value=settings.sessions[settings.sessions.length-1];
+ }
+}
+
+function renderSettings(){
+ $("feeFields").innerHTML=CLASSES.map(c=>`
+  <div>
+   <label>Class ${c} Fee (₹)</label>
+   <input type="number" min="0" id="fee_${c}"
+    value="${Number(settings.fees[c]||0)}">
+  </div>
+ `).join("");
+
+ $("sessionList").innerHTML=settings.sessions.map(s=>`
+  <div class="list-item">
+   <strong>${escapeHTML(s)}</strong>
+  </div>
+ `).join("");
+}
+
+$("saveFeesBtn").onclick=async()=>{
+ try{
+  const fees={};
+  CLASSES.forEach(c=>{
+   fees[c]=Math.max(0,Number($("fee_"+c)?.value||0));
+  });
+
+  await setDoc(doc(db,"settings","main"),{fees},{merge:true});
+  message("feeMsg","Class-wise fees saved successfully.","success");
+ }catch(e){
+  message("feeMsg","Save failed: "+e.message,"error");
+ }
+};
+
+$("addSessionBtn").onclick=async()=>{
+ const value=$("newSession").value.trim();
+
+ if(!/^\d{4}(-\d{4})?$/.test(value)){
+  message("sessionMsg","Session লিখুন যেমন 2027 অথবা 2027-2028।","error");
+  return;
+ }
+
+ if(settings.sessions.includes(value)){
+  message("sessionMsg","এই Session আগে থেকেই আছে।","error");
+  return;
+ }
+
+ try{
+  const sessions=[...settings.sessions,value].sort();
+  await setDoc(doc(db,"settings","main"),{sessions},{merge:true});
+  $("newSession").value="";
+  message("sessionMsg","New Session added successfully.","success");
+ }catch(e){
+  message("sessionMsg","Session যোগ করা যায়নি: "+e.message,"error");
+ }
+};
+/* ================================
+   SESSION AND PAYMENT CALCULATIONS
+================================ */
+
+function sessionBounds(session){
+ const match=String(session||"").match(/^(\d{4})(?:-(\d{4}))?$/);
+ if(!match)return null;
+
+ const start=Number(match[1]);
+ const end=Number(match[2]||match[1]);
+
+ if(end<start)return null;
+
+ return {
+  start:start*12,
+  end:end*12+11
+ };
+}
+
+function sessionMonths(session){
+ const bounds=sessionBounds(session);
+ if(!bounds)return [];
+
+ const result=[];
+ for(let n=bounds.start;n<=bounds.end;n++){
+  result.push(monthKey(n));
+ }
+ return result;
+}
+
+function studentSession(s){
+ return s.session||s.admissionSession||"";
+}
+
+function isEnrolled(s,key){
+ const admission=s.admissionDate||"";
+ if(admission&&admission.slice(0,7)>key)return false;
+
+ const sess=studentSession(s);
+ if(sess){
+  const bounds=sessionBounds(sess);
+  if(bounds){
+   const n=monthNumber(key);
+   if(n<bounds.start||n>bounds.end)return false;
+  }
+ }
+ return true;
+}
+
+function paymentAllocations(p){
+ if(Array.isArray(p.allocations))return p.allocations;
+
+ if(p.month&&p.amount){
+  return [{
+   month:p.month,
+   amount:Number(p.amount)||0,
+   session:p.session||""
+  }];
+ }
+
+ return [];
+}
+
+function paidFor(studentId,key,session){
+ let total=0;
+
+ payments.forEach(p=>{
+  if(p.studentId!==studentId)return;
+
+  paymentAllocations(p).forEach(a=>{
+   if(a.month!==key)return;
+   if((a.session||p.session||"")!==session)return;
+   total+=Number(a.amount)||0;
+  });
+ });
+
+ return total;
+}
+
+function monthFee(s){
+ return Math.max(0,Number(s.monthlyFee??s.fee??0));
+}
+
+function monthBalance(s,key,session){
+ if(!isEnrolled(s,key))return 0;
+
+ return Math.max(
+  0,
+  monthFee(s)-paidFor(s.id,key,session)
+ );
+}
+
+function monthStatus(s,key,session){
+ const fee=monthFee(s);
+ const paid=paidFor(s.id,key,session);
+
+ if(!isEnrolled(s,key))return "not-enrolled";
+ if(paid>=fee&&fee>0)return "paid";
+ if(paid>0)return "partial";
+ return "due";
+}
+
+function sessionForMonth(key){
+ const n=monthNumber(key);
+
+ return settings.sessions.find(sess=>{
+  const b=sessionBounds(sess);
+  return b&&n>=b.start&&n<=b.end;
+ })||"";
+}
+
+function studentDueMonths(s,session,upto=todayMonth()){
+ return sessionMonths(session)
+  .filter(key=>key<=upto)
+  .filter(key=>isEnrolled(s,key))
+  .filter(key=>monthBalance(s,key,session)>0);
+}
+
+function studentTotalDue(s,session,upto=todayMonth()){
+ return studentDueMonths(s,session,upto)
+  .reduce((sum,key)=>sum+monthBalance(s,key,session),0);
+}
+
+function studentPaidTotal(s,session){
+ return sessionMonths(session).reduce((sum,key)=>{
+  return sum+paidFor(s.id,key,session);
+ },0);
+}
+
+function activeStudents(session){
+ return students.filter(s=>
+  s.status!=="inactive"&&
+  (!studentSession(s)||studentSession(s)===session)
+ );
+}
+
+function classSort(a,b){
+ return CLASSES.indexOf(a.class)-CLASSES.indexOf(b.class);
+}
+
+/* ================================
+   STUDENT ADMISSION
+================================ */
+
+$("sClass").addEventListener("change",()=>{
+ const c=$("sClass").value;
+ $("sFee").value=settings.fees[c]??"";
+});
+
+$("addStudentBtn").onclick=async()=>{
+ const name=$("sName").value.trim();
+ const father=$("sFather").value.trim();
+ const cls=$("sClass").value;
+ const phone=validPhone($("sPhone").value);
+ const fee=Number($("sFee").value);
+ const admissionDate=$("sAdmissionDate").value||new Date().toISOString().slice(0,10);
+ const session=$("sSession").value;
+
+ if(!name||!father||!cls||phone.length<10||!session||!Number.isFinite(fee)||fee<0){
+  message("studentMsg","সব তথ্য সঠিকভাবে পূরণ করুন।","error");
+  return;
+ }
+
+ $("addStudentBtn").disabled=true;
+
+ try{
+  const student={
+   name,
+   father,
+   class:cls,
+   phone,
+   monthlyFee:fee,
+   admissionDate,
+   session,
+   status:"active",
+   createdAt:serverTimestamp(),
+   createdBy:currentAdmin
+  };
+
+  await addDoc(collection(db,"students"),student);
+
+  $("sName").value="";
+  $("sFather").value="";
+  $("sClass").value="";
+  $("sPhone").value="";
+  $("sFee").value="";
+  $("sAdmissionDate").value="";
+  message("studentMsg","ছাত্রছাত্রীর তথ্য সফলভাবে সংরক্ষিত হয়েছে।","success");
+
+ }catch(e){
+  message("studentMsg","Student save failed: "+e.message,"error");
+ }finally{
+  $("addStudentBtn").disabled=false;
+ }
+};
+
+/* Admission Welcome WhatsApp */
+
+$("welcomeBtn").onclick=()=>{
+ const name=$("sName").value.trim();
+ const father=$("sFather").value.trim();
+ const cls=$("sClass").value;
+ const phone=$("sPhone").value;
+
+ if(!name||!phone){
+  message("studentMsg","প্রথমে ছাত্রের নাম ও ফোন নম্বর লিখুন।","error");
+  return;
+ }
+
+ const msg=`🌿 শিক্ষানীড় স্টাডি সেন্টার
+
+সম্মানিত অভিভাবক,
+
+আপনার সন্তান ${name}, পিতার নাম: ${father}, ক্লাস: ${cls}-কে শিক্ষানীড় স্টাডি সেন্টারে স্বাগত জানাই।
+
+আমরা শিক্ষার্থীদের নিয়মিত পড়াশোনা, অনুশীলন ও সঠিক দিকনির্দেশনার মাধ্যমে এগিয়ে নিয়ে যাওয়ার চেষ্টা করি।
+
+আপনাদের সহযোগিতা ও আস্থার জন্য আন্তরিক ধন্যবাদ।
+
+শিক্ষানীড় স্টাডি সেন্টার`;
+
+ whatsapp(phone,msg);
+};
+
+/* ================================
+   STUDENT LIST
+================================ */
+
+$("studentSearch").addEventListener("input",renderStudents);
+$("studentClassFilter").addEventListener("change",renderStudents);
+$("showInactive").addEventListener("change",renderStudents);
+
+function renderStudents(){
+ const search=$("studentSearch").value.trim().toLowerCase();
+ const cls=$("studentClassFilter").value;
+ const inactive=$("showInactive").checked;
+
+ let list=students.filter(s=>{
+  if(!inactive&&s.status==="inactive")return false;
+  if(cls&&s.class!==cls)return false;
+
+  const hay=[
+   s.name,s.father,s.phone,s.class
+  ].join(" ").toLowerCase();
+
+  return hay.includes(search);
+ });
+
+ list.sort(classSort);
+
+ if(!list.length){
+  $("studentList").innerHTML='<div class="notice">কোনো ছাত্রছাত্রীর তথ্য পাওয়া যায়নি।</div>';
+  return;
+ }
+
+ $("studentList").innerHTML=list.map(s=>`
+  <div class="list-item">
+   <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
+    <div class="clickable" onclick="window.openStudentProfile('${s.id}')">
+     <strong>${escapeHTML(s.name)}</strong>
+     <div class="small muted">
+      Father: ${escapeHTML(s.father||"-")}
+     </div>
+     <div class="small muted">
+      Class ${escapeHTML(s.class||"-")} · ${escapeHTML(s.phone||"-")}
+     </div>
+     <div class="small">
+      Monthly Fee: ${money(monthFee(s))}
+      ${s.status==="inactive"?'<span class="badge red">Inactive</span>':'<span class="badge green">Active</span>'}
+     </div>
+    </div>
+    <div class="actions" style="margin:0">
+     <button class="btn light" onclick="event.stopPropagation();window.editStudent('${s.id}')">Edit</button>
+     <button class="btn gray" onclick="event.stopPropagation();window.toggleStudent('${s.id}')">
+      ${s.status==="inactive"?"Activate":"Inactive"}
+     </button>
+    </div>
+   </div>
+  </div>
+ `).join("");
+}
+
+window.toggleStudent=async id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ const next=s.status==="inactive"?"active":"inactive";
+
+ if(!confirm(`${s.name}-কে ${next==="active"?"Active":"Inactive"} করবেন?`))return;
+
+ try{
+  await updateDoc(doc(db,"students",id),{status:next});
+ }catch(e){
+  alert("Status update failed: "+e.message);
+ }
+};
+
+/* ================================
+   STUDENT PROFILE
+================================ */
+
+window.openStudentProfile=id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ selectedStudent=s;
+
+ const session=studentSession(s)||$("dashSession").value;
+ const dueMonths=session?studentDueMonths(s,session):[];
+ const due=dueMonths.reduce((sum,key)=>sum+monthBalance(s,key,session),0);
+ const paid=session?studentPaidTotal(s,session):0;
+
+ const records=payments.filter(p=>p.studentId===id)
+  .sort((a,b)=>{
+   const da=a.createdAt?.seconds||0;
+   const dbb=b.createdAt?.seconds||0;
+   return dbb-da;
+  });
+
+ const rows=records.map(p=>{
+  const allocations=paymentAllocations(p);
+  const monthNames=allocations.map(a=>
+   formatMonth(a.month)
+  ).join(", ");
+
+  return `
+   <tr>
+    <td>${escapeHTML(p.date||"")}</td>
+    <td>${escapeHTML(monthNames||"Legacy / Unallocated")}</td>
+    <td>${money(p.amount)}</td>
+    <td>${escapeHTML(p.method||"-")}</td>
+    <td>${escapeHTML(p.receiver||p.admin||"-")}</td>
+   </tr>
+  `;
+ }).join("");
+
+ $("profileContent").innerHTML=`
+  <div class="notice">
+   <h3>${escapeHTML(s.name)}</h3>
+   Father: ${escapeHTML(s.father||"-")}<br>
+   Class: ${escapeHTML(s.class||"-")}<br>
+   Phone: ${escapeHTML(s.phone||"-")}<br>
+   Monthly Fee: ${money(monthFee(s))}<br>
+   Admission Date: ${escapeHTML(s.admissionDate||"-")}<br>
+   Admission Session: ${escapeHTML(studentSession(s)||"-")}
+  </div>
+
+  <div class="grid">
+   <div class="stat">
+    Payment Records
+    <strong>${records.length}</strong>
+   </div>
+   <div class="stat green">
+    Total Paid
+    <strong>${money(paid)}</strong>
+   </div>
+   <div class="stat red">
+    Outstanding
+    <strong>${money(due)}</strong>
+   </div>
+  </div>
+
+  <h3 style="margin-top:15px">Due Months</h3>
+  <p>${dueMonths.length?dueMonths.map(formatMonth).join(", "):"No due months"}</p>
+
+  <h3>Complete Payment History</h3>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Date</th><th>Months</th><th>Amount</th>
+      <th>Method</th><th>Received By</th>
+     </tr>
+    </thead>
+    <tbody>${rows||'<tr><td colspan="5">No payment records.</td></tr>'}</tbody>
+   </table>
+  </div>
+ `;
+
+ $("profileModal").classList.remove("hidden");
+};
+
+$("closeProfile").onclick=()=>{
+ $("profileModal").classList.add("hidden");
+ selectedStudent=null;
+};
+
+/* ================================
+   EDIT STUDENT MODAL
+================================ */
+
+window.editStudent=id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ $("editId").value=s.id;
+ $("editName").value=s.name||"";
+ $("editFather").value=s.father||"";
+ $("editPhone").value=s.phone||"";
+ $("editClass").value=s.class||"";
+ $("editFee").value=monthFee(s);
+
+ $("editMsg").textContent="";
+ $("editModal").classList.remove("hidden");
+};
+
+$("editClose").onclick=()=>{
+ $("editModal").classList.add("hidden");
+};
+
+$("editSave").onclick=async()=>{
+ const id=$("editId").value;
+ const name=$("editName").value.trim();
+ const father=$("editFather").value.trim();
+ const phone=validPhone($("editPhone").value);
+ const cls=$("editClass").value;
+ const fee=Number($("editFee").value);
+
+ if(!id||!name||!father||phone.length<10||!cls||!Number.isFinite(fee)||fee<0){
+  message("editMsg","সব তথ্য সঠিকভাবে লিখুন।","error");
+  return;
+ }
+
+ $("editSave").disabled=true;
+
+ try{
+  await updateDoc(doc(db,"students",id),{
+   name,
+   father,
+   phone,
+   class:cls,
+   monthlyFee:fee,
+   updatedAt:serverTimestamp(),
+   updatedBy:currentAdmin
+  });
+
+  message("editMsg","Student details updated successfully.","success");
+  setTimeout(()=>$("editModal").classList.add("hidden"),700);
+
+ }catch(e){
+  message("editMsg","Update failed: "+e.message,"error");
+ }finally{
+  $("editSave").disabled=false;
+ }
+};
+
+/* ================================
+   SESSION PROMOTION
+================================ */
+
+$("promoteAllBtn").onclick=async()=>{
+ const from=$("promoteFrom").value;
+ const to=$("promoteTo").value;
+
+ if(!from||!to||from===to){
+  alert("সঠিক From ও To Session নির্বাচন করুন।");
+  return;
+ }
+
+ const list=students.filter(s=>
+  studentSession(s)===from&&s.status!=="inactive"
+ );
+
+ if(!list.length){
+  alert("এই Session-এ কোনো Active Student নেই।");
+  return;
+ }
+
+ if(!confirm(`${list.length} জন ছাত্রছাত্রীকে ${from} থেকে ${to} Session-এ Promote করবেন?`))return;
+
+ $("promoteAllBtn").disabled=true;
+
+ try{
+  for(const s of list){
+   const i=CLASSES.indexOf(s.class);
+   const next=CLASSES[Math.min(i+1,CLASSES.length-1)];
+
+   await updateDoc(doc(db,"students",s.id),{
+    class:next,
+    session:to,
+    admissionSession:to,
+    promotedFrom:from,
+    promotedAt:serverTimestamp()
+   });
+  }
+
+  message("promoteMsg","Promotion completed successfully.","success");
+
+ }catch(e){
+  message("promoteMsg","Promotion error: "+e.message,"error");
+ }finally{
+  $("promoteAllBtn").disabled=false;
+ }
+};
+
+/* ================================
+   PAYMENT STUDENT SEARCH
+================================ */
+
+$("pSearch").addEventListener("input",renderPaymentSearch);
+$("pClass").addEventListener("change",renderPaymentSearch);
+$("pSession").addEventListener("change",()=>{
+ selectedStudent=null;
+ selectedMonths=[];
+ $("paymentArea").classList.add("hidden");
+ $("studentInfo").classList.add("hidden");
+ renderPaymentSearch();
+});
+
+function renderPaymentSearch(){
+ const search=$("pSearch").value.trim().toLowerCase();
+ const cls=$("pClass").value;
+ const session=$("pSession").value;
+
+ if(!search){
+  $("pResults").innerHTML="";
+  return;
+ }
+
+ const list=students.filter(s=>{
+  if(s.status==="inactive")return false;
+  if(cls&&s.class!==cls)return false;
+  if(studentSession(s)&&studentSession(s)!==session)return false;
+
+  return [
+   s.name,s.father,s.phone
+  ].join(" ").toLowerCase().includes(search);
+ }).slice(0,20);
+
+ $("pResults").innerHTML=list.map(s=>`
+  <div class="list-item clickable"
+   onclick="window.choosePaymentStudent('${s.id}')">
+   <strong>${escapeHTML(s.name)}</strong>
+   <div class="small muted">
+    Father: ${escapeHTML(s.father||"-")}
+    · Class ${escapeHTML(s.class||"-")}
+   </div>
+   <div class="small muted">${escapeHTML(s.phone||"")}</div>
+  </div>
+ `).join("")||'<div class="notice">Student পাওয়া যায়নি।</div>';
+}
+
+window.choosePaymentStudent=id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ selectedStudent=s;
+ selectedMonths=[];
+
+ $("pStudentId").value=id;
+ $("pResults").innerHTML="";
+ $("pSearch").value=s.name;
+
+ $("studentInfo").classList.remove("hidden");
+ $("studentInfo").innerHTML=`
+  <strong>${escapeHTML(s.name)}</strong><br>
+  Father: ${escapeHTML(s.father||"-")}<br>
+  Class: ${escapeHTML(s.class||"-")}<br>
+  Monthly Fee: ${money(monthFee(s))}
+ `;
+
+ $("paymentArea").classList.remove("hidden");
+ renderMonthChoices();
+};
+
+/* ================================
+   MONTH SELECTION
+================================ */
+
+function renderMonthChoices(){
+ if(!selectedStudent)return;
+
+ const session=$("pSession").value;
+ const months=sessionMonths(session);
+ const now=todayMonth();
+
+ $("monthChoices").innerHTML=months.map(key=>{
+  const paid=paidFor(selectedStudent.id,key,session);
+  const fee=monthFee(selectedStudent);
+  const balance=monthBalance(selectedStudent,key,session);
+  const status=monthStatus(selectedStudent,key,session);
+  const future=key>now;
+
+  let cls="month-option";
+  let disabled=false;
+  let extra="";
+
+  if(status==="paid"){
+   cls+=" paid";
+   disabled=true;
+   extra="PAID";
+  }else if(selectedMonths.includes(key)){
+   cls+=" selected";
+   extra="SELECTED";
+  }else if(status==="partial"){
+   extra="PARTIAL";
+  }else if(future){
+   extra="FUTURE / ADVANCE";
+  }else{
+   extra="DUE";
+  }
+
+  return `
+   <button type="button"
+    class="${cls}"
+    ${disabled?"disabled":""}
+    onclick="window.togglePaymentMonth('${key}')">
+    <strong>${formatMonth(key)}</strong><br>
+    <span>${extra}</span><br>
+    <strong>${money(balance)}</strong>
+    ${paid>0&&status!=="paid"?
+     `<br><small>Paid ${money(paid)} / ${money(fee)}</small>`:""}
+   </button>
+  `;
+ }).join("");
+
+ updateSelectedDue();
+}
+
+window.togglePaymentMonth=key=>{
+ if(!selectedStudent)return;
+
+ const session=$("pSession").value;
+ const balance=monthBalance(selectedStudent,key,session);
+
+ if(balance<=0)return;
+
+ if(selectedMonths.includes(key)){
+  selectedMonths=selectedMonths.filter(x=>x!==key);
+ }else{
+  selectedMonths.push(key);
+ }
+
+ selectedMonths.sort((a,b)=>monthNumber(a)-monthNumber(b));
+ renderMonthChoices();
+};
+
+function updateSelectedDue(){
+ if(!selectedStudent)return;
+
+ const session=$("pSession").value;
+ const total=selectedMonths.reduce((sum,key)=>
+  sum+monthBalance(selectedStudent,key,session),0);
+
+ $("selectedDue").textContent=money(total);
+ $("selectedMonthsText").textContent=selectedMonths.length
+  ?selectedMonths.map(formatMonth).join(", ")
+  :"No month selected";
+
+ const amount=$("pAmount");
+ amount.max=total;
+}
+
+/* ================================
+   PAYMENT SAVE
+================================ */
+
+$("savePaymentBtn").onclick=async()=>{
+ if(!selectedStudent){
+  message("paymentMsg","প্রথমে Student নির্বাচন করুন।","error");
+  return;
+ }
+
+ if(!selectedMonths.length){
+  message("paymentMsg","কমপক্ষে একটি মাস নির্বাচন করুন।","error");
+  return;
+ }
+
+ const session=$("pSession").value;
+ const amount=Number($("pAmount").value);
+
+ const total=selectedMonths.reduce((sum,key)=>
+  sum+monthBalance(selectedStudent,key,session),0);
+
+ if(!Number.isFinite(amount)||amount<=0||amount>total){
+  message("paymentMsg","Payment amount নির্বাচিত বকেয়ার বেশি হতে পারবে না।","error");
+  return;
+ }
+
+ const allocations=[];
+ let remaining=amount;
+
+ for(const key of selectedMonths){
+  const balance=monthBalance(selectedStudent,key,session);
+  if(balance<=0)continue;
+
+  const part=Math.min(balance,remaining);
+
+  if(part>0){
+   allocations.push({
+    month:key,
+    amount:part,
+    session
+   });
+   remaining-=part;
+  }
+
+  if(remaining<=0)break;
+ }
+
+ if(remaining>0){
+  message("paymentMsg","Payment allocation error. আবার চেষ্টা করুন।","error");
+  return;
+ }
+
+ $("savePaymentBtn").disabled=true;
+
+ try{
+  const record={
+   studentId:selectedStudent.id,
+   studentName:selectedStudent.name,
+   father:selectedStudent.father||"",
+   class:selectedStudent.class||"",
+   session,
+   amount,
+   allocations,
+   method:$("pMethod").value,
+   receiver:currentAdmin,
+   admin:currentAdmin,
+   date:new Date().toISOString().slice(0,10),
+   createdAt:serverTimestamp()
+  };
+
+  const ref=await addDoc(collection(db,"payments"),record);
+
+  lastReceipt={
+   ...record,
+   id:ref.id,
+   previousPaid:studentPaidTotal(selectedStudent,session),
+   balanceAfter:Math.max(0,
+    sessionMonths(session).reduce((sum,key)=>
+     sum+monthBalance(selectedStudent,key,session),0
+    )-amount
+   )
+  };
+
+  message("paymentMsg","Payment সফলভাবে সংরক্ষিত হয়েছে।","success");
+
+  $("pAmount").value="";
+  selectedMonths=[];
+  renderMonthChoices();
+
+ }catch(e){
+  message("paymentMsg","Payment save failed: "+e.message,"error");
+ }finally{
+  $("savePaymentBtn").disabled=false;
+ }
+};
+
+/* ================================
+   WHATSAPP PAYMENT RECEIPT
+================================ */
+
+$("receiptBtn").onclick=()=>{
+ if(!lastReceipt){
+  alert("প্রথমে একটি Payment Save করুন।");
+  return;
+ }
+
+ const p=lastReceipt;
+ const s=selectedStudent||
+  students.find(x=>x.id===p.studentId);
+
+ if(!s){
+  alert("Student information পাওয়া যায়নি।");
+  return;
+ }
+
+ const monthNames=p.allocations.map(a=>
+  formatMonth(a.month)
+ ).join(", ");
+
+ const paidBefore=Math.max(0,
+  Number(p.previousPaid||0)-Number(p.amount||0)
+ );
+
+ const msg=`🌿 শিক্ষানীড় স্টাডি সেন্টার
+
+সম্মানিত অভিভাবক,
+
+ছাত্রের নাম: ${s.name}
+পিতার নাম: ${s.father||"-"}
+ক্লাস: ${s.class||"-"}
+Session: ${p.session}
+
+পরিশোধিত মাস: ${monthNames}
+
+আগের মোট Paid: ${money(paidBefore)}
+বর্তমান Payment: ${money(p.amount)}
+বর্তমান Payment-এর পর মোট Paid: ${money(p.previousPaid)}
+
+Payment Method: ${p.method}
+Received By: ${p.receiver}
+
+ধন্যবাদান্তে,
+শিক্ষানীড় স্টাডি সেন্টার`;
+
+ whatsapp(s.phone,msg);
+};
+/* ================================
+   DASHBOARD
+================================ */
+
+$("dashMonth").addEventListener("change",renderDashboard);
+$("dashSession").addEventListener("change",renderDashboard);
+
+function renderDashboard(){
+ const session=$("dashSession").value;
+ const key=$("dashMonth").value||todayMonth();
+
+ if(!session)return;
+
+ dashboardMonthValue=key;
+
+ const list=activeStudents(session);
+ const enrolled=list.filter(s=>isEnrolled(s,key));
+
+ let expected=0;
+ let collected=0;
+ let full=0;
+ let partial=0;
+ let due=0;
+
+ enrolled.forEach(s=>{
+  const fee=monthFee(s);
+  const paid=paidFor(s.id,key,session);
+  const balance=Math.max(0,fee-paid);
+
+  expected+=fee;
+  collected+=Math.min(fee,paid);
+
+  if(balance===0&&fee>0)full++;
+  else if(paid>0&&balance>0)partial++;
+  else if(balance>0)due++;
+ });
+
+ const outstanding=Math.max(0,expected-collected);
+
+ $("dashStudents").textContent=list.length;
+ $("dashPaidCount").textContent=full;
+ $("dashPartialCount").textContent=partial;
+ $("dashDueCount").textContent=due;
+ $("dashExpected").textContent=money(expected);
+ $("dashCollectedTop").textContent=money(collected);
+ $("dashOutstanding").textContent=money(outstanding);
+
+ const percent=expected?Math.min(100,collected/expected*100):0;
+ $("dashProgress").style.width=percent+"%";
+ $("dashProgressText").textContent=percent.toFixed(1)+"% collected";
+
+ $("dashboardList").innerHTML=`
+  <div class="notice">
+   <strong>${formatMonth(key)}</strong>
+   <br>Fully Paid: ${full}
+   <br>Partial Due: ${partial}
+   <br>Full Due: ${due}
+  </div>
+  ${enrolled.filter(s=>monthBalance(s,key,session)>0).map(s=>`
+   <div class="list-item">
+    <strong>${escapeHTML(s.name)}</strong>
+    <div class="small muted">
+     Father: ${escapeHTML(s.father||"-")}
+     · Class ${escapeHTML(s.class||"-")}
+    </div>
+    <div class="small">
+     Due: <strong style="color:#b91c1c">${money(monthBalance(s,key,session))}</strong>
+     · ${formatMonth(key)}
+    </div>
+    <div class="actions">
+     <button class="btn light" onclick="window.openStudentProfile('${s.id}')">Profile</button>
+     <button class="btn green" onclick="window.payThisStudent('${s.id}')">Payment</button>
+    </div>
+   </div>
+  `).join("")||'<div class="success">এই মাসে কোনো বকেয়া নেই।</div>'}
+ `;
+
+ renderRecentPayments(session);
+ renderDueAlerts(session);
+}
+
+window.payThisStudent=id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ showTab("payment");
+ $("pSession").value=studentSession(s)||$("dashSession").value;
+ $("pClass").value=s.class||"";
+ $("pSearch").value=s.name||"";
+ window.choosePaymentStudent(id);
+};
+
+$("paidCard").onclick=()=>{
+ showDashboardCategory("paid");
+};
+
+$("dueCard").onclick=()=>{
+ showDashboardCategory("due");
+};
+
+$("partialCard").onclick=()=>{
+ showDashboardCategory("partial");
+};
+
+function showDashboardCategory(type){
+ const session=$("dashSession").value;
+ const key=$("dashMonth").value||todayMonth();
+
+ const list=activeStudents(session).filter(s=>{
+  if(!isEnrolled(s,key))return false;
+  const paid=paidFor(s.id,key,session);
+  const balance=monthBalance(s,key,session);
+
+  if(type==="paid")return balance===0&&monthFee(s)>0;
+  if(type==="partial")return paid>0&&balance>0;
+  return paid===0&&balance>0;
+ });
+
+ const title=type==="paid"?"Fully Paid Students":
+  type==="partial"?"Partial Due Students":"Full Due Students";
+
+ $("dashboardList").innerHTML=`
+  <h3>${title} — ${formatMonth(key)}</h3>
+  ${list.map(s=>`
+   <div class="list-item">
+    <strong>${escapeHTML(s.name)}</strong>
+    <div class="small muted">
+     Father: ${escapeHTML(s.father||"-")}
+     · Class ${escapeHTML(s.class||"-")}
+    </div>
+    <div class="small">Phone: ${escapeHTML(s.phone||"-")}</div>
+    <div class="small">
+     Paid: ${money(paidFor(s.id,key,session))}
+     · Due: ${money(monthBalance(s,key,session))}
+    </div>
+    <div class="actions">
+     <button class="btn light" onclick="window.openStudentProfile('${s.id}')">Profile</button>
+     <button class="btn green" onclick="window.payThisStudent('${s.id}')">Payment</button>
+    </div>
+   </div>
+  `).join("")||'<div class="notice">এই বিভাগে কোনো ছাত্রছাত্রী নেই।</div>'}
+ `;
+}
+
+/* Month-wise due list */
+
+function renderMonthDueList(session){
+ const months=sessionMonths(session);
+ const now=todayMonth();
+
+ const dueMonths=months.filter(key=>key<=now);
+
+ return `
+  <h3>Month-wise Due Summary</h3>
+  ${dueMonths.map(key=>{
+   const list=activeStudents(session).filter(s=>
+    isEnrolled(s,key)&&monthBalance(s,key,session)>0
+   );
+
+   const total=list.reduce((sum,s)=>
+    sum+monthBalance(s,key,session),0
+   );
+
+   return `
+    <div class="list-item clickable"
+     onclick="window.showMonthDue('${key}')">
+     <strong>${formatMonth(key)}</strong>
+     <div class="small muted">
+      Due Students: ${list.length}
+      · Total Due: ${money(total)}
+     </div>
+    </div>
+   `;
+  }).join("")||'<div class="notice">No monthly due.</div>'}
+ `;
+}
+
+window.showMonthDue=key=>{
+ const session=$("dashSession").value;
+
+ const list=activeStudents(session).filter(s=>
+  isEnrolled(s,key)&&monthBalance(s,key,session)>0
+ );
+
+ $("dashboardList").innerHTML=`
+  <h3>${formatMonth(key)} — Due Students</h3>
+  ${list.map(s=>`
+   <div class="list-item">
+    <strong>${escapeHTML(s.name)}</strong>
+    <div class="small muted">
+     Father: ${escapeHTML(s.father||"-")}
+     · Class ${escapeHTML(s.class||"-")}
+    </div>
+    <div class="small">Phone: ${escapeHTML(s.phone||"-")}</div>
+    <strong style="color:#b91c1c">Due: ${money(monthBalance(s,key,session))}</strong>
+    <div class="actions">
+     <button class="btn light" onclick="window.openStudentProfile('${s.id}')">Profile</button>
+     <button class="btn green" onclick="window.payThisStudent('${s.id}')">Payment</button>
+    </div>
+   </div>
+  `).join("")||'<div class="success">No due students.</div>'}
+ `;
+};
+
+/* Recent Payments */
+
+function renderRecentPayments(session){
+ const recent=payments
+  .filter(p=>paymentAllocations(p).some(a=>
+   (a.session||p.session||"")===session
+  ))
+  .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))
+  .slice(0,8);
+
+ $("recentPayments").innerHTML=recent.map(p=>`
+  <div class="list-item">
+   <strong>${escapeHTML(p.studentName||"Student")}</strong>
+   <div class="small muted">
+    ${escapeHTML(p.date||"-")}
+    · ${escapeHTML(p.method||"-")}
+    · Received by ${escapeHTML(p.receiver||p.admin||"-")}
+   </div>
+   <strong>${money(p.amount)}</strong>
+  </div>
+ `).join("")||"No payment records.";
+}
+
+/* ================================
+   WHATSAPP DUE REMINDER
+================================ */
+
+function renderDueAlerts(session){
+ const now=todayMonth();
+
+ const list=activeStudents(session).map(s=>{
+  const months=studentDueMonths(s,session,now);
+  return {
+   student:s,
+   months,
+   total:months.reduce((sum,key)=>
+    sum+monthBalance(s,key,session),0
+   )
+  };
+ }).filter(x=>x.months.length>=3);
+
+ $("dueAlertList").innerHTML=list.map(item=>{
+  const s=item.student;
+
+  return `
+   <div class="list-item">
+    <strong>${escapeHTML(s.name)}</strong>
+    <div class="small muted">
+     Father: ${escapeHTML(s.father||"-")}
+     · Class ${escapeHTML(s.class||"-")}
+    </div>
+    <div class="small">Phone: ${escapeHTML(s.phone||"-")}</div>
+    <div class="small">
+     Overdue Months: ${item.months.map(formatMonth).join(", ")}
+    </div>
+    <strong style="color:#b91c1c">
+     Outstanding: ${money(item.total)}
+    </strong>
+    <div class="actions">
+     <button class="btn green"
+      onclick="window.sendDueReminder('${s.id}')">
+      WhatsApp Reminder
+     </button>
+    </div>
+   </div>
+  `;
+ }).join("")||'<div class="success">৩ বা তার বেশি মাসের বকেয়া পাওয়া যায়নি।</div>';
+}
+
+window.sendDueReminder=id=>{
+ const s=students.find(x=>x.id===id);
+ if(!s)return;
+
+ const session=studentSession(s)||$("dashSession").value;
+ const months=studentDueMonths(s,session,todayMonth());
+
+ if(months.length<3){
+  alert("এই ছাত্রের ৩ মাসের বকেয়া নেই।");
+  return;
+ }
+
+ const total=months.reduce((sum,key)=>
+  sum+monthBalance(s,key,session),0
+ );
+
+ const msg=`🌿 শিক্ষানীড় স্টাডি সেন্টার
+
+সম্মানিত অভিভাবক,
+
+আপনার সন্তান ${s.name}, পিতার নাম: ${s.father||"-"}, ক্লাস: ${s.class||"-"}-এর শিক্ষানীড় স্টাডি সেন্টারের ${months.map(formatMonth).join(", ")} মাসের ফি মোট ${money(total)} এখনও বাকি রয়েছে।
+
+অনুগ্রহ করে দ্রুত বকেয়া ফি পরিশোধ করার ব্যবস্থা করবেন।
+
+ধন্যবাদান্তে,
+শিক্ষানীড় স্টাডি সেন্টার`;
+
+ whatsapp(s.phone,msg);
+};
+
+/* ================================
+   PAYMENT HISTORY
+================================ */
+
+$("historySearch").addEventListener("input",renderHistory);
+
+function renderHistory(){
+ const search=$("historySearch").value.trim().toLowerCase();
+
+ const list=payments.filter(p=>{
+  const s=students.find(x=>x.id===p.studentId);
+  const hay=[
+   p.studentName,
+   s?.name,
+   s?.father,
+   s?.phone,
+   p.method,
+   p.receiver
+  ].join(" ").toLowerCase();
+
+  return hay.includes(search);
+ }).sort((a,b)=>
+  (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)
+ );
+
+ $("historyList").innerHTML=list.map(p=>{
+  const months=paymentAllocations(p).map(a=>
+   formatMonth(a.month)
+  ).join(", ");
+
+  return `
+   <div class="list-item">
+    <strong>${escapeHTML(p.studentName||"Student")}</strong>
+    <div class="small muted">
+     Father: ${escapeHTML(p.father||"-")}
+     · Class ${escapeHTML(p.class||"-")}
+    </div>
+    <div class="small">Date: ${escapeHTML(p.date||"-")}</div>
+    <div class="small">Months: ${escapeHTML(months||"Legacy / Unallocated")}</div>
+    <div class="small">
+     Method: ${escapeHTML(p.method||"-")}
+     · Receiver: ${escapeHTML(p.receiver||p.admin||"-")}
+    </div>
+    <strong>${money(p.amount)}</strong>
+   </div>
+  `;
+ }).join("")||'<div class="notice">কোনো Payment Record পাওয়া যায়নি।</div>';
+}
+
+/* ================================
+   REPORTS
+================================ */
+
+$("reportSession").addEventListener("change",renderReport);
+$("reportMonth").addEventListener("change",renderReport);
+$("reportClass").addEventListener("change",renderReport);
+
+function renderReport(){
+ const session=$("reportSession").value;
+ const key=$("reportMonth").value||todayMonth();
+ const cls=$("reportClass").value;
+
+ if(!session)return;
+
+ const list=activeStudents(session).filter(s=>
+  (!cls||s.class===cls)&&isEnrolled(s,key)
+ );
+
+ let expected=0;
+ let collected=0;
+
+ const rows=list.map(s=>{
+  const fee=monthFee(s);
+  const paid=paidFor(s.id,key,session);
+  const due=Math.max(0,fee-paid);
+
+  expected+=fee;
+  collected+=Math.min(fee,paid);
+
+  return {s,fee,paid,due};
+ });
+
+ $("reportExpected").textContent=money(expected);
+ $("reportPaid").textContent=money(collected);
+ $("reportDue").textContent=money(Math.max(0,expected-collected));
+ $("reportCount").textContent=list.length;
+
+ $("reportList").innerHTML=`
+  <h3>${formatMonth(key)} Report</h3>
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>Student</th>
+      <th>Class</th>
+      <th>Fee</th>
+      <th>Paid</th>
+      <th>Due</th>
+     </tr>
+    </thead>
+    <tbody>
+     ${rows.map(x=>`
+      <tr>
+       <td>${escapeHTML(x.s.name)}</td>
+       <td>${escapeHTML(x.s.class)}</td>
+       <td>${money(x.fee)}</td>
+       <td>${money(x.paid)}</td>
+       <td style="color:${x.due?"#b91c1c":"#15803d"}">
+        ${money(x.due)}
+       </td>
+      </tr>
+     `).join("")}
+    </tbody>
+   </table>
+  </div>
+ `;
+}
+
+/* ================================
+   MONTH-WISE SUMMARY IN DASHBOARD
+================================ */
+
+const oldRenderDashboard=renderDashboard;
+
+renderDashboard=function(){
+ oldRenderDashboard();
+
+ const session=$("dashSession").value;
+ if(!session)return;
+
+ const old=$("dashboardList").innerHTML;
+
+ $("dashboardList").innerHTML=`
+  ${old}
+  <div style="margin-top:15px">
+   ${renderMonthDueList(session)}
+  </div>
+ `;
+};
+
+/* ================================
+   INITIAL UI
+================================ */
+
+renderSessionOptions();
+
+</script>
+</body>
+</html>
